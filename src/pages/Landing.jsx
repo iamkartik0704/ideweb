@@ -432,7 +432,6 @@ function Landing() {
               </span>
             );
           })}
-          {wIdx < words.length - 1 && ' '}
         </span>
       ));
     })()}

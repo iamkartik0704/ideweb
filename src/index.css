@@ -543,6 +543,9 @@ a {
     display: inline-block;
     white-space: nowrap;
 }
+.sleek-quote .word:not(:last-child) {
+    margin-right: 0.25em;
+}
 .sleek-quote .char.bold {
     font-weight: 700;
 }
