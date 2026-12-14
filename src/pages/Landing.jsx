@@ -350,12 +350,12 @@ function Landing() {
               </div>
               <h3 className="download-card-title">Windows</h3>
               <div className="download-card-links">
-                <a 
-  href="https://github.com/iamkartik0704/compile/releases/download/v1.1.17/compile-1.1.17-win-x64.exe" 
-  className="download-link"
->
-  .exe <span className="download-tag">Installer</span>
-</a>
+                <a
+                  href="https://github.com/iamkartik0704/compile/releases/download/v2.0.0/compile-setup-2.0.0.exe"
+                  className="download-link"
+                >
+                  .exe <span className="download-tag">Installer</span>
+                </a>
                 {/* <a href="#" className="download-link">.msi <span className="download-tag">MSI</span></a> */}
                 {/* <a href="/pack/compile-windows (1).zip" download className="download-link">.zip <span className="download-tag">Portable</span></a> */}
               </div>
@@ -392,7 +392,6 @@ function Landing() {
 
             {/* Linux */}
             <div className="download-card">
-              <div className="coming-soon-banner">COMING SOON</div>
               <div className="download-card-icon">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2C8.25 2 7 5.5 7 8.5C7 10 7 11 6 12.5C5 14 4 15 4 17C4 18.5 5 20 7.5 20.5C8.5 20.7 9 21 10 21.5C11 22 11.5 22 12 22C12.5 22 13 22 14 21.5C15 21 15.5 20.7 16.5 20.5C19 20 20 18.5 20 17C20 15 19 14 18 12.5C17 11 17 10 17 8.5C17 5.5 15.75 2 12 2Z" fill="#D4AF37"/>
@@ -403,10 +402,13 @@ function Landing() {
               </div>
               <h3 className="download-card-title">Linux</h3>
               <div className="download-card-links">
-                {/* <a href="#" className="download-link">.deb <span className="download-tag">Debian / Ubuntu</span></a> */}
+                <a href="https://github.com/iamkartik0704/compile/releases/download/v2.0.0/compile-linux-amd64-2.0.0.deb" className="download-link">
+                  .deb <span className="download-tag">Debian / Ubuntu</span>
+                </a>
                 {/* <a href="#" className="download-link">.rpm <span className="download-tag">Fedora / RHEL</span></a> */}
-                <a href="#" className="download-link">.AppImage <span className="download-tag">Universal</span></a>
-                <a href="#" className="download-link">.tar.gz <span className="download-tag">Portable</span></a>
+                <a href="https://github.com/iamkartik0704/compile/releases/download/v2.0.0/compile-linux-amd64-2.0.0.tar.gz" className="download-link">
+                  .tar.gz <span className="download-tag">Portable</span>
+                </a>
               </div>
             </div>
           </div>
