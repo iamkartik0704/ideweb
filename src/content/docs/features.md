@@ -1,0 +1,20 @@
+Compile brings the editor, terminal, source control, and AI agent into one desktop workspace. In v2.0.0, React and Monaco still handle the editing interface while Go services handle desktop work through Wails v3.
+
+## Work in a project
+
+- Open a folder, browse its file tree, and work across editor tabs and split panes. A Go file watcher keeps the explorer in sync with changes on disk.
+- Run commands from the integrated terminal. Compile manages the shell session through its Go pseudoterminal service.
+- Review repository history and work with Git from the editor. The Git service runs the Git executable against the active workspace.
+
+## Navigate and debug code
+
+- Use the **Codebase Visualizer** to inspect file dependencies in 2D or 3D and open a file from the map.
+- Set up language servers for completions, diagnostics, and navigation. C and C++ support uses **clangd** and can work with a `compile_commands.json` compilation database.
+- Debug supported JavaScript, Python, and C/C++ programs with the matching runtime and debugger installed.
+- Use the **DSA Explainer** to step through a supported algorithm and inspect the active line, variable values, and data structures. Use Docker-backed runs when you need isolated execution.
+
+## Work with the agent
+
+Ask about your project, request an inline suggestion, or review proposed changes in the editor. The agent streams responses from the selected provider through the Go backend. You can inspect context details and review edits before applying them.
+
+[Read the v2.0.0 migration write-up](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in).

@@ -602,6 +602,11 @@
   text-underline-offset: 0.18em;
 }
 
+.document-copy code {
+  font: 0.88em var(--mono);
+  color: var(--accent);
+}
+
 .document-table {
   max-width: 100%;
   overflow: auto;

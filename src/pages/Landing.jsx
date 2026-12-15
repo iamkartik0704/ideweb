@@ -1,12 +1,26 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Box, Maximize, Monitor, Play, X } from 'lucide-react'
-import docxContent from '../assets/docxContent.json'
+import ReactMarkdown from 'react-markdown'
+import { footer_section as footerHtml } from '../assets/docxContent.json'
+import architectureDoc from '../content/docs/architecture.md?raw'
+import featuresDoc from '../content/docs/features.md?raw'
+import agentDoc from '../content/docs/ai-agent.md?raw'
+import extensionsDoc from '../content/docs/extensions.md?raw'
 import '../App.css'
 import CodeMap from './CodeMap'
 import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
+
+const documents = {
+  documentation: architectureDoc,
+  features_compile: featuresDoc,
+  ai_agent: agentDoc,
+  extensions: extensionsDoc,
+}
+
+const documentComponents = { h2: 'h3' }
 
 const platforms = [
   {
@@ -18,7 +32,7 @@ const platforms = [
   {
     name: 'macOS',
     version: '1.1.17',
-    details: 'Apple Silicon',
+    details: 'Legacy build for Apple Silicon',
     files: [{ label: 'Apple Silicon', format: '.zip', name: 'compile-macos-14-arm64.zip' }],
   },
   {
@@ -59,8 +73,8 @@ const features = [
     docTitle: 'AI Agent',
   },
   {
-    title: 'An editor you can extend',
-    description: 'Find language support, formatters, themes, and tools in the built-in extensions marketplace.',
+    title: 'Built-in tools and themes',
+    description: 'Enable language support, formatters, and themes from the Extensions panel.',
     doc: 'extensions',
     docTitle: 'Extensions',
   },
@@ -77,25 +91,6 @@ const footerSections = [
   ['Legal', 'Legal'],
   ['Sitemap', 'Sitemap'],
 ]
-
-const documentHeadings = new Set([
-  'System Blueprint & Runtime Architecture',
-  'Secure IPC Communication Topology',
-  'High-Performance Editor & File Engine',
-  'Enterprise Security & Process Governance',
-  'Phased Engineering Roadmap',
-  'Core Components & UI Foundation',
-  'Workspace & Window Management',
-  'Custom Theme Ecosystem',
-  'Proprietary AI & Code Intelligence',
-  'Security, Integrations & Developer Tools',
-  'Proprietary AI Features (-Themed)',
-  'Context & Token Lifecycle Optimization',
-  'Advanced AI Debugging: "Fix with AI"',
-  'AI Orchestration & Streaming Optimization',
-  'The Extensions Marketplace',
-  'Architectural Implementation: Mocked Feature Toggle System',
-])
 
 function extractSection(doc, name) {
   const elements = Array.from(doc.body.children)
@@ -114,20 +109,12 @@ function extractSection(doc, name) {
   doc.body.replaceChildren(...(end === -1 ? content : content.slice(0, end)))
 }
 
-function documentMarkup(key, title, section) {
-  const doc = new DOMParser().parseFromString(docxContent[key], 'text/html')
-  if (section) extractSection(doc, section)
+function footerMarkup(title, section) {
+  const doc = new DOMParser().parseFromString(footerHtml, 'text/html')
+  extractSection(doc, section)
 
   if (doc.body.firstElementChild?.textContent.trim() === title) {
     doc.body.firstElementChild.remove()
-  }
-
-  for (const element of Array.from(doc.body.children)) {
-    if (element.matches('p') && documentHeadings.has(element.textContent.trim())) {
-      const heading = doc.createElement('h3')
-      heading.textContent = element.textContent.trim()
-      element.replaceWith(heading)
-    }
   }
 
   for (const paragraph of doc.querySelectorAll('p, li')) {
@@ -292,8 +279,8 @@ function Landing() {
     return () => observer.disconnect()
   }, [])
 
-  function openDocument(key, title, section) {
-    setDialog({ title, html: documentMarkup(key, title, section) })
+  function openDocument(key, title) {
+    setDialog({ title, markdown: documents[key] })
   }
 
   return (
@@ -427,7 +414,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get Compile</h2>
-            <p>Available for Windows, macOS, and Linux.</p>
+            <p>Compile 2.0 is available for Windows and Linux. The previous release is available for Apple Silicon Macs.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker />
@@ -441,7 +428,7 @@ function Landing() {
         </div>
         <nav className="footer-nav" aria-label="Company and support">
           {footerSections.map(([section, title]) => (
-            <button type="button" key={section} onClick={() => openDocument('footer_section', title, section)}>
+            <button type="button" key={section} onClick={() => setDialog({ title, html: footerMarkup(title, section) })}>
               {section}
             </button>
           ))}
@@ -449,7 +436,12 @@ function Landing() {
       </footer>
 
       {dialog && (
-        <LandingDialog title={dialog.title} variant={dialog.html ? 'document' : 'media'} onClose={() => setDialog(null)}>
+        <LandingDialog title={dialog.title} variant={dialog.markdown || dialog.html ? 'document' : 'media'} onClose={() => setDialog(null)}>
+          {dialog.markdown && (
+            <div className="document-copy">
+              <ReactMarkdown components={documentComponents}>{dialog.markdown}</ReactMarkdown>
+            </div>
+          )}
           {dialog.html && <div className="document-copy" dangerouslySetInnerHTML={{ __html: dialog.html }} />}
           {dialog.image && <img src={dialog.image.src} alt={dialog.image.description} width={dialog.image.width} height={dialog.image.height} />}
           {dialog.video && (
