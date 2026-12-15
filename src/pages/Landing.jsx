@@ -428,6 +428,7 @@ function Landing() {
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get Compile</h2>
             <p>Available for Windows, macOS, and Linux.</p>
+            <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker />
         </section>
