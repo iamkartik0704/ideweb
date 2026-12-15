@@ -1,43 +1,67 @@
 .landing .landing-hero {
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.65rem, 3vw, 2.7rem);
-  padding-block: clamp(2.5rem, 4.35vw, 4.5rem) clamp(3.1rem, 5vw, 5rem);
+  gap: clamp(1.4rem, 2.5vw, 2.3rem);
+  width: min(100% - 2 * var(--gutter), 88rem);
+  padding-block: clamp(1.85rem, 3.1vw, 3.5rem) clamp(3.1rem, 5vw, 5rem);
 }
 
 .landing .hero-copy {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.75fr);
-  grid-template-rows: auto auto;
-  align-items: end;
-  gap: 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0;
+  text-align: center;
 }
 
 .landing .hero-copy h1 {
-  grid-row: 1 / 3;
-  max-width: 14ch;
-  font-size: clamp(3.2rem, 6.55vw, 6.5rem);
-  font-weight: 630;
-  line-height: 0.97;
-  letter-spacing: -0.05em;
+  max-width: 19em;
+  font-size: clamp(3.1rem, 5.55vw, 5.7rem);
+  font-weight: 575;
+  line-height: 1;
+  letter-spacing: -0.047em;
   text-wrap: balance;
 }
 
+.hero-copy h1 span {
+  color: #bfd1e7;
+}
+
 .landing .hero-description {
-  margin: 0;
-  max-width: 26rem;
+  max-width: 42rem;
+  margin: 0.85rem 0 0;
+  font-size: clamp(0.98rem, 1.38vw, 1.09rem);
+  text-wrap: balance;
 }
 
 .landing .hero-actions {
-  margin-top: 1.2rem;
+  justify-content: center;
+  gap: 0.56rem;
+  margin-top: 1.05rem;
+}
+
+.hero-download-short {
+  display: none;
+}
+
+.landing .hero-map-link {
+  min-height: 3.12rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid #4c6178;
+  color: var(--ink);
+}
+
+.landing .hero-map-link:hover {
+  border-color: var(--signal);
+  background: #1b2633;
 }
 
 .code-map {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #3a4b61;
-  border-radius: 8px;
-  background: #141e2a;
+  border: 1px solid #45576c;
+  border-radius: 12px;
+  background: #151f2b;
+  box-shadow: 0 18px 65px #070d1566;
 }
 
 .map-toolbar,
@@ -49,6 +73,10 @@
   gap: 0.55rem 1rem;
   padding: 0.65rem 0.9rem;
   border-bottom: 1px solid #344458;
+}
+
+.map-toolbar {
+  padding-block: 0.48rem;
 }
 
 .map-title,
@@ -116,22 +144,117 @@
 
 .map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.37fr);
+  grid-template-columns: minmax(9.5rem, 0.25fr) minmax(0, 1fr) minmax(13.75rem, 0.35fr);
+  grid-template-areas: "files canvas inspector";
 }
 
 .map-view {
+  grid-area: canvas;
   min-width: 0;
   border-right: 1px solid #344458;
+}
+
+.map-explorer {
+  grid-area: files;
+  min-width: 0;
+  padding: 0.8rem 0.58rem;
+  border-right: 1px solid #344458;
+  background: #17212e;
+}
+
+.map-explorer-label,
+.map-search {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #a9b7ca;
+}
+
+.map-explorer-label {
+  margin: 0.02rem 0.35rem 0.72rem;
+  font: 400 0.7rem / 1.35 var(--mono);
+}
+
+.map-search {
+  min-height: 2rem;
+  padding-inline: 0.42rem;
+  border: 1px solid #475b72;
+  border-radius: 4px;
+  background: #111a26;
+}
+
+.map-search:focus-within {
+  border-color: var(--signal);
+}
+
+.map-search svg,
+.map-source-files svg {
+  flex: none;
+}
+
+.map-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.74rem;
+}
+
+.map-search input::placeholder {
+  color: #a9b7ca;
+}
+
+.map-source-files {
+  display: grid;
+  gap: 0.12rem;
+  margin-top: 0.65rem;
+}
+
+.landing .map-source-files button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 1.94rem;
+  padding-inline: 0.35rem;
+  border-radius: 4px;
+  color: #c2cdd9;
+  font: 400 0.68rem / 1.2 var(--mono);
+  text-align: left;
+}
+
+.map-source-files button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landing .map-source-files button:hover {
+  background: #233248;
+  color: var(--ink);
+}
+
+.landing .map-source-files button[aria-pressed="true"] {
+  background: #493923;
+  color: #f6d5a4;
+}
+
+.map-source-files p {
+  padding: 0.35rem;
+  color: #bdc8d6;
+  font-size: 0.78rem;
 }
 
 .map-stage {
   position: relative;
   isolation: isolate;
-  height: clamp(19rem, 34vw, 30rem);
+  height: clamp(21rem, 31vw, 32rem);
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 52% 42%, #23354a 0, transparent 77%),
-    #101822;
+    radial-gradient(ellipse at 42% 32%, #3b5268, #223448 56%, #131e2b);
 }
 
 .map-stage[data-view="2d"] {
@@ -238,8 +361,9 @@
 }
 
 .map-inspector {
+  grid-area: inspector;
   min-width: 0;
-  padding: clamp(1rem, 2vw, 1.6rem);
+  padding: clamp(0.85rem, 1.25vw, 1.35rem);
   background: #17212e;
 }
 
@@ -250,7 +374,7 @@
 }
 
 .map-file-summary h3 {
-  font-size: clamp(1.25rem, 1.85vw, 1.72rem);
+  font-size: clamp(1.15rem, 1.65vw, 1.55rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -325,22 +449,10 @@
   border-bottom: 0;
 }
 
-@media (max-width: 52rem) {
-  .landing .hero-copy {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: 0;
-  }
-
-  .landing .hero-copy h1 {
-    grid-row: auto;
-    max-width: 15ch;
-    margin-bottom: 0.85rem;
-    font-size: clamp(2.75rem, 8.7vw, 4.8rem);
-  }
-
+@media (max-width: 60rem) {
   .map-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(9.75rem, 0.24fr) minmax(0, 1fr);
+    grid-template-areas: "files canvas" "inspector inspector";
   }
 
   .map-view {
@@ -352,7 +464,33 @@
   }
 }
 
+@media (max-width: 52rem) {
+  .landing .hero-copy h1 {
+    max-width: 16ch;
+    font-size: clamp(2.45rem, 8.4vw, 4.8rem);
+  }
+}
+
 @media (max-width: 40rem) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "canvas" "files" "inspector";
+  }
+
+  .map-explorer {
+    border-right: 0;
+    border-top: 1px solid #344458;
+  }
+
+  .map-source-files {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing .hero-map-link {
+    padding-inline: 0.58rem;
+    font-size: 0.83rem;
+  }
+
   .map-title span {
     display: none;
   }
@@ -379,5 +517,15 @@
 @media (prefers-reduced-motion: reduce) {
   .landing .map-node {
     transition: none;
+  }
+}
+
+@media (max-width: 22rem) {
+  .hero-download-full {
+    display: none;
+  }
+
+  .hero-download-short {
+    display: inline;
   }
 }

@@ -282,17 +282,22 @@ function Landing() {
       <main id="main">
         <section className="landing-hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <h1 id="hero-title">See how your code fits.</h1>
+            <h1 id="hero-title">See the shape of <span>your code.</span></h1>
             <p className="hero-description">
-              Compile is a desktop IDE that maps your project’s dependencies. Follow an import, open the file, and make the change in the same workspace.
+              A desktop IDE with a built-in AI agent and an interactive 3D dependency map.
             </p>
             <div className="hero-actions">
-              <a className="primary-action" href={directDownload ? downloadUrl(directDownload.version, directDownload.files[0]) : '#download'}>
-                {directDownload ? `Download for ${clientPlatform}` : 'Download Compile'}
+              <a
+                className="primary-action"
+                href={directDownload ? downloadUrl(directDownload.version, directDownload.files[0]) : '#download'}
+                aria-label={directDownload ? `Download for ${clientPlatform}` : 'Download Compile'}
+              >
+                <span className="hero-download-full">{directDownload ? `Download for ${clientPlatform}` : 'Download Compile'}</span>
+                <span className="hero-download-short">Download</span>
                 <ArrowDownToLine size={17} aria-hidden="true" />
               </a>
-              <a className="text-action" href={directDownload ? '#download' : '#gallery'}>
-                {directDownload ? 'Other platforms' : 'See the workspace'} <ArrowRight size={15} aria-hidden="true" />
+              <a className="text-action hero-map-link" href="#code-map">
+                Try the map <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>

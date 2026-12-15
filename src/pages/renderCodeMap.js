@@ -28,13 +28,23 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
   const scene = new Scene()
   const camera = new OrthographicCamera(-5, 5, 5, -5, 0.1, 60)
   const board = new Group()
-  scene.add(board, new AmbientLight(0xa4b8d8, 2))
-  const light = new DirectionalLight(0xffe4bd, 3.05)
+  scene.add(board, new AmbientLight(0xc0d4e9, 2.1))
+  const light = new DirectionalLight(0xffedcf, 3.65)
   light.position.set(-5, 9, 4)
   scene.add(light)
 
+  const rim = new DirectionalLight(0xa9cbe9, 1.45)
+  rim.position.set(5, 3, -6)
+  scene.add(rim)
+
+  const foundation = new Mesh(slab(8.12, 6.92, 0.13, 0.11), new MeshStandardMaterial({
+    color: 0x1b2838, metalness: 0.25, roughness: 0.4,
+  }))
+  foundation.position.y = -0.57
+  board.add(foundation)
+
   const base = new Mesh(slab(8, 6.8, 0.25, 0.12), new MeshStandardMaterial({
-    color: 0x202d41, metalness: 0.35, roughness: 0.52,
+    color: 0x34485c, metalness: 0.23, roughness: 0.52,
   }))
   base.position.y = -0.37
   board.add(base)
@@ -47,7 +57,7 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     gridPoints.push(new Vector3(-3.75, 0.008, z), new Vector3(3.75, 0.008, z))
   }
   const grid = new LineSegments(new BufferGeometry().setFromPoints(gridPoints), new LineBasicMaterial({
-    color: 0x8095b2, transparent: true, opacity: 0.17,
+    color: 0x9eb4ce, transparent: true, opacity: 0.21,
   }))
   board.add(grid)
 
@@ -70,12 +80,13 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
       new Vector3(tx - (tx - x) * 0.24, 0.055, tz - (tz - z) * 0.26),
       new Vector3(tx, 0.11, tz),
     ])
-    const route = new Mesh(new TubeGeometry(path, 14, 0.019, 5), new MeshBasicMaterial())
+    const route = new Mesh(new TubeGeometry(path, 16, 0.024, 6), new MeshBasicMaterial())
     board.add(route)
     return { from, to, route }
   })
 
-  const tileGeometry = slab(0.96, 0.77, 0.32, 0.075)
+  const tileGeometry = slab(1.04, 0.85, 0.29, 0.075)
+  const capGeometry = slab(0.87, 0.69, 0.115, 0.055)
   const contactGeometry = new BoxGeometry(0.11, 0.025, 0.09)
   const stripGeometry = new BoxGeometry(0.44, 0.023, 0.048)
   const indexGeometry = new BoxGeometry(0.18, 0.023, 0.048)
@@ -83,32 +94,36 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     const [x, z] = file.at
     const group = new Group()
     group.position.set(x, 0.06, z)
-    const tile = new Mesh(tileGeometry, new MeshStandardMaterial({ roughness: 0.45, metalness: 0.32 }))
+    const tile = new Mesh(tileGeometry, new MeshStandardMaterial({ roughness: 0.42, metalness: 0.26 }))
+    const cap = new Mesh(capGeometry, new MeshStandardMaterial({ roughness: 0.3, metalness: 0.18 }))
+    cap.position.y = 0.32
     const faceInk = new MeshBasicMaterial()
     const strip = new Mesh(stripGeometry, faceInk)
     const index = new Mesh(indexGeometry, faceInk)
-    strip.position.set(-0.035, 0.405, -0.075)
-    index.position.set(-0.165, 0.405, 0.07)
-    group.add(tile, strip, index)
-    for (const contactX of [-0.35, 0, 0.35]) {
+    strip.position.set(-0.035, 0.496, -0.075)
+    index.position.set(-0.165, 0.496, 0.07)
+    group.add(tile, cap, strip, index)
+    for (const contactX of [-0.36, -0.18, 0, 0.18, 0.36]) {
       const contact = new Mesh(contactGeometry, terminalMaterial)
-      contact.position.set(contactX, 0.12, 0.41)
+      contact.position.set(contactX, 0.12, 0.44)
       group.add(contact)
     }
     board.add(group)
-    return { file, group, tile, faceInk }
+    return { file, group, tile, cap, faceInk }
   })
 
-  const startAngle = -0.15
-  const startElevation = 0.88
+  const startAngle = -0.25
+  const startElevation = 0.86
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const idle = new Color(0x65788f)
   const engaged = new Color(0xf0ba62)
-  let angle = startAngle
-  let elevation = startElevation
-  let nextAngle = angle
-  let nextElevation = elevation
+  let angle = motion.matches ? startAngle : startAngle - 0.16
+  let elevation = motion.matches ? startElevation : startElevation + 0.15
+  let nextAngle = startAngle
+  let nextElevation = startElevation
   let selected = activeId
+  let focusX = 0
+  let focusZ = 0
   let frame = 0
   let width = 0
   let height = 0
@@ -121,13 +136,19 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     const step = motion.matches ? 1 : 0.23
     angle += (nextAngle - angle) * step
     elevation += (nextElevation - elevation) * step
+    const [selectedX, selectedZ] = byId[selected].at
+    const focusRatio = width < 470 ? 0.045 : 0.14
+    const nextFocusX = selectedX * focusRatio
+    const nextFocusZ = selectedZ * focusRatio
+    focusX += (nextFocusX - focusX) * step
+    focusZ += (nextFocusZ - focusZ) * step
     const distance = 14
     camera.position.set(
-      Math.sin(angle) * Math.cos(elevation) * distance,
+      focusX + Math.sin(angle) * Math.cos(elevation) * distance,
       Math.sin(elevation) * distance,
-      Math.cos(angle) * Math.cos(elevation) * distance,
+      focusZ + Math.cos(angle) * Math.cos(elevation) * distance,
     )
-    camera.lookAt(0, -0.09, 0)
+    camera.lookAt(focusX, -0.05, focusZ)
     let stillMoving = false
     for (const { file, group } of modules) {
       const targetHeight = file.id === selected ? 0.24 : 0.06
@@ -139,12 +160,14 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     for (const { file, group } of modules) {
       const label = labels.current.get(file.id)
       if (!label) continue
-      screenPoint.set(group.position.x, group.position.y + 0.49, group.position.z).project(camera)
+      screenPoint.set(group.position.x, group.position.y + 0.56, group.position.z).project(camera)
       label.style.setProperty('--projected-x', `${(screenPoint.x * 0.5 + 0.5) * 100}%`)
       label.style.setProperty('--projected-y', `${(0.5 - screenPoint.y * 0.5) * 100}%`)
     }
 
-    if (stillMoving || Math.abs(nextAngle - angle) + Math.abs(nextElevation - elevation) > 0.001) schedule()
+    const cameraTravel = Math.abs(nextAngle - angle) + Math.abs(nextElevation - elevation)
+      + Math.abs(nextFocusX - focusX) + Math.abs(nextFocusZ - focusZ)
+    if (stillMoving || cameraTravel > 0.001) schedule()
   }
 
   function schedule() {
@@ -159,10 +182,12 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
       route.material.color.copy(active ? engaged : idle)
       if (active) adjacent.add(from === id ? to : from)
     }
-    for (const { file, tile, faceInk } of modules) {
+    for (const { file, tile, cap, faceInk } of modules) {
       const current = file.id === id
-      tile.material.color.setHex(current ? 0xd6a455 : adjacent.has(file.id) ? 0x6483a7 : 0x42546c)
-      faceInk.color.setHex(current ? 0x503316 : 0xaabed7)
+      const connected = adjacent.has(file.id)
+      tile.material.color.setHex(current ? 0xbc7e3d : connected ? 0x577a9b : 0x384f65)
+      cap.material.color.setHex(current ? 0xffcf83 : connected ? 0xa5c4db : 0x7995ad)
+      faceInk.color.setHex(current ? 0x563817 : 0x22394e)
     }
     schedule()
   }

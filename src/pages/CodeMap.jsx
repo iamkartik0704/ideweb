@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowLeft, ArrowRight, Box, FileCode2, RotateCcw } from 'lucide-react'
+import { ArrowDownRight, ArrowLeft, ArrowRight, Box, FileCode2, Folder, RotateCcw, Search } from 'lucide-react'
 import { byId, edges, files } from './codeMapData'
 import './CodeMap.css'
 
@@ -39,6 +39,40 @@ function FlatMap({ selected }) {
   }, [selected])
 
   return <canvas className="map-flat" ref={canvasRef} aria-hidden="true" />
+}
+
+function FileExplorer({ active, onSelect }) {
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLowerCase()
+  const matchingFiles = files.filter((file) => file.path.toLowerCase().includes(term))
+
+  return (
+    <aside className="map-explorer" aria-label="Source explorer">
+      <div className="map-explorer-label"><Folder size={15} aria-hidden="true" /> renderer / src</div>
+      <form className="map-search" role="search" aria-label="Find a source file" onSubmit={(event) => {
+        event.preventDefault()
+        if (matchingFiles.length) onSelect(matchingFiles[0].id)
+      }}>
+        <Search size={15} aria-hidden="true" />
+        <input
+          type="search"
+          aria-label="Find file"
+          placeholder="Find file…"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </form>
+      <div className="map-source-files" role="group" aria-label="Source files">
+        {matchingFiles.map((file) => (
+          <button type="button" key={file.id} aria-pressed={active === file.id} onClick={() => onSelect(file.id)}>
+            <FileCode2 size={14} aria-hidden="true" /> <span>{file.name}</span>
+          </button>
+        ))}
+        {matchingFiles.length === 0 && <p role="status">No matching files.</p>}
+      </div>
+    </aside>
+  )
 }
 
 export default function CodeMap() {
@@ -116,12 +150,12 @@ export default function CodeMap() {
   }
 
   return (
-    <section className="code-map" aria-labelledby="map-title">
+    <section className="code-map" id="code-map" aria-labelledby="map-title">
       <div className="map-toolbar">
         <div className="map-title">
           <Box size={17} aria-hidden="true" />
           <h2 id="map-title">Codebase Visualizer</h2>
-          <span>Compile source</span>
+          <span>Dependency flow</span>
         </div>
         <div className="map-modes" role="group" aria-label="Map view">
           <button type="button" aria-pressed={!wants3D} onClick={() => changeView('2D')}>2D</button>
@@ -175,6 +209,8 @@ export default function CodeMap() {
             )}
           </div>
         </div>
+
+        <FileExplorer active={active} onSelect={setActive} />
 
         <aside className="map-inspector" aria-label="Selected file">
           <div className="map-file-summary" aria-live="polite">

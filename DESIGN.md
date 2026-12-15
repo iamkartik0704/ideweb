@@ -19,10 +19,10 @@ colors:
 typography:
   display:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
-    fontSize: "clamp(3.2rem, 6.55vw, 6.5rem)"
-    fontWeight: 630
-    lineHeight: 0.97
-    letterSpacing: "-0.05em"
+    fontSize: "clamp(3.1rem, 5.55vw, 5.7rem)"
+    fontWeight: 575
+    lineHeight: 1
+    letterSpacing: "-0.047em"
   headline:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
     fontSize: "clamp(2.35rem, 4.8vw, 4.35rem)"
@@ -31,7 +31,7 @@ typography:
     letterSpacing: "-0.039em"
   body:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
-    fontSize: "clamp(1.02rem, 1.6vw, 1.19rem)"
+    fontSize: "clamp(0.98rem, 1.38vw, 1.09rem)"
     lineHeight: 1.53
   label:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
@@ -49,7 +49,7 @@ rounded:
 spacing:
   page-gutter: "clamp(1.15rem, 4.4vw, 4.5rem)"
   page-max: "82rem"
-  hero-gap: "clamp(1.65rem, 3vw, 2.7rem)"
+  hero-gap: "clamp(1.4rem, 2.5vw, 2.3rem)"
 components:
   button-primary:
     backgroundColor: "{colors.signal}"
@@ -89,8 +89,8 @@ Archivo Variable carries headings and interface text. JetBrains Mono Variable id
 
 ## Layout
 
-A split introduction sits above a full-width map. The file inspector sits beside the map on desktop and below it at 52rem. At 40rem the map shows short visible labels while retaining accessible file names.
+A centered introduction leads into a three-pane workspace. The source explorer and inspector frame the live scene on desktop. The inspector moves below the map at 60rem. At 40rem the scene comes first, followed by the searchable file list and inspector. Short map labels retain accessible file names.
 
 ## Components
 
-The same file selection drives the 3D scene, 2D diagram, and inspector. The 3D view renders as needed and uses immediate camera and tile changes when reduced motion is preferred. The 2D map remains usable when WebGL is unavailable.
+The file finder, 3D scene, 2D diagram, and inspector share selection. The camera moves toward the selected file and renders as needed. Reduced motion makes camera and tile changes immediate. The 2D map remains usable when WebGL is unavailable.

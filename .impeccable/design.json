@@ -80,11 +80,15 @@
     ],
     "breakpoints": [
       {
-        "name": "stacked-hero-and-inspector",
+        "name": "stacked-map-inspector",
+        "value": "60rem"
+      },
+      {
+        "name": "compact-hero-heading",
         "value": "52rem"
       },
       {
-        "name": "short-map-labels",
+        "name": "map-first-mobile-layout",
         "value": "40rem"
       },
       {
@@ -128,7 +132,7 @@
   ],
   "narrative": {
     "northStar": "Explore the source",
-    "overview": "The landing page opens with a dependency map built from a subset of Compile’s desktop editor. The map and inspector share selection in 2D and 3D.",
+    "overview": "A centered introduction leads into a live workspace with a searchable source explorer, a 2D or 3D dependency map, and a selected-file inspector.",
     "keyCharacteristics": [
       "Midnight slate surfaces and a single amber selection color.",
       "Real imports and source excerpts.",
