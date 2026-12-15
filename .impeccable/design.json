@@ -127,7 +127,12 @@
       {
         "name": "scroll-entrances",
         "value": "entry 0% to entry 70%, 650ms fallback",
-        "purpose": "Settles the workspace, reveals the gallery and trace, and staggers the thumbnail and feature lists. Disabled by reduced motion."
+        "purpose": "Settles the workspace, reveals the trace, and staggers the thumbnail and feature lists. Disabled by reduced motion."
+      },
+      {
+        "name": "screenshot-reveal",
+        "value": "entry 8% to entry 76%, 650ms fallback",
+        "purpose": "Glides the Desktop IDE capture and selected gallery image within their frames. Thumbnail images use a staggered edge reveal."
       },
       {
         "name": "map-entry-orbit",

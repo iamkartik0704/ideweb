@@ -135,7 +135,7 @@ The hero extends to 96rem, with a centered introduction above a canvas that reac
 
 The gallery puts a large 16:9 figure above a horizontally scrollable thumbnail rail. The trace pairs source and array state side by side, then stacks the array, controls, and source at 47rem.
 
-As the visitor scrolls, the workspace settles into position and the gallery and trace reveal within their frames. Thumbnails and feature rows enter in short staggered sequences. Browsers without scroll timelines play each entrance once. Reduced motion keeps the surfaces static.
+As the visitor scrolls, the workspace settles into position and the trace reveals within its frame. The Desktop IDE and gallery screenshots glide and settle inside their fixed frames. The thumbnail images reveal in sequence within their controls, and feature rows enter in short staggered sequences. Browsers without scroll timelines play each entrance once. Reduced motion keeps the surfaces static.
 
 ## Elevation & Depth
 

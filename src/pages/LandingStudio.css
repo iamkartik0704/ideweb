@@ -63,6 +63,9 @@
 .workspace-capture { position: relative; background: var(--ground); }
 .workspace-capture img { display: block; width: 100%; height: auto; }
 .workspace-capture figcaption { padding: 0.8rem 3rem 0.8rem 1rem; color: var(--muted); font-size: 0.84rem; }
+.capture-viewport { overflow: hidden; }
+.capture-motion { width: 100%; min-width: 0; min-height: 0; }
+.preview-screen .capture-motion { height: 100%; }
 
 .hero-workspace .code-map { border: 0; border-radius: 0; box-shadow: none; background: var(--surface); }
 .hero-workspace .map-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
@@ -149,7 +152,18 @@
 }
 
 @keyframes capture-reveal {
-  from { clip-path: inset(0 13% 0 0); }
+  from {
+    clip-path: inset(0 0 17% 0);
+    transform: translateY(clamp(0.85rem, 2.5vw, 1.9rem)) scale(1.045);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@keyframes thumbnail-image-reveal {
+  from { clip-path: inset(0 0 24% 0); }
   to { clip-path: inset(0); }
 }
 
@@ -170,22 +184,31 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-motion="workspace"] { --scroll-keyframes: workspace-settle; }
-  [data-scroll-motion="capture"] { --scroll-keyframes: capture-reveal; }
   [data-scroll-motion="trace"] { --scroll-keyframes: trace-reveal; }
   [data-scroll-motion="filmstrip"] { --list-keyframes: thumbnail-arrival; }
   [data-scroll-motion="features"] { --list-keyframes: feature-arrival; }
 
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
-    .landing [data-scroll-motion]:not([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) and (view-timeline-name: --capture) {
+    .landing :is([data-scroll-motion="workspace"], [data-scroll-motion="trace"]) {
       animation: var(--scroll-keyframes) linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
 
-    /* The frames clip their contents, so measure entry on the frames themselves. */
+    /* Name timelines on the outer frames so nested clipping does not trap them. */
+    .landing .hero-workspace {
+      view-timeline-name: --workspace-capture;
+      view-timeline-inset: 0 35%;
+    }
     .landing .tour-figure { view-timeline-name: --tour-capture; }
     .landing .trace-workbench { view-timeline-name: --trace-workbench; }
-    .landing [data-scroll-motion="capture"] { animation-timeline: --tour-capture; }
+
+    .landing .capture-motion {
+      animation: capture-reveal cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-range: entry 8% entry 76%;
+    }
+    .landing .workspace-capture .capture-motion { animation-timeline: --workspace-capture; }
+    .landing .tour-figure .capture-motion { animation-timeline: --tour-capture; }
     .landing [data-scroll-motion="trace"] { animation-timeline: --trace-workbench; }
 
     .landing [data-scroll-motion="filmstrip"] { view-timeline-name: --thumbnail-rail; }
@@ -197,20 +220,33 @@
     }
     .landing [data-scroll-motion="filmstrip"] > button { animation-timeline: --thumbnail-rail; }
     .landing [data-scroll-motion="features"] > button { animation-timeline: --feature-rows; }
+    .landing [data-scroll-motion="filmstrip"] img {
+      animation: thumbnail-image-reveal linear both;
+      animation-timeline: --thumbnail-rail;
+      animation-range: entry var(--stagger) entry calc(65% + var(--stagger));
+    }
   }
 
-  @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 70%)) {
-    .landing [data-scroll-motion].scroll-arrived {
+  @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 70%) and (view-timeline-name: --capture)) {
+    .landing :is([data-scroll-motion="workspace"], [data-scroll-motion="trace"]).scroll-arrived {
       animation: var(--scroll-keyframes) 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .landing :is(.hero-workspace, .capture-viewport).scroll-arrived .capture-motion {
+      animation: capture-reveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]).scroll-arrived > button {
       animation: var(--list-keyframes) 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
       animation-delay: calc(var(--arrival-order) * 30ms);
     }
+    .landing [data-scroll-motion="filmstrip"].scroll-arrived img {
+      animation: thumbnail-image-reveal 420ms ease-out both;
+      animation-delay: calc(var(--arrival-order) * 30ms);
+    }
   }
 
   .landing [data-scroll-motion="workspace"]:focus-within,
-  .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) > button:is(:hover, :focus-visible) {
+  .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) > button:is(:hover, :focus-visible),
+  .landing [data-scroll-motion="filmstrip"] > button:is(:hover, :focus-visible) img {
     animation: none;
   }
 }

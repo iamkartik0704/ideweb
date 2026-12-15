@@ -275,7 +275,10 @@ function Landing() {
   )
 
   useEffect(() => {
-    if (CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: entry 0% entry 70%')) return
+    const hasScrollTimelines = CSS.supports('animation-timeline: view()')
+      && CSS.supports('animation-range: entry 0% entry 70%')
+      && CSS.supports('view-timeline-name: --capture')
+    if (hasScrollTimelines) return
     if (!('IntersectionObserver' in window)) return
 
     const observer = new IntersectionObserver((entries) => {
@@ -335,7 +338,11 @@ function Landing() {
           <div className="hero-workspace" id="workspace-preview" data-scroll-motion="workspace">
             <CodeMap switcher={workspaceModes} showEditor={heroView === 'editor'}>
               <figure className="workspace-capture">
-                <img src={previews[0].src} width={previews[0].width} height={previews[0].height} alt={previews[0].description} />
+                <div className="capture-viewport">
+                  <div className="capture-motion">
+                    <img src={previews[0].src} width={previews[0].width} height={previews[0].height} alt={previews[0].description} />
+                  </div>
+                </div>
                 <figcaption>Compile’s desktop editor</figcaption>
                 <button type="button" className="icon-button preview-enlarge" aria-label="Enlarge desktop screenshot" onClick={() => setDialog({ title: previews[0].name, image: previews[0] })}>
                   <Maximize size={16} aria-hidden="true" />
@@ -369,8 +376,10 @@ function Landing() {
               ))}
             </div>
             <figure className="tour-figure">
-              <div className="preview-screen" data-scroll-motion="capture">
-                <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} loading="lazy" />
+              <div className="preview-screen capture-viewport" data-scroll-motion="capture">
+                <div className="capture-motion">
+                  <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} loading="lazy" />
+                </div>
               </div>
               <figcaption aria-live="polite">
                 {preview.description}
