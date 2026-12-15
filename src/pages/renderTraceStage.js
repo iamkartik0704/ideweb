@@ -6,6 +6,14 @@ import {
 const heights = (values) => values.map((value) => Math.max(0.5, value * 0.41))
 
 export default function renderTraceStage(host, labels, initial, onUnavailable) {
+  const colors = getComputedStyle(host)
+  const palette = {
+    base: colors.getPropertyValue('--raised').trim(),
+    slot: colors.getPropertyValue('--line').trim(),
+    bars: colors.getPropertyValue('--stage-edge').trim(),
+    index: colors.getPropertyValue('--accent').trim(),
+    current: colors.getPropertyValue('--signal').trim(),
+  }
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6))
   renderer.domElement.setAttribute('aria-hidden', 'true')
@@ -16,23 +24,23 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
   const camera = new OrthographicCamera(-6, 6, 4, -4, 0.1, 40)
   camera.position.set(6, 4.4, 13)
   camera.lookAt(0, 1.32, 0)
-  const key = new DirectionalLight(0xf3f2ff, 2.9)
+  const key = new DirectionalLight(0xfff3da, 2.5)
   key.position.set(-4, 8, 4)
-  const rim = new DirectionalLight(0xa8afff, 2)
+  const rim = new DirectionalLight(palette.index, 1.7)
   rim.position.set(4, 2, -4)
-  scene.add(key, rim, new AmbientLight(0xdbdcff, 1.7))
+  scene.add(key, rim, new AmbientLight(0xf0f5e7, 1.45))
   const model = new Group()
   scene.add(model)
 
   const base = new Mesh(new BoxGeometry(8.6, 0.19, 2.2), new MeshStandardMaterial({
-    color: 0x383950, metalness: 0.37, roughness: 0.43,
+    color: palette.base, metalness: 0.37, roughness: 0.43,
   }))
   base.position.y = -0.11
   model.add(base)
 
   const barGeometry = new BoxGeometry(1.08, 1, 1.06)
   const slotGeometry = new BoxGeometry(1.38, 0.045, 1.58)
-  const slotMaterial = new MeshStandardMaterial({ color: 0x65678c, roughness: 0.52 })
+  const slotMaterial = new MeshStandardMaterial({ color: palette.slot, roughness: 0.52 })
   const bars = heights(initial.dataStructureState).map((height, index) => {
     const x = (index - 2) * 1.57
     const slot = new Mesh(slotGeometry, slotMaterial)
@@ -79,10 +87,10 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
   function select({ dataStructureState, variables }) {
     target = heights(dataStructureState)
     bars.forEach((bar, index) => {
-      let color = 0x7376af
-      if (index === variables.i) color = 0xb8baff
-      if (index === variables.j) color = 0xd4e75f
-      bar.material.color.setHex(color)
+      let color = palette.bars
+      if (index === variables.i) color = palette.index
+      if (index === variables.j) color = palette.current
+      bar.material.color.set(color)
     })
     schedule()
   }

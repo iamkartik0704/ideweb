@@ -1,21 +1,26 @@
 .landing {
-  --ground: #121820;
-  --surface: #18212d;
-  --raised: #222e3e;
-  --ink: #f4f1e9;
-  --muted: #aebacc;
-  --signal: #f1c37d;
-  --signal-ink: #2f2316;
-  --line: #334154;
+  --ground: #121a17;
+  --surface: #1a2620;
+  --raised: #24332a;
+  --ink: #f4f2e9;
+  --muted: #bdcbbf;
+  --line: #3a4d42;
+  --border-strong: #748c7c;
+  --accent: #c4dfbd;
+  --stage: #91b394;
+  --stage-edge: #678975;
+  --signal: #f0c584;
+  --signal-ink: #2b2317;
+  --signal-hover: #ffda9f;
   --mono: "JetBrains Mono Variable", Consolas, monospace;
-  --gutter: clamp(1.15rem, 4.4vw, 4.5rem);
+  --gutter: clamp(1rem, 4vw, 4.5rem);
 
   display: flow-root;
   min-height: 100dvh;
   background: var(--ground);
   color: var(--ink);
   color-scheme: dark;
-  scrollbar-color: #526379 var(--ground);
+  scrollbar-color: var(--border-strong) var(--ground);
 }
 
 .landing ::selection {
@@ -99,7 +104,7 @@
   width: 1.8rem;
   height: 1.8rem;
   padding-bottom: 0.15em;
-  border: 1px solid #526379;
+  border: 1px solid var(--line);
   border-radius: 4px;
   color: var(--signal);
   font: 1.28rem / 1 Georgia, serif;
@@ -145,7 +150,7 @@
   justify-self: end;
   min-height: 2.5rem;
   padding-inline: 0.72rem;
-  border: 1px solid #506179;
+  border: 1px solid var(--border-strong);
   color: var(--ink);
 }
 
@@ -163,7 +168,7 @@
 
 .primary-action:hover,
 .installer-link:first-child:hover {
-  background: #ffe0aa;
+  background: var(--signal-hover);
 }
 
 .primary-action:active {
@@ -275,7 +280,7 @@
 
 .landing .preview-controls button:hover,
 .landing .preview-controls button[aria-pressed="true"] {
-  background: #283648;
+  background: var(--raised);
   color: var(--signal);
 }
 
@@ -296,7 +301,7 @@
   place-items: center;
   aspect-ratio: 1920 / 1193;
   overflow: hidden;
-  background: #141c27;
+  background: var(--ground);
 }
 
 .preview-screen img {
@@ -444,7 +449,7 @@
 
 .platform-option input:checked + span,
 .platform-option:hover span {
-  background: #354153;
+  background: var(--raised);
   color: var(--signal);
 }
 
@@ -495,7 +500,7 @@
   gap: 0.35rem;
   min-height: 2.35rem;
   padding: 0.3rem 0.6rem;
-  border: 1px solid #52647a;
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
   color: var(--signal);
   font-size: 0.82rem;
@@ -510,7 +515,7 @@
 }
 
 .installer-link:not(:first-child):hover {
-  background: #354153;
+  background: var(--raised);
 }
 
 .installer-link small {
@@ -571,14 +576,14 @@
   max-height: min(54rem, 100dvh - 2rem);
   margin: auto;
   overflow: hidden;
-  border: 1px solid #506179;
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
 }
 
 .landing-dialog::backdrop {
-  background: #0a101ae0;
+  background: color-mix(in srgb, var(--ground) 86%, transparent);
 }
 
 .landing-dialog--media {
@@ -614,7 +619,7 @@
 }
 
 .landing-dialog--media .landing-dialog-body {
-  background: #141c27;
+  background: var(--ground);
 }
 
 .landing-dialog-body :is(video, img) {
@@ -627,7 +632,7 @@
 
 .document-copy {
   padding: 1.45rem clamp(0.9rem, 4vw, 1.8rem) 2rem;
-  color: #d2dbe7;
+  color: var(--ink);
   font-size: 0.96rem;
   line-height: 1.63;
   overflow-wrap: anywhere;

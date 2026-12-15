@@ -2,20 +2,19 @@
 name: Compile
 description: A desktop IDE landing page centered on an interactive code map and real workspace captures.
 colors:
-  signal: "#e5f582"
-  signal-ink: "#202617"
-  signal-hover: "#f0f9ac"
-  iris: "#b8baff"
-  stage: "#8a8de7"
-  stage-edge: "#676abe"
-  ground: "#15151b"
-  surface: "#1d1d26"
-  raised: "#282837"
-  ink: "#f2f1f7"
-  muted: "#b7b6c7"
-  line: "#39394d"
-  map-node: "#272849"
-  map-node-rule: "#62659b"
+  signal: "#f0c584"
+  signal-ink: "#2b2317"
+  signal-hover: "#ffda9f"
+  accent: "#c4dfbd"
+  stage: "#91b394"
+  stage-edge: "#678975"
+  ground: "#121a17"
+  surface: "#1a2620"
+  raised: "#24332a"
+  ink: "#f4f2e9"
+  muted: "#bdcbbf"
+  line: "#3a4d42"
+  border-strong: "#748c7c"
 typography:
   display:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
@@ -78,7 +77,7 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.workspace}"
   map-node:
-    backgroundColor: "{colors.map-node}"
+    backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
   map-node-selected:
@@ -110,14 +109,14 @@ The hero opens into a full-width interactive workspace. Visitors can orbit the d
 
 **Key Characteristics**
 
-- An iris canvas, graphite workspace chrome, and citron controls.
+- An sage canvas, pine workspace chrome, and amber controls.
 - File relationships and source excerpts drawn from Compile’s desktop source.
 - Real editor captures and an execution trace computed from the demo example.
 - Archivo Variable for interface text and JetBrains Mono Variable for source details.
 
 ## Colors
 
-Graphite forms the page, workspace chrome, and inspector. Iris lights the 3D field and the second phrase of the hero headline. Citron marks the primary download, keyboard focus, the selected file and its imports, and the active trace controls. The 2D view uses a dotted graphite field with iris connections and citron selection.
+Pine forms the page, workspace chrome, and inspector. Sage lights the 3D field and the second phrase of the hero headline. Amber marks the primary download, keyboard focus, the selected file and its import pulses, and the active trace controls. The 2D view uses a dotted pine field with sage connections and amber selection.
 
 ## Typography
 
@@ -129,9 +128,11 @@ The hero extends to 96rem, with a centered introduction above a canvas that reac
 
 The gallery puts a large 16:9 figure above a horizontally scrollable thumbnail rail. The trace pairs source and array state side by side, then stacks the array, controls, and source at 47rem.
 
+As the visitor scrolls, the workspace settles into position and the gallery and trace reveal within their frames. Browsers without scroll timelines play the same entrance once. Reduced motion keeps the surfaces static.
+
 ## Elevation & Depth
 
-Thin rules separate workspace panes. The iris field frames the 3D map, whose file nodes and import links carry the depth. The trace uses an inset graphite field behind the array.
+Thin rules separate workspace panes. The sage field frames the 3D map, whose file nodes and import links carry the depth. The trace uses an inset pine field behind the array.
 
 ## Shapes
 
@@ -148,4 +149,4 @@ Controls have a 4px radius. The installer, gallery thumbnails, and screenshot fr
 - Keep the 2D view fully useful.
 - Use actual source to ground file names and import relationships.
 - Show the workspace and its tools with real product captures.
-- Honor reduced motion by removing map pulses and making graph and bar transitions immediate.
+- Honor reduced motion by removing scroll entrances and map pulses, and making graph and bar transitions immediate.

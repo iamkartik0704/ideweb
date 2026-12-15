@@ -10,6 +10,9 @@ function FlatMap({ selected }) {
     const canvas = canvasRef.current
     const context = canvas.getContext('2d')
     if (!context) return
+    const styles = getComputedStyle(canvas)
+    const selection = styles.getPropertyValue('--signal').trim()
+    const edge = styles.getPropertyValue('--border-strong').trim()
 
     function draw() {
       const { clientWidth: width, clientHeight: height } = canvas
@@ -23,7 +26,7 @@ function FlatMap({ selected }) {
         const [x, y] = byId[from].flat.map((percent, axis) => percent * (axis ? height : width) / 100)
         const [tx, ty] = byId[to].flat.map((percent, axis) => percent * (axis ? height : width) / 100)
         const active = from === selected || to === selected
-        context.strokeStyle = active ? '#e5f582' : '#7779a8'
+        context.strokeStyle = active ? selection : edge
         context.lineWidth = active ? 1.65 : 1
         context.beginPath()
         context.moveTo(x, y)

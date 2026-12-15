@@ -125,7 +125,7 @@ export default function TraceStage() {
         </div>
         <div className="trace-model">
           <div className="trace-model-meta"><span>Array state</span><span>Line {frame.line}</span></div>
-          <div className="trace-scene" data-ready={ready}>
+          <div className="trace-scene" data-ready={ready} data-scroll-motion="trace">
             <div ref={host} className="trace-webgl" aria-hidden="true" />
             <div className="trace-bar-labels" aria-hidden="true" hidden={!ready}>
               {frame.dataStructureState.map((value, index) => (

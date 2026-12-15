@@ -5,9 +5,14 @@ import {
 } from 'three'
 import { edges, files } from './codeMapData'
 
-const palette = { dark: 0x30365f, light: 0xb9bfff, active: 0xe5f582, link: 0x393c78 }
-
 export default function renderCodeMap(host, labels, activeId, onUnavailable) {
+  const colors = getComputedStyle(host)
+  const palette = {
+    dark: colors.getPropertyValue('--raised').trim(),
+    light: colors.getPropertyValue('--accent').trim(),
+    active: colors.getPropertyValue('--signal').trim(),
+    link: colors.getPropertyValue('--ground').trim(),
+  }
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
   renderer.domElement.setAttribute('aria-hidden', 'true')
@@ -17,11 +22,11 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
   const graph = new Group()
   const camera = new OrthographicCamera(-6, 6, 4, -4, 0.1, 50)
   camera.position.set(0, 0, 16)
-  const light = new DirectionalLight(0xf3edff, 3)
+  const light = new DirectionalLight(0xfff3da, 2.5)
   light.position.set(-4, 7, 5)
-  const rim = new DirectionalLight(0xbac0ff, 2.3)
+  const rim = new DirectionalLight(palette.light, 1.8)
   rim.position.set(6, -3, -5)
-  scene.add(graph, light, rim, new AmbientLight(0xd7dcff, 1.6))
+  scene.add(graph, light, rim, new AmbientLight(0xf0f5e7, 1.55))
 
   const nodeGeometry = new SphereGeometry(1, 28, 20)
   const pulseGeometry = new SphereGeometry(0.067, 12, 8)
@@ -114,7 +119,7 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
       line.material.opacity = linked ? 1 : 0.42
     }
     for (const [node, { mesh }] of nodes) {
-      mesh.material.color.setHex(node === id ? palette.active : neighbors.has(node) ? palette.light : palette.dark)
+      mesh.material.color.set(node === id ? palette.active : neighbors.has(node) ? palette.light : palette.dark)
     }
     schedule()
   }

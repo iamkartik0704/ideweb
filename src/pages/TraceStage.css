@@ -26,7 +26,7 @@
   font: 500 0.8rem / 1.6 var(--mono);
 }
 
-.trace-code { overflow-x: auto; padding: 0.7rem 0 1rem; color: var(--iris); font: 400 clamp(0.65rem, 1.05vw, 0.81rem) / 1.65 var(--mono); }
+.trace-code { overflow-x: auto; padding: 0.7rem 0 1rem; color: var(--accent); font: 400 clamp(0.65rem, 1.05vw, 0.81rem) / 1.65 var(--mono); }
 .trace-code div { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.75rem; min-width: max-content; padding: 0.04rem 0.6rem; }
 .trace-code span { color: var(--muted); text-align: right; }
 .trace-code code { font: inherit; white-space: pre; }
@@ -43,8 +43,8 @@
 .trace-bar-labels { pointer-events: none; }
 .trace-bar-labels span { position: absolute; transform: translate(-50%, -115%); color: var(--ink); font: 500 0.79rem / 1.4 var(--mono); }
 .trace-flat { position: absolute; inset: 20% 18% 14%; display: flex; justify-content: center; align-items: end; gap: 4%; }
-.trace-flat div { display: grid; align-items: end; justify-content: center; width: 15%; height: var(--bar-height); padding-bottom: 0.3rem; background: var(--raised); border: 1px solid var(--iris); color: var(--ink); font: 500 0.76rem / 1.5 var(--mono); }
-.trace-flat div[data-i="true"] { background: var(--iris); color: var(--ground); }
+.trace-flat div { display: grid; align-items: end; justify-content: center; width: 15%; height: var(--bar-height); padding-bottom: 0.3rem; background: var(--raised); border: 1px solid var(--accent); color: var(--ink); font: 500 0.76rem / 1.5 var(--mono); }
+.trace-flat div[data-i="true"] { background: var(--accent); color: var(--ground); }
 .trace-flat div[data-j="true"] { background: var(--signal); color: var(--signal-ink); }
 
 .trace-readout {
@@ -58,7 +58,7 @@
   font-size: 0.87rem;
 }
 .trace-readout strong { font-weight: 560; }
-.trace-readout code { color: var(--iris); font: 500 0.76rem / 1.5 var(--mono); }
+.trace-readout code { color: var(--accent); font: 500 0.76rem / 1.5 var(--mono); }
 .trace-variables { display: flex; gap: 0.7rem; margin-left: auto; }
 .trace-variables code:nth-child(2) { color: var(--signal); }
 

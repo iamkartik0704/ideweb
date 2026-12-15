@@ -261,6 +261,7 @@ function LandingDialog({ title, variant, children, onClose }) {
 }
 
 function Landing() {
+  const landingRef = useRef(null)
   const [preview, setPreview] = useState(previews[0])
   const [dialog, setDialog] = useState(null)
   const [heroView, setHeroView] = useState('map')
@@ -273,12 +274,28 @@ function Landing() {
     </div>
   )
 
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: entry 0% entry 70%')) return
+    if (!('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue
+        target.classList.add('scroll-arrived')
+        observer.unobserve(target)
+      }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 })
+
+    landingRef.current.querySelectorAll('[data-scroll-motion]').forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [])
+
   function openDocument(key, title, section) {
     setDialog({ title, html: documentMarkup(key, title, section) })
   }
 
   return (
-    <div className="landing" id="top">
+    <div className="landing" id="top" ref={landingRef}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header page-width">
         <Wordmark />
@@ -315,7 +332,7 @@ function Landing() {
               </a>
             </div>
           </div>
-          <div className="hero-workspace" id="workspace-preview">
+          <div className="hero-workspace" id="workspace-preview" data-scroll-motion="workspace">
             <CodeMap switcher={workspaceModes} showEditor={heroView === 'editor'}>
               <figure className="workspace-capture">
                 <img src={previews[0].src} width={previews[0].width} height={previews[0].height} alt={previews[0].description} />
@@ -351,7 +368,7 @@ function Landing() {
               ))}
             </div>
             <figure className="tour-figure">
-              <div className="preview-screen">
+              <div className="preview-screen" data-scroll-motion="capture">
                 <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} loading="lazy" />
               </div>
               <figcaption aria-live="polite">
