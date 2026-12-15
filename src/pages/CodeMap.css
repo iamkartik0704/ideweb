@@ -293,8 +293,8 @@
 
 .landing .map-node {
   position: absolute;
-  top: var(--projected-y, var(--flat-y));
-  left: var(--projected-x, var(--flat-x));
+  top: var(--flat-y);
+  left: var(--flat-x);
   min-height: 1.8rem;
   padding: 0.22rem 0.5rem;
   transform: translate(-50%, -50%);
@@ -309,6 +309,8 @@
 }
 
 .map-stage[data-view="3d"] .map-node {
+  top: var(--projected-y, var(--flat-y));
+  left: var(--projected-x, var(--flat-x));
   transform: translate(-50%, -115%);
 }
 

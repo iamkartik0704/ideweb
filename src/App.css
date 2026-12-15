@@ -61,6 +61,7 @@
   top: 0;
   left: var(--gutter);
   transform: translateY(-130%);
+  clip-path: inset(50%);
   padding: 0.65rem 1rem;
   border-radius: 4px;
   background: var(--signal);
@@ -69,6 +70,7 @@
 
 .skip-link:focus {
   transform: translateY(0.5rem);
+  clip-path: none;
 }
 
 .site-header {

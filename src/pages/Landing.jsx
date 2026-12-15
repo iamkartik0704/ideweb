@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, Maximize, Play, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Box, Maximize, Monitor, Play, X } from 'lucide-react'
 import docxContent from '../assets/docxContent.json'
 import '../App.css'
 import CodeMap from './CodeMap'
 import TraceStage from './TraceStage'
+import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
 
@@ -32,6 +33,10 @@ const platforms = [
 ]
 
 const previews = [
+  // New captures are cropped from Compile's own public/compile.mp4 demo (00:08, 00:34, 00:25).
+  { name: 'Project editor', src: '/compile-project-editor.webp', width: 1568, height: 810, description: 'Browse the project tree and switch between files in the desktop editor.' },
+  { name: 'Agent workspace', src: '/compile-agent-workspace.webp', width: 1568, height: 810, description: 'Ask the agent about a file without leaving the project.' },
+  { name: 'Trace playback', src: '/compile-algorithm-trace.webp', width: 1568, height: 810, description: 'Follow the active line and watch array values change in DSA Explainer.' },
   { name: 'Editor', src: '/2.png', width: 1920, height: 1128, description: 'Review a proposed AI edit alongside your code.' },
   { name: 'Code map', src: '/3.png', width: 1920, height: 1128, description: 'Trace how your project files connect in the codebase visualizer.' },
   { name: 'Extensions', src: '/5.png', width: 1920, height: 1128, description: 'Browse the extensions marketplace from the editor.' },
@@ -258,8 +263,15 @@ function LandingDialog({ title, variant, children, onClose }) {
 function Landing() {
   const [preview, setPreview] = useState(previews[0])
   const [dialog, setDialog] = useState(null)
+  const [heroView, setHeroView] = useState('map')
   const [clientPlatform] = useState(suggestedPlatform)
   const directDownload = platforms.find(({ name, files }) => name === clientPlatform && files.length === 1)
+  const workspaceModes = (
+    <div className="workspace-modes" role="group" aria-label="Workspace preview">
+      <button type="button" aria-pressed={heroView === 'map'} onClick={() => setHeroView('map')}><Box size={15} aria-hidden="true" /> Code map</button>
+      <button type="button" aria-pressed={heroView === 'editor'} onClick={() => setHeroView('editor')}><Monitor size={15} aria-hidden="true" /> Desktop IDE</button>
+    </div>
+  )
 
   function openDocument(key, title, section) {
     setDialog({ title, html: documentMarkup(key, title, section) })
@@ -284,9 +296,9 @@ function Landing() {
       <main id="main">
         <section className="landing-hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <h1 id="hero-title">See the shape of <span>your code.</span></h1>
+            <h1 id="hero-title">See how your <span>code connects.</span></h1>
             <p className="hero-description">
-              A desktop IDE with a built-in AI agent and an interactive 3D dependency map.
+              A desktop IDE with an AI agent, a 3D codebase map, and step-by-step algorithm playback.
             </p>
             <div className="hero-actions">
               <a
@@ -298,17 +310,27 @@ function Landing() {
                 <span className="hero-download-short">Download</span>
                 <ArrowDownToLine size={17} aria-hidden="true" />
               </a>
-              <a className="text-action hero-map-link" href="#code-map">
-                Try the map <ArrowRight size={15} aria-hidden="true" />
+              <a className="text-action hero-map-link" href="#workspace-preview">
+                Explore Compile <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>
-          <CodeMap />
+          <div className="hero-workspace" id="workspace-preview">
+            <CodeMap switcher={workspaceModes} showEditor={heroView === 'editor'}>
+              <figure className="workspace-capture">
+                <img src={previews[0].src} width={previews[0].width} height={previews[0].height} alt={previews[0].description} />
+                <figcaption>Compile’s desktop editor</figcaption>
+                <button type="button" className="icon-button preview-enlarge" aria-label="Enlarge desktop screenshot" onClick={() => setDialog({ title: previews[0].name, image: previews[0] })}>
+                  <Maximize size={16} aria-hidden="true" />
+                </button>
+              </figure>
+            </CodeMap>
+          </div>
         </section>
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
           <div className="tour-heading">
-            <h2 className="section-heading" id="tour-title">Inside Compile</h2>
+            <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
             <button type="button" className="text-action" onClick={() => setDialog({ title: 'Compile demo', video: true })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
@@ -323,8 +345,8 @@ function Landing() {
                   aria-pressed={preview === item}
                   onClick={() => setPreview(item)}
                 >
-                  {item.name}
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <img src={item.src} alt="" width={item.width} height={item.height} loading="lazy" />
+                  <span>{item.name}</span>
                 </button>
               ))}
             </div>

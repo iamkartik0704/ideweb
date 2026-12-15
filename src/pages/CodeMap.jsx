@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowLeft, ArrowRight, Box, FileCode2, Folder, RotateCcw, Search } from 'lucide-react'
+import { ArrowDownRight, ArrowLeft, ArrowRight, Box, FileCode2, Folder, Monitor, RotateCcw, Search } from 'lucide-react'
 import { byId, edges, files } from './codeMapData'
 import './CodeMap.css'
 
@@ -23,7 +23,7 @@ function FlatMap({ selected }) {
         const [x, y] = byId[from].flat.map((percent, axis) => percent * (axis ? height : width) / 100)
         const [tx, ty] = byId[to].flat.map((percent, axis) => percent * (axis ? height : width) / 100)
         const active = from === selected || to === selected
-        context.strokeStyle = active ? '#f0ba62' : '#63728a'
+        context.strokeStyle = active ? '#e5f582' : '#7779a8'
         context.lineWidth = active ? 1.65 : 1
         context.beginPath()
         context.moveTo(x, y)
@@ -75,8 +75,8 @@ function FileExplorer({ active, onSelect }) {
   )
 }
 
-export default function CodeMap() {
-  const [active, setActive] = useState('editor')
+export default function CodeMap({ switcher, showEditor, children }) {
+  const [active, setActive] = useState('app')
   const [view, setView] = useState('3D')
   const [ready, setReady] = useState(false)
   const [unavailable, setUnavailable] = useState(false)
@@ -132,38 +132,50 @@ export default function CodeMap() {
   }
 
   function beginDrag(event) {
-    if (!show3D || event.button !== 0 || event.target.closest('button')) return
+    if (!show3D || !event.isPrimary || event.button !== 0 || event.target.closest('button')) return
     event.currentTarget.setPointerCapture(event.pointerId)
-    drag.current = { x: event.clientX, y: event.clientY }
+    drag.current = { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false }
   }
 
   function moveDrag(event) {
-    if (!drag.current) return
+    if (!drag.current || !event.isPrimary) return
+    const gesture = drag.current
+    if (!gesture.moved && Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < 5) return
     const dx = event.clientX - drag.current.x
     const dy = event.clientY - drag.current.y
     scene.current?.orbit(-dx * 0.007, event.pointerType === 'touch' ? 0 : dy * 0.006)
-    drag.current = { x: event.clientX, y: event.clientY }
+    Object.assign(gesture, { x: event.clientX, y: event.clientY, moved: true })
   }
 
   function endDrag() {
     drag.current = null
   }
 
+  function releaseDrag(event) {
+    if (!event.isPrimary) return
+    if (drag.current && !drag.current.moved) {
+      const id = scene.current?.pick(event.clientX, event.clientY)
+      if (id) setActive(id)
+    }
+    endDrag()
+  }
+
   return (
     <section className="code-map" id="code-map" aria-labelledby="map-title">
-      <div className="map-toolbar">
+      <div className="map-toolbar workspace-bar">
         <div className="map-title">
-          <Box size={17} aria-hidden="true" />
-          <h2 id="map-title">Codebase Visualizer</h2>
-          <span>Dependency flow</span>
+          {showEditor ? <Monitor size={17} aria-hidden="true" /> : <Box size={17} aria-hidden="true" />}
+          <h2 id="map-title">{showEditor ? 'Compile Desktop' : 'Codebase Visualizer'}</h2>
         </div>
-        <div className="map-modes" role="group" aria-label="Map view">
+        {switcher}
+        {!showEditor && <div className="map-modes" role="group" aria-label="Map view">
           <button type="button" aria-pressed={!wants3D} onClick={() => changeView('2D')}>2D</button>
           <button type="button" aria-pressed={wants3D} disabled={unavailable} onClick={() => changeView('3D')}>3D</button>
-        </div>
+        </div>}
       </div>
 
-      <div className="map-layout">
+      {showEditor && children}
+      <div className="map-layout" hidden={showEditor}>
         <div className="map-view">
           <div
             className="map-stage"
@@ -171,7 +183,7 @@ export default function CodeMap() {
             onPointerDown={beginDrag}
             onPointerMove={moveDrag}
             onLostPointerCapture={endDrag}
-            onPointerUp={endDrag}
+            onPointerUp={releaseDrag}
             onPointerCancel={endDrag}
           >
             <div ref={sceneHost} className="map-webgl" aria-hidden="true" />
@@ -192,7 +204,7 @@ export default function CodeMap() {
                   onClick={() => setActive(file.id)}
                 >
                   <span className="map-node-full">{file.name}</span>
-                  <span className="map-node-short">{file.id[0].toUpperCase() + file.id.slice(1)}</span>
+                  <span className="map-node-short">{file.short ?? file.name.split('.')[0]}</span>
                 </button>
               ))}
             </div>
@@ -243,7 +255,7 @@ export default function CodeMap() {
           )}
         </aside>
       </div>
-      <div className="map-caption">{files.length} files · {edges.length} imports · A subset of Compile’s desktop editor</div>
+      <div className="map-caption" hidden={showEditor}>{files.length} files · {edges.length} imports · A subset of Compile’s desktop editor</div>
     </section>
   )
 }

@@ -1,28 +1,28 @@
 ---
 name: Compile
-description: A desktop IDE landing page centered on a navigable dependency map.
+description: A desktop IDE landing page centered on an interactive code map and real workspace captures.
 colors:
-  ground: "#121820"
-  surface: "#18212d"
-  raised: "#222e3e"
-  ink: "#f4f1e9"
-  muted: "#aebacc"
-  line: "#334154"
-  signal: "#f1c37d"
-  signal-ink: "#2f2316"
-  primary-hover: "#ffe0aa"
-  map-shell: "#141e2a"
-  map-ground: "#101822"
-  map-inspector: "#17212e"
-  map-rule: "#344458"
-  map-link: "#f0ba62"
+  signal: "#e5f582"
+  signal-ink: "#202617"
+  signal-hover: "#f0f9ac"
+  iris: "#b8baff"
+  stage: "#8a8de7"
+  stage-edge: "#676abe"
+  ground: "#15151b"
+  surface: "#1d1d26"
+  raised: "#282837"
+  ink: "#f2f1f7"
+  muted: "#b7b6c7"
+  line: "#39394d"
+  map-node: "#272849"
+  map-node-rule: "#62659b"
 typography:
   display:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
-    fontSize: "clamp(3.1rem, 5.55vw, 5.7rem)"
-    fontWeight: 575
-    lineHeight: 1
-    letterSpacing: "-0.047em"
+    fontSize: "clamp(3.35rem, 8vw, 8.25rem)"
+    fontWeight: 605
+    lineHeight: 0.92
+    letterSpacing: "-0.039em"
   headline:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
     fontSize: "clamp(2.35rem, 4.8vw, 4.35rem)"
@@ -31,7 +31,7 @@ typography:
     letterSpacing: "-0.039em"
   body:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
-    fontSize: "clamp(0.98rem, 1.38vw, 1.09rem)"
+    fontSize: "clamp(1rem, 1.35vw, 1.19rem)"
     lineHeight: 1.53
   label:
     fontFamily: '"Archivo Variable", system-ui, sans-serif'
@@ -42,14 +42,21 @@ typography:
     fontSize: "0.68rem"
     fontWeight: 400
     lineHeight: 1.5
+  trace-code:
+    fontFamily: '"JetBrains Mono Variable", Consolas, monospace'
+    fontSize: "clamp(0.65rem, 1.05vw, 0.81rem)"
+    fontWeight: 400
+    lineHeight: 1.65
 rounded:
   control: "4px"
   panel: "6px"
   media: "8px"
+  workspace: "12px"
 spacing:
-  page-gutter: "clamp(1.15rem, 4.4vw, 4.5rem)"
+  page-gutter: "clamp(1rem, 4vw, 4.5rem)"
   page-max: "82rem"
-  hero-gap: "clamp(1.4rem, 2.5vw, 2.3rem)"
+  hero-max: "96rem"
+  hero-gap: "clamp(1.8rem, 3vw, 3.2rem)"
 components:
   button-primary:
     backgroundColor: "{colors.signal}"
@@ -61,13 +68,33 @@ components:
     textColor: "{colors.muted}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-  code-map:
-    backgroundColor: "{colors.map-shell}"
+  button-workspace:
     textColor: "{colors.ink}"
-    rounded: "{rounded.media}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "3.12rem"
+  code-map:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.workspace}"
+  map-node:
+    backgroundColor: "{colors.map-node}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+  map-node-selected:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
   screenshot-frame:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.media}"
+  trace-workbench:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.workspace}"
+  trace-play:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+    rounded: "{rounded.control}"
+    size: "2.5rem"
   installer-panel:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.panel}"
@@ -77,20 +104,48 @@ components:
 
 ## Overview
 
-Visitors can inspect a small dependency map based on Compile’s desktop source, then step through a second 3D execution rail grounded in the DSA Explainer. The live scenes lead into an editor tour made from product screenshots.
+**Creative North Star: "Explore the workspace"**
+
+The hero opens into a full-width interactive workspace. Visitors can orbit the dependency map, inspect files, or switch to a capture of the desktop IDE. The gallery and execution trace show how the same tools work on real code.
+
+**Key Characteristics**
+
+- An iris canvas, graphite workspace chrome, and citron controls.
+- File relationships and source excerpts drawn from Compile’s desktop source.
+- Real editor captures and an execution trace computed from the demo example.
+- Archivo Variable for interface text and JetBrains Mono Variable for source details.
 
 ## Colors
 
-Midnight slate separates page, instrument, and inspector. Amber marks the download action, selected file, and connected imports. Unselected files and imports use muted blue-gray.
+Graphite forms the page, workspace chrome, and inspector. Iris lights the 3D field and the second phrase of the hero headline. Citron marks the primary download, keyboard focus, the selected file and its imports, and the active trace controls. The 2D view uses a dotted graphite field with iris connections and citron selection.
 
 ## Typography
 
-Archivo Variable carries headings and interface text. JetBrains Mono Variable identifies file labels, source excerpts, and graph metadata.
+Archivo Variable carries the comπle wordmark, oversized headline, and interface text. JetBrains Mono Variable identifies file labels, source excerpts, graph metadata, and trace readouts.
 
 ## Layout
 
-A centered introduction leads into a three-pane workspace. The source explorer and inspector frame the live scene on desktop. The inspector moves below the map at 60rem. At 40rem the scene comes first, followed by the searchable file list and inspector. Short map labels retain accessible file names.
+The hero extends to 96rem, with a centered introduction above a canvas that reaches 41rem high. On desktop, the live scene sits between the source explorer and inspector. The inspector moves below the map at 60rem. At 40rem the canvas comes first, followed by the searchable file list and inspector. Short map labels retain accessible file names.
+
+The gallery puts a large 16:9 figure above a horizontally scrollable thumbnail rail. The trace pairs source and array state side by side, then stacks the array, controls, and source at 47rem.
+
+## Elevation & Depth
+
+Thin rules separate workspace panes. The iris field frames the 3D map, whose file nodes and import links carry the depth. The trace uses an inset graphite field behind the array.
+
+## Shapes
+
+Controls have a 4px radius. The installer, gallery thumbnails, and screenshot frame use 6–8px radii. The enclosing hero workspace and trace workbench use 12px.
 
 ## Components
 
-The file finder, 3D scene, 2D diagram, and inspector share selection. The camera moves toward the selected file and renders as needed. The execution rail reuses the same visual language, with amber for the active step and blue for completed context. Reduced motion makes camera and tile changes immediate. The 2D map remains usable when WebGL is unavailable.
+- **Workspace.** The toolbar switches between Code map and Desktop IDE. The file finder, 2D and 3D views, and inspector share selection. In 3D, visitors can drag to orbit or use the rotation controls. Selection highlights the linked imports and sends a short pulse along each link. The 2D view remains usable when WebGL is unavailable.
+- **Gallery.** The Desktop IDE view and gallery use published Compile media. The gallery includes the project editor at 00:08, the DSA Explainer at 00:25, and the agent workspace at 00:34 from the recorded demo, alongside the existing screenshots. The main figure preserves the source proportions, and the enlarge control opens a media dialog.
+- **Execution trace.** The workbench follows the demo’s `sortRoutes` example with `[8, 3, 6, 2, 5]`. Each computed step synchronizes the highlighted source line, array state, and variable readout. The controls support play, pause, reset, one-step navigation, and scrubbing. A 2D bar view shows the same state when 3D is unavailable.
+
+## Do's and Don'ts
+
+- Keep the 2D view fully useful.
+- Use actual source to ground file names and import relationships.
+- Show the workspace and its tools with real product captures.
+- Honor reduced motion by removing map pulses and making graph and bar transitions immediate.

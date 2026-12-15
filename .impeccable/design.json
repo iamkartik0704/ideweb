@@ -1,40 +1,78 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T15:55:41Z",
+  "generatedAt": "2026-12-15T18:13:45Z",
   "title": "Design System for Compile",
   "extensions": {
     "colorMeta": {
       "signal": {
-        "displayName": "Amber",
-        "purpose": "Primary download, selected file, and active edges."
+        "role": "primary",
+        "displayName": "Citron",
+        "purpose": "Primary download, selection, focus, and active trace playback."
       },
       "signal-ink": {
         "role": "neutral",
-        "displayName": "Ink on lime"
+        "displayName": "Ink on citron",
+        "purpose": "Text on the citron action and selected node."
+      },
+      "signal-hover": {
+        "role": "primary",
+        "displayName": "Citron hover",
+        "purpose": "Hover fill for primary actions."
+      },
+      "iris": {
+        "role": "secondary",
+        "displayName": "Iris",
+        "purpose": "Hero emphasis and the bright center of the 3D map field."
+      },
+      "stage": {
+        "role": "secondary",
+        "displayName": "Iris field",
+        "purpose": "Midtone of the 3D map field."
+      },
+      "stage-edge": {
+        "role": "secondary",
+        "displayName": "Iris field edge",
+        "purpose": "Outer tone of the 3D map field."
       },
       "ground": {
-        "displayName": "Midnight slate",
-        "purpose": "Main page surface."
+        "role": "neutral",
+        "displayName": "Graphite ground",
+        "purpose": "Landing-page background and 2D map field."
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Field-green surface"
+        "displayName": "Graphite chrome",
+        "purpose": "Workspace panes, dialogs, and gallery thumbnails."
       },
       "raised": {
         "role": "neutral",
-        "displayName": "Field-green highlight"
+        "displayName": "Graphite highlight",
+        "purpose": "Hover and selected control surfaces."
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Near-white ink"
+        "displayName": "Near-white ink",
+        "purpose": "Headings, actions, and regular interface text."
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted ink"
+        "displayName": "Muted ink",
+        "purpose": "Supporting interface text."
       },
       "line": {
         "role": "neutral",
-        "displayName": "Section and panel rule"
+        "displayName": "Graphite rule",
+        "purpose": "Section, pane, and control borders."
+      },
+      "map-node": {
+        "role": "neutral",
+        "displayName": "Map node",
+        "purpose": "Unselected file label on the map."
+      },
+      "map-node-rule": {
+        "role": "neutral",
+        "displayName": "Map node rule",
+        "purpose": "Border on unselected file labels."
       }
     },
     "typographyMeta": {
@@ -57,6 +95,10 @@
       "code": {
         "displayName": "Editor code",
         "purpose": "File names, paths, metadata, and source excerpts."
+      },
+      "trace-code": {
+        "displayName": "Trace source",
+        "purpose": "The algorithm listing beside the array state."
       }
     },
     "shadows": [
@@ -73,17 +115,26 @@
         "purpose": "Color change for focused and selected files."
       },
       {
+        "name": "map-import-pulse",
+        "value": "730ms",
+        "purpose": "A selection sends citron pulses along connected imports when reduced motion is off."
+      },
+      {
         "name": "reveal-preview",
         "value": "180ms ease-out",
         "purpose": "Fades in a selected screenshot when reduced motion is off."
       },
       {
         "name": "trace-step",
-        "value": "2300ms interval",
-        "purpose": "Advances the execution rail through the active algorithm line and variable state."
+        "value": "850ms",
+        "purpose": "Advances the trace while playback is active and the workbench is near the viewport."
       }
     ],
     "breakpoints": [
+      {
+        "name": "narrower-map-panes",
+        "value": "72rem"
+      },
       {
         "name": "stacked-map-inspector",
         "value": "60rem"
@@ -93,12 +144,24 @@
         "value": "52rem"
       },
       {
+        "name": "stacked-trace",
+        "value": "47rem"
+      },
+      {
         "name": "map-first-mobile-layout",
         "value": "40rem"
       },
       {
-        "name": "stacked-tour-and-downloads",
+        "name": "compact-navigation-and-downloads",
         "value": "38rem"
+      },
+      {
+        "name": "compact-trace-controls",
+        "value": "24rem"
+      },
+      {
+        "name": "compact-hero-controls",
+        "value": "22rem"
       }
     ]
   },
@@ -107,24 +170,24 @@
       "name": "Primary download action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The amber action that opens the installer or download picker.",
+      "description": "The citron action that opens the installer or download picker.",
       "html": "<a class=\"ds-primary\" href=\"#download\">Download Compile <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M5 21h14\"/></svg></a>",
-      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding-inline: 1.05rem; border-radius: 4px; background: var(--signal, #f1c37d); color: var(--signal-ink, #2f2316); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease; } .ds-primary:hover { background: #ffe0aa; } .ds-primary:focus-visible { outline: 2px solid var(--signal, #f1c37d); outline-offset: 4px; } .ds-primary:active { transform: translateY(1px); } @media (max-width: 38rem) { .ds-primary { padding-inline: 0.72rem; font-size: 0.83rem; } }"
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding-inline: 1.05rem; border-radius: 4px; background: var(--signal, #e5f582); color: var(--signal-ink, #202617); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease; } .ds-primary:hover { background: var(--signal-hover, #f0f9ac); } .ds-primary:focus-visible { outline: 2px solid var(--signal, #e5f582); outline-offset: 4px; } .ds-primary:active { transform: translateY(1px); } @media (max-width: 38rem) { .ds-primary { padding-inline: 0.72rem; font-size: 0.83rem; } }"
     },
     {
       "name": "Supporting text action",
       "kind": "button",
-      "refersTo": "button-text",
-      "description": "A muted text action beside a download or section title.",
-      "html": "<a class=\"ds-text-action\" href=\"#gallery\">See the workspace <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
-      "css": ".ds-text-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 2.45rem; padding-block: 0.35rem; border-radius: 4px; color: var(--muted, #aebacc); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: color 160ms ease; } .ds-text-action:hover { color: var(--signal, #f1c37d); } .ds-text-action:focus-visible { outline: 2px solid var(--signal, #f1c37d); outline-offset: 4px; }"
+      "refersTo": "button-workspace",
+      "description": "The outlined hero action that jumps to the interactive workspace.",
+      "html": "<a class=\"ds-text-action\" href=\"#workspace-preview\">Explore Compile <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-text-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding: 0.42rem 0.85rem; border: 1px solid var(--line, #39394d); border-radius: 4px; color: var(--ink, #f2f1f7); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease, border-color 160ms ease; } .ds-text-action:hover { border-color: var(--signal, #e5f582); background: var(--raised, #282837); } .ds-text-action:focus-visible { outline: 2px solid var(--signal, #e5f582); outline-offset: 4px; } @media (max-width: 40rem) { .ds-text-action { padding-inline: 0.58rem; font-size: 0.83rem; } }"
     },
     {
       "name": "Header navigation",
       "kind": "nav",
       "description": "The compact interface links in the ruled header.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#gallery\">Workspace</a><button type=\"button\">Extensions</button><button type=\"button\">AI Agent</button><button type=\"button\">Docs</button></nav>",
-      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.95rem; color: var(--muted, #aebacc); font: 520 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; } .ds-nav :is(a, button) { padding: 0.65rem 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer; transition: color 150ms ease; } .ds-nav :is(a, button):hover { color: var(--ink, #f4f1e9); } .ds-nav :is(a, button):focus-visible { outline: 2px solid var(--signal, #f1c37d); outline-offset: 4px; } @media (max-width: 52rem) { .ds-nav { gap: 0 1rem; } } @media (max-width: 38rem) { .ds-nav { justify-content: space-between; gap: 0 0.5rem; font-size: 0.81rem; } }"
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.95rem; color: var(--muted, #b7b6c7); font: 520 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; } .ds-nav :is(a, button) { padding: 0.65rem 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer; transition: color 150ms ease; } .ds-nav :is(a, button):hover { color: var(--ink, #f2f1f7); } .ds-nav :is(a, button):focus-visible { outline: 2px solid var(--signal, #e5f582); outline-offset: 4px; } @media (max-width: 52rem) { .ds-nav { gap: 0 1rem; } } @media (max-width: 38rem) { .ds-nav { justify-content: space-between; gap: 0 0.5rem; font-size: 0.81rem; } }"
     },
     {
       "name": "Installer platform picker",
@@ -132,22 +195,39 @@
       "refersTo": "installer-panel",
       "description": "The operating-system choice at the top of the download panel.",
       "html": "<div class=\"ds-installer\"><fieldset class=\"ds-platforms\" aria-label=\"Operating system\"><label class=\"ds-platform\"><input type=\"radio\" name=\"ds-compile-platform\" checked><span>Windows</span></label><label class=\"ds-platform\"><input type=\"radio\" name=\"ds-compile-platform\"><span>macOS</span></label><label class=\"ds-platform\"><input type=\"radio\" name=\"ds-compile-platform\"><span>Linux</span></label></fieldset></div>",
-      "css": ".ds-installer { overflow: hidden; border: 1px solid var(--line, #334154); border-radius: 6px; background: var(--surface, #18212d); color: var(--ink, #f4f1e9); } .ds-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line, #334154); } .ds-platform { position: relative; display: grid; cursor: pointer; } .ds-platform + .ds-platform { border-left: 1px solid var(--line, #334154); } .ds-platform input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-platform span { display: grid; place-items: center; min-height: 2.45rem; padding: 0.28rem; color: var(--muted, #aebacc); font: 590 0.86rem / 1.5 'Archivo Variable', system-ui, sans-serif; transition: background 150ms ease, color 150ms ease; } .ds-platform input:checked + span, .ds-platform:hover span { background: #354153; color: var(--signal, #f1c37d); } .ds-platform input:checked + span { box-shadow: inset 0 -2px var(--signal, #f1c37d); } .ds-platform input:focus-visible + span { outline: 2px solid var(--signal, #f1c37d); outline-offset: -4px; }"
+      "css": ".ds-installer { overflow: hidden; border: 1px solid var(--line, #39394d); border-radius: 6px; background: var(--surface, #1d1d26); color: var(--ink, #f2f1f7); } .ds-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line, #39394d); } .ds-platform { position: relative; display: grid; cursor: pointer; } .ds-platform + .ds-platform { border-left: 1px solid var(--line, #39394d); } .ds-platform input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-platform span { display: grid; place-items: center; min-height: 2.45rem; padding: 0.28rem; color: var(--muted, #b7b6c7); font: 590 0.86rem / 1.5 'Archivo Variable', system-ui, sans-serif; transition: background 150ms ease, color 150ms ease; } .ds-platform input:checked + span, .ds-platform:hover span { background: var(--raised, #282837); color: var(--signal, #e5f582); } .ds-platform input:checked + span { box-shadow: inset 0 -2px var(--signal, #e5f582); } .ds-platform input:focus-visible + span { outline: 2px solid var(--signal, #e5f582); outline-offset: -4px; }"
+    },
+    {
+      "name": "Map file label",
+      "kind": "custom",
+      "refersTo": "map-node",
+      "description": "Selected and unselected file labels over the iris map field.",
+      "html": "<div class=\"ds-map-labels\" role=\"group\" aria-label=\"Files on the dependency map\"><button class=\"ds-map-label\" type=\"button\" aria-pressed=\"true\">App.jsx</button><button class=\"ds-map-label\" type=\"button\" aria-pressed=\"false\">CodeEditor.jsx</button></div>",
+      "css": ".ds-map-labels { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: center; padding: 0.55rem 1rem; border-radius: 12px; background: radial-gradient(ellipse at 44% 34%, var(--iris, #b8baff), var(--stage, #8a8de7) 65%, #676abe); } .ds-map-label { min-height: 1.8rem; padding: 0.22rem 0.5rem; border: 1px solid #62659b; border-radius: 4px; background: #272849; color: var(--ink, #f2f1f7); font: 500 clamp(0.62rem, 0.89vw, 0.78rem) / 1.25 var(--mono, 'JetBrains Mono Variable', Consolas, monospace); white-space: nowrap; cursor: pointer; transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; } .ds-map-label[aria-pressed='true'] { background: var(--signal, #e5f582); border-color: var(--signal, #e5f582); color: var(--signal-ink, #202617); } .ds-map-label:hover { border-color: var(--signal, #e5f582); } .ds-map-label:focus-visible { outline: 2px solid var(--signal, #e5f582); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-map-label { transition: none; } }"
+    },
+    {
+      "name": "Execution trace controls",
+      "kind": "custom",
+      "refersTo": "trace-play",
+      "description": "Playback, step navigation, reset, and scrubbing for the algorithm trace.",
+      "html": "<div class=\"ds-trace-controls\" role=\"group\" aria-label=\"Execution trace controls\"><button type=\"button\" aria-label=\"Reset trace\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 1 9 9 9.75 9.75 0 0 1-6.74-2.74L3 15\"/><path d=\"M3 21v-6h6\"/></svg></button><button type=\"button\" aria-label=\"Previous step\" disabled><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg></button><button type=\"button\" class=\"ds-trace-play\" aria-label=\"Play trace\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4a1 1 0 0 1 1.55-.83l14 8a1 1 0 0 1 0 1.66l-14 8A1 1 0 0 1 5 20z\"/></svg></button><button type=\"button\" aria-label=\"Next step\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></button><input type=\"range\" aria-label=\"Trace step\" min=\"0\" max=\"16\" value=\"0\"><output>1 / 17</output></div>",
+      "css": ".ds-trace-controls { display: grid; grid-template-columns: repeat(4, auto) minmax(2rem, 1fr) auto; align-items: center; gap: 0.35rem; padding: 0.45rem 0.65rem; border-top: 1px solid var(--line, #39394d); background: var(--surface, #1d1d26); } .ds-trace-controls button { display: grid; place-items: center; width: 2.5rem; min-height: 2.5rem; border: 0; border-radius: 4px; background: transparent; color: var(--ink, #f2f1f7); cursor: pointer; } .ds-trace-controls button:not(:disabled):hover { background: var(--raised, #282837); } .ds-trace-controls button:disabled { cursor: default; opacity: 0.38; } .ds-trace-controls .ds-trace-play { background: var(--signal, #e5f582); color: var(--signal-ink, #202617); } .ds-trace-controls button.ds-trace-play:hover { background: var(--signal-hover, #f0f9ac); } .ds-trace-controls input { width: calc(100% - 0.8rem); min-width: 0; margin-inline: 0.4rem; accent-color: var(--signal, #e5f582); } .ds-trace-controls output { min-width: 4rem; color: var(--muted, #b7b6c7); text-align: right; font: 500 0.7rem / 1.5 var(--mono, 'JetBrains Mono Variable', Consolas, monospace); } .ds-trace-controls :is(button, input):focus-visible { outline: 2px solid var(--signal, #e5f582); outline-offset: 4px; } @media (max-width: 24rem) { .ds-trace-controls button { width: 2rem; } }"
     }
   ],
   "narrative": {
-    "northStar": "Explore the source",
-    "overview": "A centered introduction leads into a live workspace with a searchable source explorer, a 2D or 3D dependency map, a selected-file inspector, and a second 3D execution trace.",
+    "northStar": "Explore the workspace",
+    "overview": "The hero opens into a full-width interactive workspace. Visitors can orbit the dependency map, inspect files, or switch to a capture of the desktop IDE. The gallery and execution trace show how the same tools work on real code.",
     "keyCharacteristics": [
-      "Midnight slate surfaces and a single amber selection color.",
-      "Real imports and source excerpts.",
-      "A product screenshot rail plus a source-grounded execution trace.",
-      "Archivo Variable for type and JetBrains Mono Variable for source details."
+      "An iris canvas, graphite workspace chrome, and citron controls.",
+      "File relationships and source excerpts drawn from Compile’s desktop source.",
+      "Real editor captures and an execution trace computed from the demo example.",
+      "Archivo Variable for interface text and JetBrains Mono Variable for source details."
     ],
     "dos": [
       "Keep the 2D view fully useful.",
       "Use actual source to ground file names and import relationships.",
-      "Respect reduced motion when moving the camera or tiles."
+      "Show the workspace and its tools with real product captures.",
+      "Honor reduced motion by removing map pulses and making graph and bar transitions immediate."
     ]
   }
 }

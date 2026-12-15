@@ -2,91 +2,165 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
 import './TraceStage.css'
 
-const frames = [
-  { line: 10, label: 'for loop', values: [['i', '1'], ['runSum', '0'], ['maxi', '0']] },
-  { line: 12, label: 'read value', values: [['i', '2'], ['runSum', '1'], ['maxi', '1']] },
-  { line: 15, label: 'extend window', values: [['i', '3'], ['runSum', '3'], ['maxi', '3']] },
-  { line: 20, label: 'commit maximum', values: [['i', '4'], ['runSum', '2'], ['maxi', '3']] },
+// The function and input are visible in Compile's demo at 00:25.
+const source = [
+  '// Keep the lowest-cost routes first.',
+  'function sortRoutes(costs) {',
+  '  for (let i = 1; i < costs.length; i++) {',
+  '    const cost = costs[i];',
+  '    let j = i - 1;',
+  '',
+  '    while (j >= 0 && costs[j] > cost) {',
+  '      costs[j + 1] = costs[j];',
+  '      j--;',
+  '    }',
+  '',
+  '    costs[j + 1] = cost;',
+  '  }',
+  '',
+  '  return costs;',
+  '}',
 ]
 
-const codeLines = [
-  [9, 'int runSum = 0;'],
-  [10, 'for (int i = 0; i < n; i++) {'],
-  [12, '  runSum += nums[i];'],
-  [15, '  maxi = max(maxi, runSum);'],
-  [20, '  if (runSum < 0) runSum = 0;'],
-]
+function traceSortRoutes() {
+  const costs = [8, 3, 6, 2, 5]
+  const frames = []
+  function capture(line, label, variables = {}) {
+    frames.push({ line, label, variables, dataStructureState: [...costs] })
+  }
+
+  capture(2, 'Read the input array')
+  for (let i = 1; i < costs.length; i++) {
+    const cost = costs[i]
+    let j = i - 1
+    capture(7, `Compare ${costs[j]} with ${cost}`, { i, j, cost })
+    while (j >= 0 && costs[j] > cost) {
+      costs[j + 1] = costs[j]
+      capture(8, `Move ${costs[j]} one place right`, { i, j, cost })
+      j--
+    }
+    costs[j + 1] = cost
+    capture(12, `Insert ${cost} at index ${j + 1}`, { i, j, cost })
+  }
+  capture(15, 'Return the sorted array')
+  return frames
+}
+
+const frames = traceSortRoutes()
+const lastStep = frames.length - 1
 
 export default function TraceStage() {
   const host = useRef(null)
   const scene = useRef(null)
+  const labels = useRef([])
   const [active, setActive] = useState(0)
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const [nearby, setNearby] = useState(false)
+  const [shouldLoad, setShouldLoad] = useState(false)
   const [ready, setReady] = useState(false)
+  const currentFrame = useRef(frames[0])
+  const frame = frames[active]
 
   useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setNearby(entry.isIntersecting)
+      if (entry.isIntersecting) setShouldLoad(true)
+    }, { rootMargin: '220px' })
+    observer.observe(host.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!shouldLoad) return
     let cancelled = false
+    function fallback(event) {
+      event?.preventDefault()
+      setReady(false)
+    }
     import('./renderTraceStage').then(({ default: render }) => {
       if (cancelled) return
-      scene.current = render(host.current, 0)
+      scene.current = render(host.current, labels, currentFrame.current, fallback)
       setReady(true)
-    }).catch(() => setReady(false))
+    }).catch(() => { if (!cancelled) fallback() })
     return () => {
       cancelled = true
       scene.current?.dispose()
       scene.current = null
     }
-  }, [])
+  }, [shouldLoad])
 
   useEffect(() => {
-    scene.current?.select(active)
-  }, [active])
+    currentFrame.current = frame
+    scene.current?.select(frame)
+  }, [frame])
 
   useEffect(() => {
-    if (!playing) return undefined
-    const timer = window.setInterval(() => setActive((value) => (value + 1) % frames.length), 2300)
-    return () => window.clearInterval(timer)
-  }, [playing])
+    if (!playing || active === lastStep || !nearby) return
+    const timer = window.setTimeout(() => setActive(active + 1), 850)
+    return () => window.clearTimeout(timer)
+  }, [active, playing, nearby])
 
-  const frame = frames[active]
+  function move(next) {
+    setPlaying(false)
+    setActive(next)
+  }
 
+  const isPlaying = playing && active !== lastStep
   return (
     <section className="trace-section page-width" id="trace" aria-labelledby="trace-title">
       <div className="trace-heading">
-        <div>
-          <p className="eyebrow">DSA Explainer / live trace</p>
-          <h2 className="section-heading" id="trace-title">Then watch it run.</h2>
-        </div>
-        <p className="trace-intro">Compile turns a running algorithm into a readable sequence: active line, changing variables, no guesswork.</p>
+        <h2 className="section-heading" id="trace-title">See what changes at each line.</h2>
+        <p>Step through the same sorting example shown in Compile’s DSA Explainer.</p>
       </div>
-
       <div className="trace-workbench">
-        <div className="trace-copy">
-          <div className="trace-copy-top">
-            <span className="trace-kicker">findMaxLength.cpp</span>
-            <span className="trace-status"><i aria-hidden="true" /> {ready ? 'Live' : 'Loading'}</span>
-          </div>
-          <p className="trace-step">{frame.label}</p>
-          <div className="trace-values" aria-live="polite">
-            {frame.values.map(([name, value]) => <div key={name}><span>{name}</span><strong>{value}</strong></div>)}
-          </div>
-          <div className="trace-controls" role="group" aria-label="Execution trace controls">
-            <button type="button" aria-label="Previous step" onClick={() => setActive((value) => (value - 1 + frames.length) % frames.length)}><ChevronLeft size={17} /></button>
-            <button type="button" className="trace-play" aria-label={playing ? 'Pause trace' : 'Play trace'} onClick={() => setPlaying((value) => !value)}>{playing ? <Pause size={16} /> : <Play size={16} />}</button>
-            <button type="button" aria-label="Next step" onClick={() => setActive((value) => (value + 1) % frames.length)}><ChevronRight size={17} /></button>
-            <button type="button" className="trace-reset" aria-label="Reset trace" onClick={() => { setActive(0); setPlaying(true) }}><RotateCcw size={15} /></button>
+        <div className="trace-file">
+          <div className="trace-filename">sort-routes.js</div>
+          <div className="trace-code" aria-label="Algorithm source">
+            {source.map((line, index) => (
+              <div className={frame.line === index + 1 ? 'is-active' : ''} key={index}>
+                <span aria-hidden="true">{index + 1}</span><code>{line || ' '}</code>
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="trace-scene" data-ready={ready}>
-          <div ref={host} className="trace-webgl" aria-hidden="true" />
-          <div className="trace-scene-label trace-scene-label--top">execution rail</div>
-          <div className="trace-scene-label trace-scene-label--bottom">step {active + 1} / {frames.length}</div>
+        <div className="trace-model">
+          <div className="trace-model-meta"><span>Array state</span><span>Line {frame.line}</span></div>
+          <div className="trace-scene" data-ready={ready}>
+            <div ref={host} className="trace-webgl" aria-hidden="true" />
+            <div className="trace-bar-labels" aria-hidden="true" hidden={!ready}>
+              {frame.dataStructureState.map((value, index) => (
+                <span key={index} ref={(node) => { labels.current[index] = node }}>{value}</span>
+              ))}
+            </div>
+            {!ready && (
+              <div className="trace-flat" aria-hidden="true">
+                {frame.dataStructureState.map((value, index) => (
+                  <div key={index} data-i={frame.variables.i === index} data-j={frame.variables.j === index} style={{ '--bar-height': `${value / 8 * 100}%` }}>{value}</div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="trace-readout" aria-live={isPlaying ? 'off' : 'polite'}>
+            <strong>{frame.label}</strong>
+            <code>[{frame.dataStructureState.join(', ')}]</code>
+            {Object.entries(frame.variables).length > 0 && (
+              <div className="trace-variables">
+                {Object.entries(frame.variables).map(([name, value]) => <code key={name}>{name} = {value}</code>)}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-
-      <div className="trace-code" aria-label="Algorithm source">
-        {codeLines.map(([line, code]) => <div className={frame.line === line ? 'is-active' : ''} key={line}><span>{line}</span><code>{code}</code></div>)}
+        <div className="trace-controls" role="group" aria-label="Execution trace controls">
+          <button type="button" aria-label="Reset trace" onClick={() => move(0)}><RotateCcw size={16} aria-hidden="true" /></button>
+          <button type="button" aria-label="Previous step" disabled={active === 0} onClick={() => move(active - 1)}><ChevronLeft size={19} aria-hidden="true" /></button>
+          <button type="button" className="trace-play" aria-label={isPlaying ? 'Pause trace' : 'Play trace'} onClick={() => {
+            if (active === lastStep) setActive(0)
+            setPlaying(!isPlaying)
+          }}>{isPlaying ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}</button>
+          <button type="button" aria-label="Next step" disabled={active === lastStep} onClick={() => move(active + 1)}><ChevronRight size={19} aria-hidden="true" /></button>
+          <input type="range" aria-label="Trace step" min="0" max={lastStep} value={active} onChange={(event) => move(Number(event.target.value))} />
+          <output>{active + 1} / {frames.length}</output>
+        </div>
       </div>
     </section>
   )
