@@ -1,4 +1,4 @@
-Compile 2.0 uses **Go and Wails v3** for the desktop backend. The editor still runs on React, Vite, and Monaco. On Windows, Wails displays that interface in WebView2 instead of shipping a bundled Chromium browser with the installer.
+comπle 2.0 uses **Go and Wails v3** for the desktop backend. The editor still runs on React, Vite, and Monaco. On Windows, Wails displays that interface in WebView2 instead of shipping a bundled Chromium browser with the installer.
 
 ## How the editor talks to Go
 
@@ -21,7 +21,7 @@ Keeping the renderer’s API in place let the backend move over one feature at a
 - **Docker isolation.** Docker-backed runs use disposable containers with networking disabled and limits on resources, runtime, and output. The integrated terminal runs your local shell.
 - **Provider keys.** The app encrypts saved provider keys at rest with AES-256-GCM. The operating system’s keyring holds the encryption key. AI requests can include workspace context or attachments you choose to send to your provider.
 
-## Install Compile 2.0
+## Install comπle 2.0
 
 - **Windows.** Download the v2.0.0 installer. The published installer is about **8.95 MiB**, down from about **134 MiB** for the Windows v1.1.17 installer. These figures measure download size.
 - **Linux x64.** Use the v2.0.0 `.deb` for Debian or Ubuntu, or choose the portable `.tar.gz`.
@@ -32,6 +32,6 @@ The desktop installers ship the application. Language servers, compilers, debugg
 ## Read more
 
 - [Kartik’s migration write-up on Substack](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in)
-- [Compile v2.0.0 release and downloads](https://github.com/iamkartik0704/compile/releases/tag/v2.0.0)
-- [Compile’s frontend adapter at v2.0.0](https://github.com/iamkartik0704/compile/blob/91c90a5a83e31e49ac085a64b3e270fdf6468152/src/renderer/src/services/wailsApiBridge.js)
+- [comπle v2.0.0 release and downloads](https://github.com/iamkartik0704/compile/releases/tag/v2.0.0)
+- [comπle’s frontend adapter at v2.0.0](https://github.com/iamkartik0704/compile/blob/91c90a5a83e31e49ac085a64b3e270fdf6468152/src/renderer/src/services/wailsApiBridge.js)
 - [How the Wails v3 architecture works](https://v3.wails.io/concepts/architecture/)

@@ -1,9 +1,9 @@
-Compile brings the editor, terminal, source control, and AI agent into one desktop workspace. In v2.0.0, React and Monaco still handle the editing interface while Go services handle desktop work through Wails v3.
+comπle brings the editor, terminal, source control, and AI agent into one desktop workspace. In v2.0.0, React and Monaco still handle the editing interface while Go services handle desktop work through Wails v3.
 
 ## Work in a project
 
 - Open a folder, browse its file tree, and work across editor tabs and split panes. A Go file watcher keeps the explorer in sync with changes on disk.
-- Run commands from the integrated terminal. Compile manages the shell session through its Go pseudoterminal service.
+- Run commands from the integrated terminal. comπle manages the shell session through its Go pseudoterminal service.
 - Review repository history and work with Git from the editor. The Git service runs the Git executable against the active workspace.
 
 ## Navigate and debug code

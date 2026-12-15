@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
 import './TraceStage.css'
 
-// The function and input are visible in Compile's demo at 00:25.
+// The function and input are visible in comπle's demo at 00:25.
 const source = [
   '// Keep the lowest-cost routes first.',
   'function sortRoutes(costs) {',
@@ -110,7 +110,7 @@ export default function TraceStage() {
     <section className="trace-section page-width" id="trace" aria-labelledby="trace-title">
       <div className="trace-heading">
         <h2 className="section-heading" id="trace-title">See what changes at each line.</h2>
-        <p>Step through the same sorting example shown in Compile’s DSA Explainer.</p>
+        <p>Step through the same sorting example shown in comπle’s DSA Explainer.</p>
       </div>
       <div className="trace-workbench">
         <div className="trace-file">

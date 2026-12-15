@@ -168,7 +168,7 @@ export default function CodeMap({ switcher, showEditor, children }) {
       <div className="map-toolbar workspace-bar">
         <div className="map-title">
           {showEditor ? <Monitor size={17} aria-hidden="true" /> : <Box size={17} aria-hidden="true" />}
-          <h2 id="map-title">{showEditor ? 'Compile Desktop' : 'Codebase Visualizer'}</h2>
+          <h2 id="map-title">{showEditor ? 'comπle Desktop' : 'Codebase Visualizer'}</h2>
         </div>
         {switcher}
         {!showEditor && <div className="map-modes" role="group" aria-label="Map view">
@@ -258,7 +258,7 @@ export default function CodeMap({ switcher, showEditor, children }) {
           )}
         </aside>
       </div>
-      <div className="map-caption" hidden={showEditor}>{files.length} files · {edges.length} imports · A subset of Compile’s desktop editor</div>
+      <div className="map-caption" hidden={showEditor}>{files.length} files · {edges.length} imports · A subset of comπle’s desktop editor</div>
     </section>
   )
 }

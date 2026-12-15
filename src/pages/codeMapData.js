@@ -1,4 +1,4 @@
-// A curated subset of imports in Compile's Wails renderer.
+// A curated subset of imports in comπle's Wails renderer.
 export const files = [
   {
     id: 'app', name: 'App.jsx', path: 'App.jsx', kind: 'Workspace shell',

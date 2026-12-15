@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-15T18:13:45Z",
-  "title": "Design System for Compile",
+  "title": "Design System for comπle",
   "extensions": {
     "colorMeta": {
       "signal": {
@@ -206,7 +206,7 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The amber action that opens the installer or download picker.",
-      "html": "<a class=\"ds-primary\" href=\"#download\">Download Compile <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M5 21h14\"/></svg></a>",
+      "html": "<a class=\"ds-primary\" href=\"#download\">Download comπle <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M5 21h14\"/></svg></a>",
       "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding-inline: 1.05rem; border-radius: 4px; background: var(--signal, #f0c584); color: var(--signal-ink, #2b2317); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease; } .ds-primary:hover { background: var(--signal-hover, #ffda9f); } .ds-primary:focus-visible { outline: 2px solid var(--signal, #f0c584); outline-offset: 4px; } .ds-primary:active { transform: translateY(1px); } @media (max-width: 38rem) { .ds-primary { padding-inline: 0.72rem; font-size: 0.83rem; } }"
     },
     {
@@ -214,7 +214,7 @@
       "kind": "button",
       "refersTo": "button-workspace",
       "description": "The outlined hero action that jumps to the interactive workspace.",
-      "html": "<a class=\"ds-text-action\" href=\"#workspace-preview\">Explore Compile <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "html": "<a class=\"ds-text-action\" href=\"#workspace-preview\">Explore comπle <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
       "css": ".ds-text-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding: 0.42rem 0.85rem; border: 1px solid var(--border-strong, #748c7c); border-radius: 4px; color: var(--ink, #f4f2e9); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease, border-color 160ms ease; } .ds-text-action:hover { border-color: var(--signal, #f0c584); background: var(--raised, #24332a); } .ds-text-action:focus-visible { outline: 2px solid var(--signal, #f0c584); outline-offset: 4px; } @media (max-width: 40rem) { .ds-text-action { padding-inline: 0.58rem; font-size: 0.83rem; } }"
     },
     {
@@ -254,7 +254,7 @@
     "overview": "The hero opens into a full-width interactive workspace. Visitors can orbit the dependency map, inspect files, or switch to a capture of the desktop IDE. The gallery and execution trace show how the same tools work on real code.",
     "keyCharacteristics": [
       "A sage canvas, pine workspace chrome, muted rose-red accents, and amber controls.",
-      "File relationships and source excerpts drawn from Compile’s desktop source.",
+      "File relationships and source excerpts drawn from comπle’s desktop source.",
       "Real editor captures and an execution trace computed from the demo example.",
       "Archivo Variable for interface text and JetBrains Mono Variable for source details."
     ],

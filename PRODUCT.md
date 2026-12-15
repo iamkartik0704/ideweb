@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Developers evaluating or downloading Compile, a desktop IDE for Windows, macOS, and Linux.
+Developers evaluating or downloading comπle, a desktop IDE for Windows, macOS, and Linux.
 
 ## Product Purpose
 
@@ -24,7 +24,7 @@ Distribute the existing platform builds through GitHub Releases. The macOS build
 
 ## Brand Commitments
 
-Compile uses the comπle wordmark. The third landing-page direction is free to depart from the earlier reference.
+comπle uses the comπle wordmark. The third landing-page direction is free to depart from the earlier reference.
 
 ## Evidence on Hand
 

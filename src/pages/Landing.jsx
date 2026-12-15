@@ -47,7 +47,7 @@ const platforms = [
 ]
 
 const previews = [
-  // New captures are cropped from Compile's own public/compile.mp4 demo (00:08, 00:34, 00:25).
+  // New captures are cropped from comπle's own public/compile.mp4 demo (00:08, 00:34, 00:25).
   { name: 'Project editor', src: '/compile-project-editor.webp', width: 1568, height: 810, description: 'Browse the project tree and switch between files in the desktop editor.' },
   { name: 'Agent workspace', src: '/compile-agent-workspace.webp', width: 1568, height: 810, description: 'Ask the agent about a file without leaving the project.' },
   { name: 'Trace playback', src: '/compile-algorithm-trace.webp', width: 1568, height: 810, description: 'Follow the active line and watch array values change in DSA Explainer.' },
@@ -174,7 +174,7 @@ function DownloadPicker() {
         </fieldset>
         <div className="installer-build">
           <div className="build-meta">
-            <strong>Compile v{version}</strong>
+            <strong>comπle v{version}</strong>
             <span>{details}</span>
           </div>
           <div className="installer-actions">
@@ -205,7 +205,7 @@ function DownloadPicker() {
 
 function Wordmark() {
   return (
-    <a href="#top" className="wordmark" aria-label="Compile home">
+    <a href="#top" className="wordmark" aria-label="comπle home">
       <span className="wordmark-icon" aria-hidden="true">π</span>
       <span aria-hidden="true">comπle</span>
     </a>
@@ -313,14 +313,14 @@ function Landing() {
               <a
                 className="primary-action"
                 href={directDownload ? downloadUrl(directDownload.version, directDownload.files[0]) : '#download'}
-                aria-label={directDownload ? `Download for ${clientPlatform}` : 'Download Compile'}
+                aria-label={directDownload ? `Download for ${clientPlatform}` : 'Download comπle'}
               >
-                <span className="hero-download-full">{directDownload ? `Download for ${clientPlatform}` : 'Download Compile'}</span>
+                <span className="hero-download-full">{directDownload ? `Download for ${clientPlatform}` : 'Download comπle'}</span>
                 <span className="hero-download-short">Download</span>
                 <ArrowDownToLine size={17} aria-hidden="true" />
               </a>
               <a className="text-action hero-map-link" href="#workspace-preview">
-                Explore Compile <ArrowRight size={15} aria-hidden="true" />
+                Explore comπle <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -332,7 +332,7 @@ function Landing() {
                     <img src={previews[0].src} width={previews[0].width} height={previews[0].height} alt={previews[0].description} />
                   </div>
                 </div>
-                <figcaption>Compile’s desktop editor</figcaption>
+                <figcaption>comπle’s desktop editor</figcaption>
                 <button type="button" className="icon-button preview-enlarge" aria-label="Enlarge desktop screenshot" onClick={() => setDialog({ title: previews[0].name, image: previews[0] })}>
                   <Maximize size={16} aria-hidden="true" />
                 </button>
@@ -344,12 +344,12 @@ function Landing() {
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
           <div className="tour-heading">
             <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
-            <button type="button" className="text-action" onClick={() => setDialog({ title: 'Compile demo', video: true })}>
+            <button type="button" className="text-action" onClick={() => setDialog({ title: 'comπle demo', video: true })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
           </div>
 
-          <nav className="gallery-index" aria-label="Jump to a Compile screenshot">
+          <nav className="gallery-index" aria-label="Jump to a comπle screenshot">
             {previews.map((item, index) => (
               <a key={item.src} href={`#compile-screenshot-${index + 1}`}>{item.name}</a>
             ))}
@@ -413,8 +413,8 @@ function Landing() {
 
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
-            <h2 className="section-heading" id="release-title">Get Compile</h2>
-            <p>Compile 2.0 is available for Windows and Linux. The previous release is available for Apple Silicon Macs.</p>
+            <h2 className="section-heading" id="release-title">Get comπle</h2>
+            <p>comπle 2.0 is available for Windows and Linux. The previous release is available for Apple Silicon Macs.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker />
@@ -424,7 +424,7 @@ function Landing() {
       <footer className="site-footer page-width">
         <div>
           <Wordmark />
-          <p>© {new Date().getFullYear()} Compile IDE</p>
+          <p>© {new Date().getFullYear()} comπle IDE</p>
         </div>
         <nav className="footer-nav" aria-label="Company and support">
           {footerSections.map(([section, title]) => (
@@ -445,8 +445,8 @@ function Landing() {
           {dialog.html && <div className="document-copy" dangerouslySetInnerHTML={{ __html: dialog.html }} />}
           {dialog.image && <img src={dialog.image.src} alt={dialog.image.description} width={dialog.image.width} height={dialog.image.height} />}
           {dialog.video && (
-            <video src="/compile.mp4" poster="/2.png" controls playsInline preload="metadata" aria-label="Compile product demo">
-              <a href="/compile.mp4">Open the Compile demo video</a>
+            <video src="/compile.mp4" poster="/2.png" controls playsInline preload="metadata" aria-label="comπle product demo">
+              <a href="/compile.mp4">Open the comπle demo video</a>
             </video>
           )}
         </LandingDialog>
