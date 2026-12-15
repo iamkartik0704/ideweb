@@ -1,7 +1,7 @@
 import {
   AmbientLight, DirectionalLight, Group, LineCurve3, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, OrthographicCamera, Raycaster, Scene, SphereGeometry,
-  TubeGeometry, Vector2, Vector3, WebGLRenderer,
+  TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer,
 } from 'three'
 import { edges, files } from './codeMapData'
 
@@ -51,18 +51,27 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     }))
     const pulse = new Mesh(pulseGeometry, pulseMaterial)
     graph.add(line, pulse)
-    return { from, to, start, end, line, pulse }
+    return { from, to, start, end, line, pulse, delay: 0 }
   })
+  const selectionRing = new Mesh(
+    new TorusGeometry(1, 0.017, 6, 48),
+    new MeshBasicMaterial({ color: palette.link, transparent: true }),
+  )
+  selectionRing.visible = false
+  graph.add(selectionRing)
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const projected = new Vector3()
   const ray = new Raycaster()
   const pointer = new Vector2()
   const pickTargets = Array.from(nodes.values(), ({ mesh }) => mesh)
-  let horizontal = motion.matches ? 0 : -0.23
-  let vertical = motion.matches ? 0 : 0.12
-  let targetHorizontal = 0
-  let targetVertical = 0
+  let horizontal = motion.matches ? 0 : -0.44
+  let vertical = motion.matches ? 0 : 0.24
+  let targetHorizontal = horizontal
+  let targetVertical = vertical
+  let manualOrbit = false
+  let entryDirty = true
+  let visible = false
   let active = activeId
   let frame = 0
   let pulseStart = 0
@@ -73,15 +82,32 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     if (!frame) frame = requestAnimationFrame(draw)
   }
 
+  function updateEntry() {
+    entryDirty = true
+    schedule()
+  }
+
   function draw(now) {
     frame = 0
     if (!width || !height) return
+    if (!manualOrbit && entryDirty) {
+      entryDirty = false
+      let remaining = 0
+      if (!motion.matches) {
+        const bounds = host.getBoundingClientRect()
+        const viewportHeight = window.innerHeight
+        const travel = Math.min(bounds.height, viewportHeight * 0.76) + viewportHeight * 0.24
+        remaining = 1 - Math.max(0, Math.min(1, (viewportHeight - bounds.top) / travel))
+      }
+      targetHorizontal = -0.44 * remaining
+      targetVertical = 0.24 * remaining
+    }
     const ease = motion.matches ? 1 : 0.17
     horizontal += (targetHorizontal - horizontal) * ease
     vertical += (targetVertical - vertical) * ease
     graph.rotation.set(vertical, horizontal, 0)
 
-    const travel = (now - pulseStart) / 730
+    const pulseTime = Math.max(0, now - pulseStart)
     let transforming = false
     for (const [id, { mesh, magnitude }] of nodes) {
       const target = magnitude * (id === active ? 1.29 : 1)
@@ -90,10 +116,23 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
       transforming ||= Math.abs(target - scale) > 0.002
     }
 
-    for (const connection of connections) {
-      const { from, to, pulse, start, end } = connection
-      pulse.visible = !motion.matches && travel < 1 && (from === active || to === active)
+    let pulsing = false
+    for (const { from, to, pulse, start, end, delay } of connections) {
+      const linked = from === active || to === active
+      const travel = (pulseTime - delay) / 570
+      pulse.visible = visible && !motion.matches && linked && travel >= 0 && travel < 1
       if (pulse.visible) pulse.position.lerpVectors(start, end, travel)
+      pulsing ||= !motion.matches && linked && travel < 1
+    }
+
+    const ringProgress = Math.min(pulseTime / 640, 1)
+    selectionRing.visible = visible && !motion.matches && ringProgress < 1
+    if (selectionRing.visible) {
+      const { mesh } = nodes.get(active)
+      selectionRing.position.copy(mesh.position)
+      selectionRing.scale.setScalar(mesh.scale.x * (1.13 + 0.66 * ringProgress))
+      selectionRing.rotation.set(0.9 - ringProgress * 0.36, 0.37, 0)
+      selectionRing.material.opacity = (1 - ringProgress) * 0.68
     }
 
     renderer.render(scene, camera)
@@ -105,17 +144,23 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
       label.style.setProperty('--projected-y', `${(0.5 - projected.y * 0.5) * 100}%`)
     }
 
-    if (transforming || Math.abs(targetHorizontal - horizontal) + Math.abs(targetVertical - vertical) > 0.002
-      || (!motion.matches && travel < 1)) schedule()
+    const orbiting = Math.abs(targetHorizontal - horizontal) + Math.abs(targetVertical - vertical) > 0.002
+    if (visible && (transforming || orbiting || pulsing || selectionRing.visible)) schedule()
   }
 
   function select(id) {
     active = id
     pulseStart = performance.now()
     const neighbors = new Set()
-    for (const { from, to, line } of connections) {
+    let delay = 0
+    for (const connection of connections) {
+      const { from, to, line } = connection
       const linked = from === id || to === id
-      if (linked) neighbors.add(from === id ? to : from)
+      if (linked) {
+        neighbors.add(from === id ? to : from)
+        connection.delay = delay
+        delay += 52
+      }
       line.material.opacity = linked ? 1 : 0.42
     }
     for (const [node, { mesh }] of nodes) {
@@ -123,6 +168,19 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     }
     schedule()
   }
+
+  function syncScrollListener() {
+    if (visible && !manualOrbit && !motion.matches) window.addEventListener('scroll', updateEntry, { passive: true })
+    else window.removeEventListener('scroll', updateEntry)
+    updateEntry()
+  }
+
+  const viewport = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    syncScrollListener()
+  })
+  viewport.observe(host)
+  motion.addEventListener('change', syncScrollListener)
 
   function resize() {
     width = host.clientWidth
@@ -136,7 +194,7 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     camera.bottom = -viewHeight / 2
     camera.updateProjectionMatrix()
     renderer.setSize(width, height, false)
-    schedule()
+    updateEntry()
   }
 
   const observer = new ResizeObserver(resize)
@@ -157,11 +215,19 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
       return ray.intersectObjects(pickTargets, false)[0]?.object.userData.fileId
     },
     orbit(x, y = 0) {
+      if (!manualOrbit) {
+        targetHorizontal = horizontal
+        targetVertical = vertical
+        manualOrbit = true
+        window.removeEventListener('scroll', updateEntry)
+      }
       targetHorizontal = Math.max(-0.67, Math.min(0.67, targetHorizontal + x))
       targetVertical = Math.max(-0.45, Math.min(0.45, targetVertical + y))
       schedule()
     },
     reset() {
+      manualOrbit = true
+      window.removeEventListener('scroll', updateEntry)
       targetHorizontal = 0
       targetVertical = 0
       schedule()
@@ -169,6 +235,9 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     dispose() {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      viewport.disconnect()
+      window.removeEventListener('scroll', updateEntry)
+      motion.removeEventListener('change', syncScrollListener)
       renderer.domElement.removeEventListener('webglcontextlost', onUnavailable)
       const geometries = new Set()
       const materials = new Set()

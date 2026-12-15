@@ -158,13 +158,25 @@
   to { clip-path: inset(0); }
 }
 
+@keyframes thumbnail-arrival {
+  from { opacity: 0.72; transform: translateY(0.55rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes feature-arrival {
+  from { opacity: 0.76; transform: translateX(0.65rem); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-motion="workspace"] { --scroll-keyframes: workspace-settle; }
   [data-scroll-motion="capture"] { --scroll-keyframes: capture-reveal; }
   [data-scroll-motion="trace"] { --scroll-keyframes: trace-reveal; }
+  [data-scroll-motion="filmstrip"] { --list-keyframes: thumbnail-arrival; }
+  [data-scroll-motion="features"] { --list-keyframes: feature-arrival; }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
-    .landing [data-scroll-motion] {
+    .landing [data-scroll-motion]:not([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) {
       animation: var(--scroll-keyframes) linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -175,13 +187,30 @@
     .landing .trace-workbench { view-timeline-name: --trace-workbench; }
     .landing [data-scroll-motion="capture"] { animation-timeline: --tour-capture; }
     .landing [data-scroll-motion="trace"] { animation-timeline: --trace-workbench; }
+
+    .landing [data-scroll-motion="filmstrip"] { view-timeline-name: --thumbnail-rail; }
+    .landing [data-scroll-motion="features"] { view-timeline-name: --feature-rows; }
+    .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) > button {
+      --stagger: calc(var(--arrival-order) * 6%);
+      animation: var(--list-keyframes) linear both;
+      animation-range: entry var(--stagger) entry calc(59% + var(--stagger));
+    }
+    .landing [data-scroll-motion="filmstrip"] > button { animation-timeline: --thumbnail-rail; }
+    .landing [data-scroll-motion="features"] > button { animation-timeline: --feature-rows; }
   }
 
   @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 70%)) {
     .landing [data-scroll-motion].scroll-arrived {
       animation: var(--scroll-keyframes) 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]).scroll-arrived > button {
+      animation: var(--list-keyframes) 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--arrival-order) * 30ms);
+    }
   }
 
-  .landing [data-scroll-motion="workspace"]:focus-within { animation: none; }
+  .landing [data-scroll-motion="workspace"]:focus-within,
+  .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) > button:is(:hover, :focus-visible) {
+    animation: none;
+  }
 }

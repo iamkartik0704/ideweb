@@ -354,12 +354,13 @@ function Landing() {
           </div>
 
           <div className="tour-layout">
-            <div className="preview-controls" role="group" aria-label="Editor screenshots">
-              {previews.map((item) => (
+            <div className="preview-controls" role="group" aria-label="Editor screenshots" data-scroll-motion="filmstrip">
+              {previews.map((item, index) => (
                 <button
                   type="button"
                   key={item.name}
                   aria-pressed={preview === item}
+                  style={{ '--arrival-order': Math.min(index, 6) }}
                   onClick={() => setPreview(item)}
                 >
                   <img src={item.src} alt="" width={item.width} height={item.height} loading="lazy" />
@@ -390,9 +391,9 @@ function Landing() {
               Read the documentation <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </div>
-          <div className="feature-list">
-            {features.map(({ title, description, doc, docTitle }) => (
-              <button type="button" className="feature-row" key={doc} onClick={() => openDocument(doc, docTitle)}>
+          <div className="feature-list" data-scroll-motion="features">
+            {features.map(({ title, description, doc, docTitle }, index) => (
+              <button type="button" className="feature-row" key={doc} style={{ '--arrival-order': index }} onClick={() => openDocument(doc, docTitle)}>
                 <strong>{title}</strong>
                 <span>{description}</span>
                 <ArrowUpRight size={19} aria-hidden="true" />

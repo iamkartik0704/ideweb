@@ -107,7 +107,12 @@
       {
         "name": "scroll-entrances",
         "value": "entry 0% to entry 70%, 650ms fallback",
-        "purpose": "Settles the workspace and reveals the gallery and trace as they enter view. Disabled by reduced motion."
+        "purpose": "Settles the workspace, reveals the gallery and trace, and staggers the thumbnail and feature lists. Disabled by reduced motion."
+      },
+      {
+        "name": "map-entry-orbit",
+        "value": "0.44 radians yaw and 0.24 radians pitch",
+        "purpose": "Turns the 3D map toward the visitor as it enters view, with manual rotation taking priority."
       },
       {
         "name": "map-node-transition",
@@ -116,8 +121,13 @@
       },
       {
         "name": "map-import-pulse",
-        "value": "730ms",
-        "purpose": "A selection sends amber pulses along connected imports when reduced motion is off."
+        "value": "570ms per link, staggered by 52ms",
+        "purpose": "A brief selection ring and staggered amber pulses identify connected imports when reduced motion is off."
+      },
+      {
+        "name": "trace-bar-motion",
+        "value": "450ms ascent staggered by 54ms, 470ms per copy",
+        "purpose": "Brings in the bars on first entry and follows an executed copy with a marker from the source bar to the destination bar."
       },
       {
         "name": "reveal-preview",

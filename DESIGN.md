@@ -109,7 +109,7 @@ The hero opens into a full-width interactive workspace. Visitors can orbit the d
 
 **Key Characteristics**
 
-- An sage canvas, pine workspace chrome, and amber controls.
+- A sage canvas, pine workspace chrome, and amber controls.
 - File relationships and source excerpts drawn from Compile’s desktop source.
 - Real editor captures and an execution trace computed from the demo example.
 - Archivo Variable for interface text and JetBrains Mono Variable for source details.
@@ -128,7 +128,7 @@ The hero extends to 96rem, with a centered introduction above a canvas that reac
 
 The gallery puts a large 16:9 figure above a horizontally scrollable thumbnail rail. The trace pairs source and array state side by side, then stacks the array, controls, and source at 47rem.
 
-As the visitor scrolls, the workspace settles into position and the gallery and trace reveal within their frames. Browsers without scroll timelines play the same entrance once. Reduced motion keeps the surfaces static.
+As the visitor scrolls, the workspace settles into position and the gallery and trace reveal within their frames. Thumbnails and feature rows enter in short staggered sequences. Browsers without scroll timelines play each entrance once. Reduced motion keeps the surfaces static.
 
 ## Elevation & Depth
 
@@ -140,9 +140,9 @@ Controls have a 4px radius. The installer, gallery thumbnails, and screenshot fr
 
 ## Components
 
-- **Workspace.** The toolbar switches between Code map and Desktop IDE. The file finder, 2D and 3D views, and inspector share selection. In 3D, visitors can drag to orbit or use the rotation controls. Selection highlights the linked imports and sends a short pulse along each link. The 2D view remains usable when WebGL is unavailable.
+- **Workspace.** The toolbar switches between Code map and Desktop IDE. The file finder, 2D and 3D views, and inspector share selection. The 3D graph turns as it enters the viewport. Dragging or using the rotation controls takes over from scroll. Selection adds a brief ring and sends staggered pulses along the connected imports. The 2D view remains usable when WebGL is unavailable.
 - **Gallery.** The Desktop IDE view and gallery use published Compile media. The gallery includes the project editor at 00:08, the DSA Explainer at 00:25, and the agent workspace at 00:34 from the recorded demo, alongside the existing screenshots. The main figure preserves the source proportions, and the enlarge control opens a media dialog.
-- **Execution trace.** The workbench follows the demo’s `sortRoutes` example with `[8, 3, 6, 2, 5]`. Each computed step synchronizes the highlighted source line, array state, and variable readout. The controls support play, pause, reset, one-step navigation, and scrubbing. A 2D bar view shows the same state when 3D is unavailable.
+- **Execution trace.** The workbench follows the demo’s `sortRoutes` example with `[8, 3, 6, 2, 5]`. Each computed step synchronizes the highlighted source line, array state, and variable readout. The bars rise on first entry, and advancing through a copy moves a marker from the source bar to the destination. The controls support play, pause, reset, one-step navigation, and scrubbing. A 2D bar view shows the same state when 3D is unavailable.
 
 ## Do's and Don'ts
 

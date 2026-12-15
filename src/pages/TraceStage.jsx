@@ -26,7 +26,7 @@ function traceSortRoutes() {
   const costs = [8, 3, 6, 2, 5]
   const frames = []
   function capture(line, label, variables = {}) {
-    frames.push({ line, label, variables, dataStructureState: [...costs] })
+    frames.push({ index: frames.length, line, label, variables, dataStructureState: [...costs] })
   }
 
   capture(2, 'Read the input array')

@@ -1,9 +1,11 @@
 import {
-  AmbientLight, BoxGeometry, DirectionalLight, Group, Mesh, MeshStandardMaterial,
+  AmbientLight, BoxGeometry, DirectionalLight, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   OrthographicCamera, Scene, Vector3, WebGLRenderer,
 } from 'three'
 
 const heights = (values) => values.map((value) => Math.max(0.5, value * 0.41))
+const copyDuration = 470
+const introStagger = 54
 
 export default function renderTraceStage(host, labels, initial, onUnavailable) {
   const colors = getComputedStyle(host)
@@ -52,9 +54,20 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
     return bar
   })
 
+  const copy = new Mesh(
+    new BoxGeometry(0.48, 0.12, 0.48),
+    new MeshBasicMaterial({ color: palette.current, transparent: true }),
+  )
+  copy.visible = false
+  model.add(copy)
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   const point = new Vector3()
+  let current = initial
   let target = heights(initial.dataStructureState)
+  let transfer = null
+  let entrance = null
+  let visible = false
   let animation = 0
   let width = 0
   let height = 0
@@ -63,16 +76,43 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
     if (!animation) animation = requestAnimationFrame(draw)
   }
 
-  function draw() {
+  function draw(now) {
     animation = 0
     if (!width || !height) return
+    const introTime = entrance === null ? Infinity : now - entrance
+    const copying = visible && !reduced.matches && transfer !== null
+    const copyProgress = copying ? Math.min((now - transfer.start) / copyDuration, 1) : 1
     let moving = false
     bars.forEach((bar, index) => {
-      const next = bar.scale.y + (target[index] - bar.scale.y) * (reduced.matches ? 1 : 0.18)
+      const settle = Math.max(0, Math.min(1, (introTime - index * introStagger) / 450))
+      const growing = !reduced.matches && settle < 1
+      const waitingForCopy = copyProgress < 0.56 && index === transfer.to
+      let next = bar.scale.y
+      if (growing) {
+        const rise = 1 - (1 - settle) ** 3
+        next = target[index] * (0.28 + 0.72 * rise)
+      } else if (!waitingForCopy) {
+        next += (target[index] - next) * (reduced.matches || !visible ? 1 : 0.22)
+      }
       bar.scale.y = next
       bar.position.y = next / 2
-      moving ||= Math.abs(target[index] - next) > 0.003
+      moving ||= growing || Math.abs(target[index] - next) > 0.003
     })
+    copy.visible = copying && copyProgress < 1
+    if (copy.visible) {
+      const from = bars[transfer.from]
+      const to = bars[transfer.to]
+      const slide = copyProgress * copyProgress * (3 - 2 * copyProgress)
+      copy.position.set(
+        from.position.x + (to.position.x - from.position.x) * slide,
+        transfer.height + Math.sin(Math.PI * copyProgress) * 0.48,
+        0.38,
+      )
+      copy.rotation.y = copyProgress * 0.7
+      copy.material.opacity = Math.min(copyProgress * 10, (1 - copyProgress) * 5, 1)
+    }
+    if (copyProgress === 1) transfer = null
+
     renderer.render(scene, camera)
     bars.forEach((bar, index) => {
       const label = labels.current[index]
@@ -81,11 +121,21 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
       label.style.left = `${(point.x * 0.5 + 0.5) * 100}%`
       label.style.top = `${(0.5 - point.y * 0.5) * 100}%`
     })
-    if (moving) schedule()
+    if (visible && (moving || copy.visible)) schedule()
   }
 
-  function select({ dataStructureState, variables }) {
+  function select(frame) {
+    const { dataStructureState, variables } = frame
+    const sequential = frame.index === current.index + 1
+    if (frame.index !== current.index) entrance = null
+    current = frame
     target = heights(dataStructureState)
+    transfer = null
+    if (visible && !reduced.matches && sequential && frame.line === 8) {
+      const from = variables.j
+      const to = from + 1
+      transfer = { from, to, start: performance.now(), height: target[to] + 0.16 }
+    }
     bars.forEach((bar, index) => {
       let color = palette.bars
       if (index === variables.i) color = palette.index
@@ -110,18 +160,34 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
     schedule()
   })
   observer.observe(host)
+  let entered = false
+  const viewport = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.2
+    if (visible && !entered) {
+      entered = true
+      if (!reduced.matches && current.index === 0) entrance = performance.now()
+    }
+    if (!visible) entrance = null
+    schedule()
+  }, { threshold: [0, 0.2] })
+  viewport.observe(host)
+  reduced.addEventListener('change', schedule)
   select(initial)
 
   return {
     select,
     dispose() {
       observer.disconnect()
+      viewport.disconnect()
+      reduced.removeEventListener('change', schedule)
       cancelAnimationFrame(animation)
       base.geometry.dispose()
       base.material.dispose()
       barGeometry.dispose()
       slotGeometry.dispose()
       slotMaterial.dispose()
+      copy.geometry.dispose()
+      copy.material.dispose()
       bars.forEach((bar) => bar.material.dispose())
       renderer.domElement.removeEventListener('webglcontextlost', onUnavailable)
       renderer.dispose()
