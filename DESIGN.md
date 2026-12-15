@@ -50,6 +50,11 @@ typography:
     fontSize: "clamp(0.65rem, 1.05vw, 0.81rem)"
     fontWeight: 400
     lineHeight: 1.65
+  signature:
+    fontFamily: '"Excalifont", cursive'
+    fontSize: "clamp(1.85rem, 3.35vw, 3rem)"
+    fontWeight: 400
+    lineHeight: 1.2
 rounded:
   control: "4px"
   panel: "6px"
@@ -89,7 +94,7 @@ components:
     textColor: "{colors.signal-ink}"
   screenshot-frame:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.media}"
+    rounded: "{rounded.workspace}"
   trace-workbench:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.workspace}"
@@ -127,15 +132,15 @@ Pine forms the page, workspace chrome, and inspector. Sage lights the 3D field. 
 
 ## Typography
 
-Archivo Variable carries the comπle wordmark, oversized headline, and interface text. JetBrains Mono Variable identifies file labels, source excerpts, graph metadata, and trace readouts.
+Archivo Variable carries the comπle wordmark, oversized headline, and interface text. JetBrains Mono Variable identifies file labels, source excerpts, graph metadata, and trace readouts. The handwritten `~π` beside the gallery title uses Excalifont.
 
 ## Layout
 
 The hero extends to 96rem, with a centered introduction above a canvas that reaches 41rem high. On desktop, the live scene sits between the source explorer and inspector. The inspector moves below the map at 60rem. At 40rem the canvas comes first, followed by the searchable file list and inspector. Short map labels retain accessible file names.
 
-The gallery puts a large 16:9 figure above a horizontally scrollable thumbnail rail. The trace pairs source and array state side by side, then stacks the array, controls, and source at 47rem.
+The gallery uses a sticky stack of screenshots with jump links above it. Each image covers the previous image as the page scrolls. The final image scrolls away as the execution trace comes into view. Reduced motion shows the screenshots in a regular list. The trace pairs source and array state side by side, then stacks the array, controls, and source at 47rem.
 
-As the visitor scrolls, the workspace settles into position and the trace reveals within its frame. The Desktop IDE and gallery screenshots glide and settle inside their fixed frames. The thumbnail images reveal in sequence within their controls, and feature rows enter in short staggered sequences. Browsers without scroll timelines play each entrance once. Reduced motion keeps the surfaces static.
+As the visitor scrolls, the workspace settles into position, the Desktop IDE capture glides into its frame, and the trace reveals within its frame. Feature rows enter in short staggered sequences. Browsers without scroll timelines play each entrance once.
 
 ## Elevation & Depth
 
@@ -143,12 +148,12 @@ Thin rules separate workspace panes. The sage field frames the 3D map, whose fil
 
 ## Shapes
 
-Controls have a 4px radius. The installer, gallery thumbnails, and screenshot frame use 6–8px radii. The enclosing hero workspace and trace workbench use 12px.
+Controls have a 4px radius. The installer uses a 6px radius. The hero workspace, screenshot stack, and trace workbench use 12px.
 
 ## Components
 
 - **Workspace.** The toolbar switches between Code map and Desktop IDE. The file finder, 2D and 3D views, and inspector share selection. The 3D graph turns as it enters the viewport. Dragging or using the rotation controls takes over from scroll. Selection adds a brief ring and sends staggered pulses along the connected imports. The 2D view remains usable when WebGL is unavailable.
-- **Gallery.** The Desktop IDE view and gallery use published Compile media. The gallery includes the project editor at 00:08, the DSA Explainer at 00:25, and the agent workspace at 00:34 from the recorded demo, alongside the existing screenshots. The main figure preserves the source proportions, and the enlarge control opens a media dialog.
+- **Gallery.** The Desktop IDE view and gallery use published Compile media. The gallery includes the project editor at 00:08, the DSA Explainer at 00:25, and the agent workspace at 00:34 from the recorded demo, alongside the existing screenshots. Each card preserves the source proportions and has an enlarge control.
 - **Execution trace.** The workbench follows the demo’s `sortRoutes` example with `[8, 3, 6, 2, 5]`. Each computed step synchronizes the highlighted source line, array state, and variable readout. The bars rise on first entry, and advancing through a copy moves a marker from the source bar to the destination. The controls support play, pause, reset, one-step navigation, and scrubbing. A 2D bar view shows the same state when 3D is unavailable.
 
 ## Do's and Don'ts

@@ -62,7 +62,7 @@
       "surface": {
         "role": "neutral",
         "displayName": "Pine chrome",
-        "purpose": "Workspace panes, dialogs, and gallery thumbnails."
+        "purpose": "Workspace panes, dialogs, and screenshot cards."
       },
       "raised": {
         "role": "neutral",
@@ -127,12 +127,17 @@
       {
         "name": "scroll-entrances",
         "value": "entry 0% to entry 70%, 650ms fallback",
-        "purpose": "Settles the workspace, reveals the trace, and staggers the thumbnail and feature lists. Disabled by reduced motion."
+        "purpose": "Settles the workspace, reveals the trace, and staggers the feature list. Disabled by reduced motion."
       },
       {
         "name": "screenshot-reveal",
         "value": "entry 8% to entry 76%, 650ms fallback",
-        "purpose": "Glides the Desktop IDE capture and selected gallery image within their frames. Thumbnail images use a staggered edge reveal."
+        "purpose": "Glides the Desktop IDE capture within its frame."
+      },
+      {
+        "name": "screenshot-stack",
+        "value": "Sticky position with 3–8px offsets between cards",
+        "purpose": "Each gallery image overlaps the previous image during normal scrolling. The last card releases into the execution trace."
       },
       {
         "name": "map-entry-orbit",
@@ -153,11 +158,6 @@
         "name": "trace-bar-motion",
         "value": "450ms ascent staggered by 54ms, 470ms per copy",
         "purpose": "Brings in the bars on first entry and follows an executed copy with a marker from the source bar to the destination bar."
-      },
-      {
-        "name": "reveal-preview",
-        "value": "180ms ease-out",
-        "purpose": "Fades in a selected screenshot when reduced motion is off."
       },
       {
         "name": "trace-step",

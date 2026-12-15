@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Box, Maximize, Monitor, Play, X } from 'lucide-react'
 import docxContent from '../assets/docxContent.json'
 import '../App.css'
@@ -262,7 +262,6 @@ function LandingDialog({ title, variant, children, onClose }) {
 
 function Landing() {
   const landingRef = useRef(null)
-  const [preview, setPreview] = useState(previews[0])
   const [dialog, setDialog] = useState(null)
   const [heroView, setHeroView] = useState('map')
   const [clientPlatform] = useState(suggestedPlatform)
@@ -354,40 +353,54 @@ function Landing() {
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
           <div className="tour-heading">
-            <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
+            <div className="tour-title">
+              <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
+              <span className="pi-signature">~π</span>
+            </div>
             <button type="button" className="text-action" onClick={() => setDialog({ title: 'Compile demo', video: true })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
           </div>
 
-          <div className="tour-layout">
-            <div className="preview-controls" role="group" aria-label="Editor screenshots" data-scroll-motion="filmstrip">
-              {previews.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.name}
-                  aria-pressed={preview === item}
-                  style={{ '--arrival-order': Math.min(index, 6) }}
-                  onClick={() => setPreview(item)}
-                >
-                  <img src={item.src} alt="" width={item.width} height={item.height} loading="lazy" />
-                  <span>{item.name}</span>
-                </button>
-              ))}
-            </div>
-            <figure className="tour-figure">
-              <div className="preview-screen capture-viewport" data-scroll-motion="capture">
-                <div className="capture-motion">
-                  <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} loading="lazy" />
-                </div>
-              </div>
-              <figcaption aria-live="polite">
-                {preview.description}
-              </figcaption>
-              <button type="button" className="icon-button preview-enlarge" aria-label="Enlarge screenshot" onClick={() => setDialog({ title: preview.name, image: preview })}>
-                <Maximize size={16} aria-hidden="true" />
-              </button>
-            </figure>
+          <nav className="gallery-index" aria-label="Jump to a Compile screenshot">
+            {previews.map((item, index) => (
+              <a key={item.src} href={`#compile-screenshot-${index + 1}`}>{item.name}</a>
+            ))}
+            <a className="gallery-skip" href="#trace">Skip to execution trace <ArrowRight size={14} aria-hidden="true" /></a>
+          </nav>
+
+          <div className="gallery-stack">
+            {previews.map((item, index) => {
+              const anchor = `compile-screenshot-${index + 1}`
+              const stackPosition = { '--stack-index': index }
+              return (
+                <Fragment key={item.src}>
+                  <span className="gallery-anchor" id={anchor} style={stackPosition} tabIndex={-1} />
+                  <figure className="gallery-card" style={stackPosition}>
+                    <div className="gallery-screen">
+                      <img src={item.src} alt={item.description} width={item.width} height={item.height} loading="lazy" decoding="async" />
+                    </div>
+                    <figcaption>
+                      <strong>{item.name}</strong>
+                      <span>{item.description}</span>
+                    </figcaption>
+                    <button
+                      type="button"
+                      className="icon-button preview-enlarge"
+                      aria-label={`Enlarge ${item.name} screenshot`}
+                      onFocus={(event) => {
+                        if (event.currentTarget.matches(':focus-visible')) {
+                          document.getElementById(anchor)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+                        }
+                      }}
+                      onClick={() => setDialog({ title: item.name, image: item })}
+                    >
+                      <Maximize size={16} aria-hidden="true" />
+                    </button>
+                  </figure>
+                </Fragment>
+              )
+            })}
           </div>
         </section>
 

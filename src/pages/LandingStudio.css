@@ -1,3 +1,18 @@
+/* Excalidraw's Excalifont. The SIL OFL notice is in public/excalifont-OFL.txt. */
+@font-face {
+  font-family: "Excalifont";
+  src: url("../assets/excalifont-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+007E;
+}
+
+@font-face {
+  font-family: "Excalifont";
+  src: url("../assets/excalifont-greek.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+03C0;
+}
+
 .landing .site-header { min-height: 4.25rem; }
 
 .landing .landing-hero {
@@ -65,7 +80,6 @@
 .workspace-capture figcaption { padding: 0.8rem 3rem 0.8rem 1rem; color: var(--muted); font-size: 0.84rem; }
 .capture-viewport { overflow: hidden; }
 .capture-motion { width: 100%; min-width: 0; min-height: 0; }
-.preview-screen .capture-motion { height: 100%; }
 
 .hero-workspace .code-map { border: 0; border-radius: 0; box-shadow: none; background: var(--surface); }
 .hero-workspace .map-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
@@ -82,40 +96,87 @@
 
 .landing .product-tour { padding-bottom: clamp(4rem, 8vw, 8rem); }
 .landing .tour-heading { padding-block: 1.75rem; }
-.landing .tour-layout { display: flex; flex-direction: column-reverse; gap: 0.9rem; }
-.landing .tour-figure { width: 100%; }
-.landing .preview-screen { aspect-ratio: 16 / 9; background: var(--ground); }
-.landing .preview-controls {
-  display: grid;
-  width: 100%;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(7rem, 1fr);
-  gap: 0.55rem;
-  overflow-x: auto;
-  padding: 0.25rem 0.25rem 0.65rem;
-  border: 0;
-  scroll-snap-type: x proximity;
+.tour-title { display: flex; align-items: baseline; gap: clamp(0.6rem, 1.8vw, 1.5rem); }
+.pi-signature {
+  flex: none;
+  transform: rotate(-9deg);
+  color: var(--rose);
+  font: 400 clamp(1.85rem, 3.35vw, 3rem) / 1.2 "Excalifont", cursive;
 }
 
-.landing .preview-controls button {
-  display: grid;
-  align-content: start;
-  gap: 0.45rem;
-  min-width: 0;
-  padding: 0.3rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+.gallery-index {
+  display: flex;
+  gap: 0 0.95rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 0.25rem 1rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.77rem;
-  scroll-snap-align: center;
+  font-size: 0.82rem;
 }
 
-.landing .preview-controls button[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); }
-.landing .preview-controls button:hover { color: var(--ink); background: var(--raised); }
-.landing .preview-controls button:focus-visible { outline-offset: -2px; }
-.preview-controls img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.preview-controls span { padding: 0.05rem 0.16rem 0.15rem; }
+.gallery-index a { padding: 0.55rem 0.12rem; }
+.gallery-index a:hover { color: var(--signal); }
+.gallery-index .gallery-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.gallery-stack {
+  --stack-top: clamp(0.75rem, 6svh, 3.75rem);
+  --stack-peek: clamp(3px, 0.55vw, 8px);
+  display: flow-root;
+  isolation: isolate;
+}
+
+.gallery-anchor { display: block; }
+.landing .gallery-anchor { scroll-margin-top: 1rem; }
+.landing .gallery-anchor:focus-visible { outline: none; }
+.gallery-anchor:not(:first-child) { margin-top: clamp(1rem, 3svh, 2rem); }
+
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.gallery-screen {
+  height: min(57svh, 55vw, 34rem);
+  background: var(--ground);
+}
+
+.gallery-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.gallery-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.95rem;
+  min-height: 3rem;
+  padding: 0.78rem 3.3rem 0.78rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.gallery-card figcaption strong { color: var(--ink); font-weight: 610; }
+.gallery-card .preview-enlarge { top: auto; right: 0.5rem; bottom: 0.35rem; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 28rem) {
+  .landing .gallery-anchor {
+    scroll-margin-top: calc(var(--stack-top) + var(--stack-index) * var(--stack-peek));
+  }
+
+  .gallery-card {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--stack-index) * var(--stack-peek));
+    z-index: calc(var(--stack-index) + 1);
+  }
+}
 
 @media (max-width: 72rem) {
   .hero-workspace .map-layout { grid-template-columns: 10rem minmax(0, 1fr) 13rem; }
@@ -138,7 +199,9 @@
   .hero-workspace .map-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .hero-workspace .map-layout { grid-template-columns: minmax(0, 1fr); }
   .hero-workspace .map-stage { height: clamp(19rem, 78vw, 26rem); }
-  .landing .preview-controls { grid-auto-columns: minmax(6.6rem, 28%); }
+  .gallery-index { gap: 0 0.75rem; }
+  .gallery-index .gallery-skip { margin-left: 0; }
+  .gallery-card figcaption { flex-direction: column; padding-left: 0.75rem; }
 }
 
 @media (max-width: 22rem) {
@@ -162,19 +225,9 @@
   }
 }
 
-@keyframes thumbnail-image-reveal {
-  from { clip-path: inset(0 0 24% 0); }
-  to { clip-path: inset(0); }
-}
-
 @keyframes trace-reveal {
   from { clip-path: inset(12% 0 0); }
   to { clip-path: inset(0); }
-}
-
-@keyframes thumbnail-arrival {
-  from { opacity: 0.72; transform: translateY(0.55rem); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes feature-arrival {
@@ -185,7 +238,6 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-motion="workspace"] { --scroll-keyframes: workspace-settle; }
   [data-scroll-motion="trace"] { --scroll-keyframes: trace-reveal; }
-  [data-scroll-motion="filmstrip"] { --list-keyframes: thumbnail-arrival; }
   [data-scroll-motion="features"] { --list-keyframes: feature-arrival; }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) and (view-timeline-name: --capture) {
@@ -200,7 +252,6 @@
       view-timeline-name: --workspace-capture;
       view-timeline-inset: 0 35%;
     }
-    .landing .tour-figure { view-timeline-name: --tour-capture; }
     .landing .trace-workbench { view-timeline-name: --trace-workbench; }
 
     .landing .capture-motion {
@@ -208,45 +259,32 @@
       animation-range: entry 8% entry 76%;
     }
     .landing .workspace-capture .capture-motion { animation-timeline: --workspace-capture; }
-    .landing .tour-figure .capture-motion { animation-timeline: --tour-capture; }
     .landing [data-scroll-motion="trace"] { animation-timeline: --trace-workbench; }
 
-    .landing [data-scroll-motion="filmstrip"] { view-timeline-name: --thumbnail-rail; }
     .landing [data-scroll-motion="features"] { view-timeline-name: --feature-rows; }
-    .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) > button {
+    .landing [data-scroll-motion="features"] > button {
       --stagger: calc(var(--arrival-order) * 6%);
       animation: var(--list-keyframes) linear both;
       animation-range: entry var(--stagger) entry calc(59% + var(--stagger));
     }
-    .landing [data-scroll-motion="filmstrip"] > button { animation-timeline: --thumbnail-rail; }
     .landing [data-scroll-motion="features"] > button { animation-timeline: --feature-rows; }
-    .landing [data-scroll-motion="filmstrip"] img {
-      animation: thumbnail-image-reveal linear both;
-      animation-timeline: --thumbnail-rail;
-      animation-range: entry var(--stagger) entry calc(65% + var(--stagger));
-    }
   }
 
   @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 70%) and (view-timeline-name: --capture)) {
     .landing :is([data-scroll-motion="workspace"], [data-scroll-motion="trace"]).scroll-arrived {
       animation: var(--scroll-keyframes) 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .landing :is(.hero-workspace, .capture-viewport).scroll-arrived .capture-motion {
+    .landing .hero-workspace.scroll-arrived .capture-motion {
       animation: capture-reveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]).scroll-arrived > button {
+    .landing [data-scroll-motion="features"].scroll-arrived > button {
       animation: var(--list-keyframes) 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-delay: calc(var(--arrival-order) * 30ms);
-    }
-    .landing [data-scroll-motion="filmstrip"].scroll-arrived img {
-      animation: thumbnail-image-reveal 420ms ease-out both;
       animation-delay: calc(var(--arrival-order) * 30ms);
     }
   }
 
   .landing [data-scroll-motion="workspace"]:focus-within,
-  .landing :is([data-scroll-motion="filmstrip"], [data-scroll-motion="features"]) > button:is(:hover, :focus-visible),
-  .landing [data-scroll-motion="filmstrip"] > button:is(:hover, :focus-visible) img {
+  .landing [data-scroll-motion="features"] > button:is(:hover, :focus-visible) {
     animation: none;
   }
 }
