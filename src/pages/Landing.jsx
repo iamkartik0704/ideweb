@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Maximize, Play, X } from 'lucide-react'
 import docxContent from '../assets/docxContent.json'
-import EditProof from './EditProof'
 import '../App.css'
+import CodeMap from './CodeMap'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
 
@@ -282,9 +282,9 @@ function Landing() {
       <main id="main">
         <section className="landing-hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <h1 id="hero-title">See the edit.<br />Make the call.</h1>
+            <h1 id="hero-title">See how your code fits.</h1>
             <p className="hero-description">
-              Compile is a desktop IDE with an AI agent. Write and run code, then review the agent’s changes in the same workspace.
+              Compile is a desktop IDE that maps your project’s dependencies. Follow an import, open the file, and make the change in the same workspace.
             </p>
             <div className="hero-actions">
               <a className="primary-action" href={directDownload ? downloadUrl(directDownload.version, directDownload.files[0]) : '#download'}>
@@ -296,7 +296,7 @@ function Landing() {
               </a>
             </div>
           </div>
-          <EditProof />
+          <CodeMap />
         </section>
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">

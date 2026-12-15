@@ -4,36 +4,93 @@
   "title": "Design System for Compile",
   "extensions": {
     "colorMeta": {
-      "signal": { "role": "primary", "displayName": "Signal lime" },
-      "signal-ink": { "role": "neutral", "displayName": "Ink on lime" },
-      "ground": { "role": "neutral", "displayName": "Graphite ground" },
-      "surface": { "role": "neutral", "displayName": "Field-green surface" },
-      "raised": { "role": "neutral", "displayName": "Field-green highlight" },
-      "ink": { "role": "neutral", "displayName": "Near-white ink" },
-      "muted": { "role": "neutral", "displayName": "Muted ink" },
-      "line": { "role": "neutral", "displayName": "Section and panel rule" }
+      "signal": {
+        "displayName": "Amber",
+        "purpose": "Primary download, selected file, and active edges."
+      },
+      "signal-ink": {
+        "role": "neutral",
+        "displayName": "Ink on lime"
+      },
+      "ground": {
+        "displayName": "Midnight slate",
+        "purpose": "Main page surface."
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Field-green surface"
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Field-green highlight"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near-white ink"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted ink"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Section and panel rule"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Hero headline", "purpose": "The opening two-line statement." },
-      "headline": { "displayName": "Section headline", "purpose": "Workspace, features, and download headings." },
-      "title": { "displayName": "Exercise title", "purpose": "The task heading on the lime exercise panel." },
-      "body": { "displayName": "Hero description", "purpose": "The introduction beside the edit exercise." },
-      "label": { "displayName": "Action label", "purpose": "The download and supporting actions." },
-      "code": { "displayName": "Editor code", "purpose": "The source lines in the exercise." }
+      "display": {
+        "displayName": "Hero headline",
+        "purpose": "The opening two-line statement."
+      },
+      "headline": {
+        "displayName": "Section headline",
+        "purpose": "Workspace, features, and download headings."
+      },
+      "body": {
+        "displayName": "Hero description",
+        "purpose": "The introduction above the dependency map."
+      },
+      "label": {
+        "displayName": "Action label",
+        "purpose": "The download and supporting actions."
+      },
+      "code": {
+        "displayName": "Editor code",
+        "purpose": "File names, paths, metadata, and source excerpts."
+      }
     },
     "shadows": [
-      { "name": "platform-selected", "value": "inset 0 -2px var(--signal)", "purpose": "Underline for the selected operating system." }
+      {
+        "name": "platform-selected",
+        "value": "inset 0 -2px var(--signal)",
+        "purpose": "Underline for the selected operating system."
+      }
     ],
     "motion": [
-      { "name": "control-transition", "value": "150ms ease", "purpose": "Color and fill changes in navigation, selectors, and the edit action." },
-      { "name": "download-transition", "value": "160ms ease", "purpose": "Color, fill, and border changes in the hero and header actions." },
-      { "name": "reveal-edit", "value": "330ms cubic-bezier(0.18, 0.75, 0.23, 1)", "purpose": "Reveals the added line when the proposal appears if the system has no reduced-motion preference." },
-      { "name": "reveal-preview", "value": "180ms ease-out", "purpose": "Fades in the selected screenshot if the system has no reduced-motion preference." }
+      {
+        "name": "map-node-transition",
+        "value": "140ms ease",
+        "purpose": "Color change for focused and selected files."
+      },
+      {
+        "name": "reveal-preview",
+        "value": "180ms ease-out",
+        "purpose": "Fades in a selected screenshot when reduced motion is off."
+      }
     ],
     "breakpoints": [
-      { "name": "stacked-hero", "value": "52rem" },
-      { "name": "stacked-tour-and-downloads", "value": "38rem" },
-      { "name": "compact-diff", "value": "23rem" }
+      {
+        "name": "stacked-hero-and-inspector",
+        "value": "52rem"
+      },
+      {
+        "name": "short-map-labels",
+        "value": "40rem"
+      },
+      {
+        "name": "stacked-tour-and-downloads",
+        "value": "38rem"
+      }
     ]
   },
   "components": [
@@ -41,9 +98,9 @@
       "name": "Primary download action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The lime action that opens the installer or download picker.",
+      "description": "The amber action that opens the installer or download picker.",
       "html": "<a class=\"ds-primary\" href=\"#download\">Download Compile <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M5 21h14\"/></svg></a>",
-      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding-inline: 1.05rem; border-radius: 4px; background: var(--signal, #d9eead); color: var(--signal-ink, #20291b); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease; } .ds-primary:hover { background: #ecf8d5; } .ds-primary:focus-visible { outline: 2px solid var(--signal, #d9eead); outline-offset: 4px; } .ds-primary:active { transform: translateY(1px); } @media (max-width: 38rem) { .ds-primary { padding-inline: 0.72rem; font-size: 0.83rem; } }"
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.12rem; padding-inline: 1.05rem; border-radius: 4px; background: var(--signal, #f1c37d); color: var(--signal-ink, #2f2316); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: background 160ms ease; } .ds-primary:hover { background: #ffe0aa; } .ds-primary:focus-visible { outline: 2px solid var(--signal, #f1c37d); outline-offset: 4px; } .ds-primary:active { transform: translateY(1px); } @media (max-width: 38rem) { .ds-primary { padding-inline: 0.72rem; font-size: 0.83rem; } }"
     },
     {
       "name": "Supporting text action",
@@ -51,22 +108,14 @@
       "refersTo": "button-text",
       "description": "A muted text action beside a download or section title.",
       "html": "<a class=\"ds-text-action\" href=\"#gallery\">See the workspace <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
-      "css": ".ds-text-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 2.45rem; padding-block: 0.35rem; border-radius: 4px; color: var(--muted, #b2bbae); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: color 160ms ease; } .ds-text-action:hover { color: var(--signal, #d9eead); } .ds-text-action:focus-visible { outline: 2px solid var(--signal, #d9eead); outline-offset: 4px; }"
+      "css": ".ds-text-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 2.45rem; padding-block: 0.35rem; border-radius: 4px; color: var(--muted, #aebacc); font: 620 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; text-decoration: none; transition: color 160ms ease; } .ds-text-action:hover { color: var(--signal, #f1c37d); } .ds-text-action:focus-visible { outline: 2px solid var(--signal, #f1c37d); outline-offset: 4px; }"
     },
     {
       "name": "Header navigation",
       "kind": "nav",
       "description": "The compact interface links in the ruled header.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#gallery\">Workspace</a><button type=\"button\">Extensions</button><button type=\"button\">AI Agent</button><button type=\"button\">Docs</button></nav>",
-      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.95rem; color: var(--muted, #b2bbae); font: 520 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; } .ds-nav :is(a, button) { padding: 0.65rem 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer; transition: color 150ms ease; } .ds-nav :is(a, button):hover { color: var(--ink, #f0f3e9); } .ds-nav :is(a, button):focus-visible { outline: 2px solid var(--signal, #d9eead); outline-offset: 4px; } @media (max-width: 52rem) { .ds-nav { gap: 0 1rem; } } @media (max-width: 38rem) { .ds-nav { justify-content: space-between; gap: 0 0.5rem; font-size: 0.81rem; } }"
-    },
-    {
-      "name": "Edit exercise",
-      "kind": "custom",
-      "refersTo": "edit-exercise",
-      "description": "The review state of the hero's original, proposed, and applied code example.",
-      "html": "<section class=\"ds-exercise\" aria-label=\"Try an agent edit\"><header class=\"ds-brief\"><h2>Try an agent edit</h2><p>Remove duplicate tags and preserve their order.</p></header><div class=\"ds-window\"><div class=\"ds-toolbar\"><span class=\"ds-filename\">tags.ts</span><div class=\"ds-views\" role=\"group\" aria-label=\"Compare the edit\"><button type=\"button\" aria-pressed=\"false\">Original</button><button type=\"button\" aria-pressed=\"true\">Proposed</button></div></div><div class=\"ds-code\"><div class=\"ds-line\"><span aria-hidden=\"true\">1</span><code><b>export function</b> uniqueTags(tags: string[]) {</code></div><div class=\"ds-line ds-removed\"><span aria-hidden=\"true\">−</span><code aria-label=\"Removed line: return tags.sort()\">  return tags.sort()</code></div><div class=\"ds-line ds-added\"><span aria-hidden=\"true\">+</span><code aria-label=\"Added line: return [...new Set(tags)]\">  <b>return</b> [...new Set(tags)]</code></div><div class=\"ds-line\"><span aria-hidden=\"true\">3</span><code>}</code></div></div><div class=\"ds-output\"><div><span>Input</span><code>[&quot;api&quot;,&quot;ui&quot;,&quot;api&quot;]</code></div><div><span>Preview</span><code>[&quot;api&quot;,&quot;ui&quot;]</code></div></div><div class=\"ds-actions\"><span>Interactive example</span><button type=\"button\">Apply edit <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></button></div></div></section>",
-      "css": ".ds-exercise { min-width: 0; padding: clamp(0.65rem, 1.5vw, 1.25rem); border-radius: 10px; background: var(--signal, #d9eead); color: var(--signal-ink, #20291b); font: 0.94rem / 1.4 'Archivo Variable', system-ui, sans-serif; } .ds-brief { display: grid; gap: 0.18rem; padding: 0.38rem 1.4rem 1.04rem 0.3rem; } .ds-brief h2 { margin: 0; font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; } .ds-brief p { margin: 0; color: #394834; font-weight: 530; } .ds-window { overflow: hidden; border-radius: 6px; background: #171c17; color: var(--ink, #f0f3e9); } .ds-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 3rem; padding: 0.42rem 0.65rem 0.42rem 0.85rem; border-bottom: 1px solid #384437; background: #222921; } .ds-filename { color: #c3cebe; font: 500 0.75rem / 1.25 var(--mono, 'JetBrains Mono Variable', Consolas, monospace); } .ds-views { display: flex; gap: 0.14rem; padding: 0.15rem; border: 1px solid #44523f; border-radius: 4px; color: #b8c3b3; } .ds-views button { min-height: 1.8rem; padding-inline: 0.55rem; border: 0; border-radius: 3px; background: transparent; color: inherit; font: 570 0.74rem 'Archivo Variable', system-ui, sans-serif; cursor: pointer; } .ds-views button:is(:hover, [aria-pressed='true']) { background: #394533; color: #edf5e6; } .ds-window button:focus-visible { outline: 2px solid var(--signal, #d9eead); outline-offset: 4px; } .ds-code { display: grid; align-content: start; min-height: 9.3rem; padding-block: 0.8rem; } .ds-line { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); min-height: 1.85rem; padding: 0.32rem 0.45rem 0.32rem 0; font: 400 clamp(0.66rem, 1.06vw, 0.88rem) / 1.45 var(--mono, 'JetBrains Mono Variable', Consolas, monospace); } .ds-line span { padding-right: 0.7rem; color: #96a491; text-align: right; } .ds-line code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .ds-line b { color: var(--signal, #d9eead); font-weight: 400; } .ds-added { background: #303e28; color: #e1f4c9; } .ds-added span { color: var(--signal, #d9eead); } .ds-removed { background: #282c26; color: #b5beb1; } .ds-removed code { text-decoration: line-through #b5beb190; } .ds-output { display: grid; gap: 0.33rem; min-height: 3.75rem; margin-inline: 0.85rem; padding-block: 0.66rem; border-block: 1px solid #384437; } .ds-output div { display: grid; grid-template-columns: 4rem 1fr; align-items: baseline; gap: 0.24rem; color: #b4c1af; font-size: 0.76rem; line-height: 1.35; } .ds-output code { color: var(--ink, #f0f3e9); font: 400 0.76rem / 1.35 var(--mono, 'JetBrains Mono Variable', Consolas, monospace); overflow-wrap: anywhere; } .ds-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 3.5rem; gap: 0.45rem 0.65rem; padding: 0.5rem 0.85rem; color: #b4c1af; font-size: 0.76rem; } .ds-actions button { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.05rem; padding-inline: 0.6rem; border: 1px solid #65795a; border-radius: 4px; background: #2b3827; color: #e9f4df; font: 630 0.78rem 'Archivo Variable', system-ui, sans-serif; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-actions button:hover { background: var(--signal, #d9eead); color: var(--signal-ink, #20291b); } .ds-actions button:active { transform: translateY(1px); } @media (prefers-reduced-motion: no-preference) { .ds-added { animation: ds-reveal-edit 330ms cubic-bezier(0.18, 0.75, 0.23, 1); } } @keyframes ds-reveal-edit { from { clip-path: inset(0 24% 0 0); opacity: 0.68; } to { clip-path: inset(0); opacity: 1; } } @media (max-width: 23rem) { .ds-toolbar { padding-inline: 0.5rem; } .ds-views button { padding-inline: 0.32rem; } .ds-line { grid-template-columns: 1.95rem minmax(0, 1fr); } .ds-line span { padding-right: 0.45rem; } }"
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.95rem; color: var(--muted, #aebacc); font: 520 0.88rem / 1.5 'Archivo Variable', system-ui, sans-serif; } .ds-nav :is(a, button) { padding: 0.65rem 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer; transition: color 150ms ease; } .ds-nav :is(a, button):hover { color: var(--ink, #f4f1e9); } .ds-nav :is(a, button):focus-visible { outline: 2px solid var(--signal, #f1c37d); outline-offset: 4px; } @media (max-width: 52rem) { .ds-nav { gap: 0 1rem; } } @media (max-width: 38rem) { .ds-nav { justify-content: space-between; gap: 0 0.5rem; font-size: 0.81rem; } }"
     },
     {
       "name": "Installer platform picker",
@@ -74,21 +123,21 @@
       "refersTo": "installer-panel",
       "description": "The operating-system choice at the top of the download panel.",
       "html": "<div class=\"ds-installer\"><fieldset class=\"ds-platforms\" aria-label=\"Operating system\"><label class=\"ds-platform\"><input type=\"radio\" name=\"ds-compile-platform\" checked><span>Windows</span></label><label class=\"ds-platform\"><input type=\"radio\" name=\"ds-compile-platform\"><span>macOS</span></label><label class=\"ds-platform\"><input type=\"radio\" name=\"ds-compile-platform\"><span>Linux</span></label></fieldset></div>",
-      "css": ".ds-installer { overflow: hidden; border: 1px solid var(--line, #3d4639); border-radius: 6px; background: var(--surface, #20251f); color: var(--ink, #f0f3e9); } .ds-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line, #3d4639); } .ds-platform { position: relative; display: grid; cursor: pointer; } .ds-platform + .ds-platform { border-left: 1px solid var(--line, #3d4639); } .ds-platform input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-platform span { display: grid; place-items: center; min-height: 2.45rem; padding: 0.28rem; color: var(--muted, #b2bbae); font: 590 0.86rem / 1.5 'Archivo Variable', system-ui, sans-serif; transition: background 150ms ease, color 150ms ease; } .ds-platform input:checked + span, .ds-platform:hover span { background: #313e29; color: var(--signal, #d9eead); } .ds-platform input:checked + span { box-shadow: inset 0 -2px var(--signal, #d9eead); } .ds-platform input:focus-visible + span { outline: 2px solid var(--signal, #d9eead); outline-offset: -4px; }"
+      "css": ".ds-installer { overflow: hidden; border: 1px solid var(--line, #334154); border-radius: 6px; background: var(--surface, #18212d); color: var(--ink, #f4f1e9); } .ds-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line, #334154); } .ds-platform { position: relative; display: grid; cursor: pointer; } .ds-platform + .ds-platform { border-left: 1px solid var(--line, #334154); } .ds-platform input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-platform span { display: grid; place-items: center; min-height: 2.45rem; padding: 0.28rem; color: var(--muted, #aebacc); font: 590 0.86rem / 1.5 'Archivo Variable', system-ui, sans-serif; transition: background 150ms ease, color 150ms ease; } .ds-platform input:checked + span, .ds-platform:hover span { background: #354153; color: var(--signal, #f1c37d); } .ds-platform input:checked + span { box-shadow: inset 0 -2px var(--signal, #f1c37d); } .ds-platform input:focus-visible + span { outline: 2px solid var(--signal, #f1c37d); outline-offset: -4px; }"
     }
   ],
   "narrative": {
-    "northStar": "Edit review",
-    "overview": "The landing page opens with a proposed code change that visitors can inspect and apply. Dark graphite and field-green surfaces frame the exercise. Real screenshots carry the product tour.",
+    "northStar": "Explore the source",
+    "overview": "The landing page opens with a dependency map built from a subset of Compile’s desktop editor. The map and inspector share selection in 2D and 3D.",
     "keyCharacteristics": [
-      "A single lime accent for the review exercise and primary actions.",
-      "Flat surfaces with one-pixel rules between sections, rows, and panels.",
-      "Archivo Variable for the interface and JetBrains Mono Variable for code."
+      "Midnight slate surfaces and a single amber selection color.",
+      "Real imports and source excerpts.",
+      "Archivo Variable for type and JetBrains Mono Variable for source details."
     ],
     "dos": [
-      "Do use tonal fills and one-pixel rules to separate related content.",
-      "Do keep the original code, proposed change, and resulting output easy to compare.",
-      "Do use the shipped product screenshots at their original proportions."
+      "Keep the 2D view fully useful.",
+      "Use actual source to ground file names and import relationships.",
+      "Respect reduced motion when moving the camera or tiles."
     ]
   }
 }
