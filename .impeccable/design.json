@@ -76,6 +76,11 @@
         "name": "reveal-preview",
         "value": "180ms ease-out",
         "purpose": "Fades in a selected screenshot when reduced motion is off."
+      },
+      {
+        "name": "trace-step",
+        "value": "2300ms interval",
+        "purpose": "Advances the execution rail through the active algorithm line and variable state."
       }
     ],
     "breakpoints": [
@@ -132,10 +137,11 @@
   ],
   "narrative": {
     "northStar": "Explore the source",
-    "overview": "A centered introduction leads into a live workspace with a searchable source explorer, a 2D or 3D dependency map, and a selected-file inspector.",
+    "overview": "A centered introduction leads into a live workspace with a searchable source explorer, a 2D or 3D dependency map, a selected-file inspector, and a second 3D execution trace.",
     "keyCharacteristics": [
       "Midnight slate surfaces and a single amber selection color.",
       "Real imports and source excerpts.",
+      "A product screenshot rail plus a source-grounded execution trace.",
       "Archivo Variable for type and JetBrains Mono Variable for source details."
     ],
     "dos": [

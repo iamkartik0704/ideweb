@@ -3,6 +3,7 @@ import { ArrowDownToLine, ArrowRight, ArrowUpRight, Maximize, Play, X } from 'lu
 import docxContent from '../assets/docxContent.json'
 import '../App.css'
 import CodeMap from './CodeMap'
+import TraceStage from './TraceStage'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
 
@@ -36,6 +37,7 @@ const previews = [
   { name: 'Extensions', src: '/5.png', width: 1920, height: 1128, description: 'Browse the extensions marketplace from the editor.' },
   { name: 'Code walkthrough', src: '/1.png', width: 1914, height: 1193, description: 'Step through a C++ algorithm and see how its variables change.' },
   { name: 'Context', src: '/4.png', width: 1920, height: 1128, description: 'Preview the code context the agent sends to its model.' },
+  { name: 'Marketplace', src: '/image.png', width: 1918, height: 1199, description: 'Find language support, themes, and tools in the extensions marketplace.' },
 ]
 
 const features = [
@@ -339,6 +341,8 @@ function Landing() {
             </figure>
           </div>
         </section>
+
+        <TraceStage />
 
         <section className="feature-section page-width" id="features" aria-labelledby="features-title">
           <div className="feature-heading">

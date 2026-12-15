@@ -77,7 +77,7 @@ components:
 
 ## Overview
 
-Visitors can inspect a small dependency map based on Compile’s desktop source. The live map leads into an editor tour made from product screenshots.
+Visitors can inspect a small dependency map based on Compile’s desktop source, then step through a second 3D execution rail grounded in the DSA Explainer. The live scenes lead into an editor tour made from product screenshots.
 
 ## Colors
 
@@ -93,4 +93,4 @@ A centered introduction leads into a three-pane workspace. The source explorer a
 
 ## Components
 
-The file finder, 3D scene, 2D diagram, and inspector share selection. The camera moves toward the selected file and renders as needed. Reduced motion makes camera and tile changes immediate. The 2D map remains usable when WebGL is unavailable.
+The file finder, 3D scene, 2D diagram, and inspector share selection. The camera moves toward the selected file and renders as needed. The execution rail reuses the same visual language, with amber for the active step and blue for completed context. Reduced motion makes camera and tile changes immediate. The 2D map remains usable when WebGL is unavailable.
