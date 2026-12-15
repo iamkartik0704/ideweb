@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Blocks, Code2, Maximize, Play, ScanLine, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, Maximize, Play, X } from 'lucide-react'
 import docxContent from '../assets/docxContent.json'
-import PiStudy from './PiStudy'
 import '../App.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
@@ -10,16 +9,19 @@ const platforms = [
   {
     name: 'Windows',
     version: '2.0.0',
+    details: 'Windows installer',
     files: [{ label: 'Installer', format: '.exe', name: 'compile-setup-2.0.0.exe' }],
   },
   {
     name: 'macOS',
     version: '1.1.17',
+    details: 'Apple Silicon',
     files: [{ label: 'Apple Silicon', format: '.zip', name: 'compile-macos-14-arm64.zip' }],
   },
   {
     name: 'Linux',
     version: '2.0.0',
+    details: 'x64',
     files: [
       { label: 'Debian / Ubuntu', format: '.deb', name: 'compile-linux-amd64-2.0.0.deb' },
       { label: 'Portable', format: '.tar.gz', name: 'compile-linux-amd64-2.0.0.tar.gz' },
@@ -37,26 +39,20 @@ const previews = [
 
 const features = [
   {
-    icon: Code2,
     title: 'A full desktop editor',
     description: 'Edit across tabs and split panes, run commands in the integrated terminal, and manage changes with built-in Git tools.',
-    label: 'Explore editor features',
     doc: 'features_compile',
     docTitle: 'Features',
   },
   {
-    icon: ScanLine,
     title: 'AI that sees the project',
     description: 'Ask the agent about your codebase, work with your preferred model, and review changes directly in the editor.',
-    label: 'Meet the AI agent',
     doc: 'ai_agent',
     docTitle: 'AI Agent',
   },
   {
-    icon: Blocks,
     title: 'An editor you can extend',
     description: 'Find language support, formatters, themes, and tools in the built-in extensions marketplace.',
-    label: 'Browse extension guides',
     doc: 'extensions',
     docTitle: 'Extensions',
   },
@@ -74,8 +70,26 @@ const footerSections = [
   ['Sitemap', 'Sitemap'],
 ]
 
-function extractSection(html, name) {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+const documentHeadings = new Set([
+  'System Blueprint & Runtime Architecture',
+  'Secure IPC Communication Topology',
+  'High-Performance Editor & File Engine',
+  'Enterprise Security & Process Governance',
+  'Phased Engineering Roadmap',
+  'Core Components & UI Foundation',
+  'Workspace & Window Management',
+  'Custom Theme Ecosystem',
+  'Proprietary AI & Code Intelligence',
+  'Security, Integrations & Developer Tools',
+  'Proprietary AI Features (-Themed)',
+  'Context & Token Lifecycle Optimization',
+  'Advanced AI Debugging: "Fix with AI"',
+  'AI Orchestration & Streaming Optimization',
+  'The Extensions Marketplace',
+  'Architectural Implementation: Mocked Feature Toggle System',
+])
+
+function extractSection(doc, name) {
   const elements = Array.from(doc.body.children)
   const heading = new RegExp(`^\\d+\\.\\s*${name}`, 'i')
   const nextHeading = /^(?:\d+\.\s*|Part )/i
@@ -83,13 +97,130 @@ function extractSection(html, name) {
     element.matches('p') && heading.test(element.querySelector('strong')?.textContent.trim())
   )
 
-  if (start === -1) return html
+  if (start === -1) return
 
   const content = elements.slice(start + 1)
   const end = content.findIndex((element) =>
     element.matches('p') && nextHeading.test(element.querySelector('strong')?.textContent.trim())
   )
-  return (end === -1 ? content : content.slice(0, end)).map((element) => element.outerHTML).join('') || html
+  doc.body.replaceChildren(...(end === -1 ? content : content.slice(0, end)))
+}
+
+function documentMarkup(key, title, section) {
+  const doc = new DOMParser().parseFromString(docxContent[key], 'text/html')
+  if (section) extractSection(doc, section)
+
+  if (doc.body.firstElementChild?.textContent.trim() === title) {
+    doc.body.firstElementChild.remove()
+  }
+
+  for (const element of Array.from(doc.body.children)) {
+    if (element.matches('p') && documentHeadings.has(element.textContent.trim())) {
+      const heading = doc.createElement('h3')
+      heading.textContent = element.textContent.trim()
+      element.replaceWith(heading)
+    }
+  }
+
+  for (const paragraph of doc.querySelectorAll('p, li')) {
+    const emphasis = paragraph.firstElementChild
+    if (paragraph.childNodes.length === 1 && emphasis?.matches('strong')) {
+      emphasis.replaceWith(...emphasis.childNodes)
+    }
+  }
+
+  for (const table of doc.querySelectorAll('table')) {
+    const container = doc.createElement('div')
+    container.className = 'document-table'
+    container.tabIndex = 0
+    container.setAttribute('role', 'region')
+    container.setAttribute('aria-label', 'Scrollable table')
+    table.before(container)
+    container.append(table)
+  }
+
+  return doc.body.innerHTML
+}
+
+function suggestedPlatform() {
+  const clientPlatform = navigator.userAgentData?.platform || navigator.platform
+  if (/^mac/i.test(clientPlatform)) return 'macOS'
+  if (/linux/i.test(clientPlatform) && !/android/i.test(navigator.userAgent)) return 'Linux'
+  return 'Windows'
+}
+
+function AnimatedMark() {
+  const [play, setPlay] = useState(0)
+
+  return (
+    <div className="hero-mark">
+      <span className="mark-frame" aria-hidden="true">
+        <span className="mark-trace" key={play}>
+          <span /><span /><span />
+        </span>
+      </span>
+      <button
+        type="button"
+        className="mark-replay"
+        aria-label="Replay the Compile logo animation"
+        title="Replay logo animation"
+        onClick={() => setPlay((current) => current + 1)}
+      />
+    </div>
+  )
+}
+
+function DownloadPicker() {
+  const [platformName, setPlatformName] = useState(suggestedPlatform)
+  const { version, details, files } = platforms.find(({ name }) => name === platformName)
+
+  return (
+    <div className="hero-installer" id="download">
+      <div className="installer-panel">
+        <fieldset className="platform-switcher">
+          <legend className="visually-hidden">Operating system</legend>
+          {platforms.map(({ name }) => (
+            <label key={name} className="platform-option">
+              <input
+                type="radio"
+                name="compile-platform"
+                value={name}
+                checked={name === platformName}
+                onChange={(event) => setPlatformName(event.target.value)}
+              />
+              <span>{name}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="installer-build">
+          <div className="build-meta">
+            <strong>Compile v{version}</strong>
+            <span>{details}</span>
+          </div>
+          <div className="installer-actions">
+            {files.map((file) => (
+              <a
+                className="installer-link"
+                key={file.name}
+                href={`${releases}/download/v${version}/${file.name}`}
+                aria-label={`Download ${platformName} ${file.label} (${file.format})`}
+              >
+                <ArrowDownToLine size={15} aria-hidden="true" />
+                {files.length > 1 ? file.label : 'Download'} <small>{file.format}</small>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="installer-links">
+        <details className="install-notes">
+          <summary>Installation notes</summary>
+          <p>Windows SmartScreen and macOS Gatekeeper may warn about unsigned builds. The macOS download is for Apple Silicon Macs.</p>
+        </details>
+        <a href={releases} className="text-action">Release history <ArrowUpRight size={13} aria-hidden="true" /></a>
+      </div>
+    </div>
+  )
 }
 
 function Wordmark() {
@@ -141,8 +272,7 @@ function Landing() {
   const [dialog, setDialog] = useState(null)
 
   function openDocument(key, title, section) {
-    const html = docxContent[key]
-    setDialog({ title, html: section ? extractSection(html, section) : html })
+    setDialog({ title, html: documentMarkup(key, title, section) })
   }
 
   return (
@@ -151,10 +281,10 @@ function Landing() {
       <header className="site-header page-width">
         <Wordmark />
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="#features">Features</a>
+          <a href="#gallery">Workspace</a>
           <button type="button" onClick={() => openDocument('extensions', 'Extensions')}>Extensions</button>
           <button type="button" onClick={() => openDocument('ai_agent', 'AI Agent')}>AI Agent</button>
-          <button type="button" onClick={() => openDocument('documentation', 'Documentation')}>Documentation</button>
+          <button type="button" aria-haspopup="dialog" onClick={() => openDocument('documentation', 'Documentation')}>Docs</button>
         </nav>
         <a className="header-download" href="#download">
           Download <ArrowDownToLine size={15} aria-hidden="true" />
@@ -163,22 +293,12 @@ function Landing() {
 
       <main id="main">
         <section className="landing-hero page-width" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="hero-category">The desktop IDE</p>
-            <h1 id="hero-title">Make room<br /><em>for good code.</em></h1>
-            <p className="hero-description">
-              Write and run code, ask an AI agent about your project, and add extensions for the tools you use.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-action" href="#download">
-                Get Compile <ArrowDownToLine size={17} aria-hidden="true" />
-              </a>
-              <a className="text-action" href="#gallery">
-                Tour the editor <ArrowDown size={16} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <PiStudy />
+          <AnimatedMark />
+          <h1 id="hero-title">A desktop IDE with <em>an AI agent.</em></h1>
+          <p className="hero-description">
+            Open a project, run it in the terminal, and review the agent’s edits in the same window.
+          </p>
+          <DownloadPicker />
         </section>
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
@@ -208,7 +328,7 @@ function Landing() {
               </button>
             </div>
             <div className="preview-screen">
-              <img src={preview.src} alt={preview.description} width={preview.width} height={preview.height} />
+              <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} />
             </div>
             <figcaption aria-live="polite">
               {preview.description}
@@ -217,64 +337,20 @@ function Landing() {
         </section>
 
         <section className="feature-section page-width" id="features" aria-labelledby="features-title">
-          <div className="feature-intro">
-            <h2 className="section-heading" id="features-title">Your project,<br /><em>in one place.</em></h2>
+          <div className="feature-heading">
+            <h2 className="section-heading" id="features-title">What’s built in</h2>
             <button type="button" className="text-action" onClick={() => openDocument('documentation', 'Documentation')}>
               Read the documentation <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </div>
           <div className="feature-list">
-            {features.map(({ icon: Icon, title, description, label, doc, docTitle }) => (
-              <article className="feature-row" key={doc}>
-                <Icon className="feature-icon" size={25} strokeWidth={1.55} aria-hidden="true" />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <button type="button" className="text-action" onClick={() => openDocument(doc, docTitle)}>
-                    {label} <ArrowRight size={15} aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
+            {features.map(({ title, description, doc, docTitle }) => (
+              <button type="button" className="feature-row" key={doc} onClick={() => openDocument(doc, docTitle)}>
+                <strong>{title}</strong>
+                <span>{description}</span>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </button>
             ))}
-          </div>
-        </section>
-
-        <section className="download-section" id="download" aria-labelledby="download-title">
-          <div className="download-layout page-width">
-            <div className="download-intro">
-              <h2 className="section-heading" id="download-title">Get Compile</h2>
-              <p>Choose a build for your machine.</p>
-              <a href={releases} className="text-action">
-                All releases on GitHub <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="platform-list">
-              {platforms.map(({ name, version, files }) => (
-                <div className="platform-row" key={name}>
-                  <div className="platform-name">
-                    <h3>{name}</h3>
-                    <span>v{version}</span>
-                  </div>
-                  <div className="platform-files">
-                    {files.map((file) => (
-                      <a
-                        key={file.name}
-                        href={`${releases}/download/v${version}/${file.name}`}
-                        aria-label={`Download ${name} ${file.label} (${file.format})`}
-                      >
-                        <span>{file.label} <small>{file.format}</small></span>
-                        <ArrowDownToLine size={16} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              <details className="install-notes">
-                <summary>Installation notes</summary>
-                <p>Windows SmartScreen and macOS Gatekeeper may warn about unsigned builds. The macOS download is for Apple Silicon Macs.</p>
-              </details>
-            </div>
           </div>
         </section>
       </main>
