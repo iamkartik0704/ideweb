@@ -445,7 +445,18 @@ function Landing() {
           {dialog.html && <div className="document-copy" dangerouslySetInnerHTML={{ __html: dialog.html }} />}
           {dialog.image && <img src={dialog.image.src} alt={dialog.image.description} width={dialog.image.width} height={dialog.image.height} />}
           {dialog.video && (
-            <video src="/compile.mp4" poster="/2.png" controls playsInline preload="metadata" aria-label="comπle product demo">
+            <video
+              src="/compile.mp4"
+              poster="/compile-demo-poster.webp"
+              width={1920}
+              height={1080}
+              autoPlay
+              muted
+              playsInline
+              controls
+              preload="auto"
+              aria-label="comπle product demo"
+            >
               <a href="/compile.mp4">Open the comπle demo video</a>
             </video>
           )}
