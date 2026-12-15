@@ -30,6 +30,29 @@
 }
 
 .landing .hero-copy h1 span { color: var(--rose); }
+.hero-title-block {
+  position: relative;
+  max-width: 100%;
+}
+
+.pi-signature {
+  display: block;
+  width: max-content;
+  margin: 0.65rem 0.2rem 0 auto;
+  transform: rotate(-9deg);
+  color: var(--rose);
+  font: 400 clamp(1.65rem, 3.35vw, 3rem) / 1.2 "Excalifont", cursive;
+}
+
+@media (min-width: 60rem) {
+  .pi-signature {
+    position: absolute;
+    inset-inline-start: calc(100% + 0.85rem);
+    inset-block-end: 0.08em;
+    margin: 0;
+  }
+}
+
 .landing .hero-description { max-width: 34rem; margin-top: 1.35rem; font-size: clamp(1rem, 1.35vw, 1.19rem); }
 .landing .hero-actions { margin-top: 1.45rem; }
 .landing .hero-map-link { border-color: var(--border-strong); }
@@ -96,14 +119,6 @@
 
 .landing .product-tour { padding-bottom: clamp(4rem, 8vw, 8rem); }
 .landing .tour-heading { padding-block: 1.75rem; }
-.tour-title { display: flex; align-items: baseline; gap: clamp(0.6rem, 1.8vw, 1.5rem); }
-.pi-signature {
-  flex: none;
-  transform: rotate(-9deg);
-  color: var(--rose);
-  font: 400 clamp(1.85rem, 3.35vw, 3rem) / 1.2 "Excalifont", cursive;
-}
-
 .gallery-index {
   display: flex;
   gap: 0 0.95rem;

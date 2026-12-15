@@ -52,7 +52,7 @@ typography:
     lineHeight: 1.65
   signature:
     fontFamily: '"Excalifont", cursive'
-    fontSize: "clamp(1.85rem, 3.35vw, 3rem)"
+    fontSize: "clamp(1.65rem, 3.35vw, 3rem)"
     fontWeight: 400
     lineHeight: 1.2
 rounded:
@@ -132,7 +132,7 @@ Pine forms the page, workspace chrome, and inspector. Sage lights the 3D field. 
 
 ## Typography
 
-Archivo Variable carries the comπle wordmark, oversized headline, and interface text. JetBrains Mono Variable identifies file labels, source excerpts, graph metadata, and trace readouts. The handwritten `~π` beside the gallery title uses Excalifont.
+Archivo Variable carries the comπle wordmark, oversized headline, and interface text. JetBrains Mono Variable identifies file labels, source excerpts, graph metadata, and trace readouts. The handwritten `~π` beside the hero headline uses Excalifont.
 
 ## Layout
 

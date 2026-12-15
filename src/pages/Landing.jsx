@@ -315,7 +315,10 @@ function Landing() {
       <main id="main">
         <section className="landing-hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <h1 id="hero-title">See how your <span>code connects.</span></h1>
+            <div className="hero-title-block">
+              <h1 id="hero-title">See how your <span>code connects.</span></h1>
+              <span className="pi-signature">~π</span>
+            </div>
             <p className="hero-description">
               A desktop IDE with an AI agent, a 3D codebase map, and step-by-step algorithm playback.
             </p>
@@ -353,10 +356,7 @@ function Landing() {
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
           <div className="tour-heading">
-            <div className="tour-title">
-              <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
-              <span className="pi-signature">~π</span>
-            </div>
+            <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
             <button type="button" className="text-action" onClick={() => setDialog({ title: 'Compile demo', video: true })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
