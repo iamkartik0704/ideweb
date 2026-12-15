@@ -12,6 +12,10 @@
   --signal: #f0c584;
   --signal-ink: #2b2317;
   --signal-hover: #ffda9f;
+  --rose: #e7a198;
+  --oxblood: #45282d;
+  --oxblood-deep: #2c1b20;
+  --oxide: #58202e;
   --mono: "JetBrains Mono Variable", Consolas, monospace;
   --gutter: clamp(1rem, 4vw, 4.5rem);
 
@@ -394,10 +398,16 @@
   align-items: start;
   gap: 1.3rem clamp(1.4rem, 5vw, 5rem);
   padding-block: clamp(2.6rem, 5.75vw, 5rem);
+  padding-inline: clamp(1rem, 4vw, 4.3rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  border: 1px solid color-mix(in srgb, var(--rose) 33%, var(--oxblood));
+  border-radius: 12px;
+  background: var(--oxblood);
 }
 
 .release-heading p {
   margin-top: 0.55rem;
+  color: color-mix(in srgb, var(--ink) 72%, var(--rose));
 }
 
 .release-picker {

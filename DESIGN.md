@@ -5,6 +5,10 @@ colors:
   signal: "#f0c584"
   signal-ink: "#2b2317"
   signal-hover: "#ffda9f"
+  rose: "#e7a198"
+  oxblood: "#45282d"
+  oxblood-deep: "#2c1b20"
+  oxide: "#58202e"
   accent: "#c4dfbd"
   stage: "#91b394"
   stage-edge: "#678975"
@@ -97,6 +101,9 @@ components:
   installer-panel:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.panel}"
+  download-section:
+    backgroundColor: "{colors.oxblood}"
+    rounded: "{rounded.workspace}"
 ---
 
 # Design system for Compile
@@ -109,14 +116,14 @@ The hero opens into a full-width interactive workspace. Visitors can orbit the d
 
 **Key Characteristics**
 
-- A sage canvas, pine workspace chrome, and amber controls.
+- A sage canvas, pine workspace chrome, muted rose-red accents, and amber controls.
 - File relationships and source excerpts drawn from Compile’s desktop source.
 - Real editor captures and an execution trace computed from the demo example.
 - Archivo Variable for interface text and JetBrains Mono Variable for source details.
 
 ## Colors
 
-Pine forms the page, workspace chrome, and inspector. Sage lights the 3D field and the second phrase of the hero headline. Amber marks the primary download, keyboard focus, the selected file and its import pulses, and the active trace controls. The 2D view uses a dotted pine field with sage connections and amber selection.
+Pine forms the page, workspace chrome, and inspector. Sage lights the 3D field. Warm rose emphasizes the hero line and the execution trace, and dark oxide marks the moving pulses on the sage map. Oxblood backs the active source line, the trace canvas, and the download section. Amber marks the primary download, keyboard focus, the selected file, and the trace controls. The 2D view uses a dotted pine field with sage connections and amber selection.
 
 ## Typography
 
@@ -132,7 +139,7 @@ As the visitor scrolls, the workspace settles into position and the gallery and 
 
 ## Elevation & Depth
 
-Thin rules separate workspace panes. The sage field frames the 3D map, whose file nodes and import links carry the depth. The trace uses an inset pine field behind the array.
+Thin rules separate workspace panes. The sage field frames the 3D map, whose file nodes and import links carry the depth. The trace uses an inset oxblood field behind the array.
 
 ## Shapes
 

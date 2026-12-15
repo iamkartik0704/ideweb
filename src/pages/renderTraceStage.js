@@ -10,9 +10,9 @@ const introStagger = 54
 export default function renderTraceStage(host, labels, initial, onUnavailable) {
   const colors = getComputedStyle(host)
   const palette = {
-    base: colors.getPropertyValue('--raised').trim(),
-    slot: colors.getPropertyValue('--line').trim(),
-    bars: colors.getPropertyValue('--stage-edge').trim(),
+    base: colors.getPropertyValue('--oxblood-deep').trim(),
+    slot: colors.getPropertyValue('--oxblood').trim(),
+    bars: colors.getPropertyValue('--rose').trim(),
     index: colors.getPropertyValue('--accent').trim(),
     current: colors.getPropertyValue('--signal').trim(),
   }
@@ -56,7 +56,7 @@ export default function renderTraceStage(host, labels, initial, onUnavailable) {
 
   const copy = new Mesh(
     new BoxGeometry(0.48, 0.12, 0.48),
-    new MeshBasicMaterial({ color: palette.current, transparent: true }),
+    new MeshBasicMaterial({ color: palette.bars, transparent: true }),
   )
   copy.visible = false
   model.add(copy)

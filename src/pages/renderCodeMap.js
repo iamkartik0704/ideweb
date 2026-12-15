@@ -12,6 +12,7 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
     light: colors.getPropertyValue('--accent').trim(),
     active: colors.getPropertyValue('--signal').trim(),
     link: colors.getPropertyValue('--ground').trim(),
+    pulse: colors.getPropertyValue('--oxide').trim(),
   }
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
@@ -30,7 +31,7 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
 
   const nodeGeometry = new SphereGeometry(1, 28, 20)
   const pulseGeometry = new SphereGeometry(0.067, 12, 8)
-  const pulseMaterial = new MeshBasicMaterial({ color: palette.active })
+  const pulseMaterial = new MeshBasicMaterial({ color: palette.pulse })
   const nodes = new Map(files.map((file) => {
     const [x, y, z] = file.at
     const mesh = new Mesh(nodeGeometry, new MeshStandardMaterial({ roughness: 0.34, metalness: 0.26 }))
@@ -55,7 +56,7 @@ export default function renderCodeMap(host, labels, activeId, onUnavailable) {
   })
   const selectionRing = new Mesh(
     new TorusGeometry(1, 0.017, 6, 48),
-    new MeshBasicMaterial({ color: palette.link, transparent: true }),
+    new MeshBasicMaterial({ color: palette.pulse, transparent: true }),
   )
   selectionRing.visible = false
   graph.add(selectionRing)

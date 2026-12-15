@@ -19,10 +19,30 @@
         "displayName": "Amber hover",
         "purpose": "Hover fill for primary actions."
       },
+      "rose": {
+        "role": "tertiary",
+        "displayName": "Warm rose",
+        "purpose": "Hero headline emphasis, active source-line number, and the trace bars and copy marker."
+      },
+      "oxblood": {
+        "role": "tertiary",
+        "displayName": "Oxblood",
+        "purpose": "Download section, active trace line, and the center of the trace field."
+      },
+      "oxblood-deep": {
+        "role": "tertiary",
+        "displayName": "Deep oxblood",
+        "purpose": "Outer tone and base of the 3D trace scene."
+      },
+      "oxide": {
+        "role": "tertiary",
+        "displayName": "Dark oxide",
+        "purpose": "Contrasting import pulses and selection ring on the sage map."
+      },
       "accent": {
         "role": "secondary",
         "displayName": "Sage",
-        "purpose": "Hero emphasis and the bright center of the 3D map field."
+        "purpose": "The bright center of the 3D map field and supporting detail."
       },
       "stage": {
         "role": "secondary",
@@ -122,7 +142,7 @@
       {
         "name": "map-import-pulse",
         "value": "570ms per link, staggered by 52ms",
-        "purpose": "A brief selection ring and staggered amber pulses identify connected imports when reduced motion is off."
+        "purpose": "A brief selection ring and staggered oxide pulses identify connected imports when reduced motion is off."
       },
       {
         "name": "trace-bar-motion",
@@ -228,7 +248,7 @@
     "northStar": "Explore the workspace",
     "overview": "The hero opens into a full-width interactive workspace. Visitors can orbit the dependency map, inspect files, or switch to a capture of the desktop IDE. The gallery and execution trace show how the same tools work on real code.",
     "keyCharacteristics": [
-      "An sage canvas, pine workspace chrome, and amber controls.",
+      "A sage canvas, pine workspace chrome, muted rose-red accents, and amber controls.",
       "File relationships and source excerpts drawn from Compile’s desktop source.",
       "Real editor captures and an execution trace computed from the demo example.",
       "Archivo Variable for interface text and JetBrains Mono Variable for source details."
