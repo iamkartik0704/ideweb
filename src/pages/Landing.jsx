@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowUpRight, Maximize, Play, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Maximize, Play, X } from 'lucide-react'
 import docxContent from '../assets/docxContent.json'
+import EditProof from './EditProof'
 import '../App.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
@@ -144,38 +145,23 @@ function documentMarkup(key, title, section) {
 
 function suggestedPlatform() {
   const clientPlatform = navigator.userAgentData?.platform || navigator.platform
+  if (/android|iphone|ipad|ipod/i.test(navigator.userAgent)) return null
   if (/^mac/i.test(clientPlatform)) return 'macOS'
-  if (/linux/i.test(clientPlatform) && !/android/i.test(navigator.userAgent)) return 'Linux'
-  return 'Windows'
+  if (/linux/i.test(clientPlatform)) return 'Linux'
+  if (/^win/i.test(clientPlatform)) return 'Windows'
+  return null
 }
 
-function AnimatedMark() {
-  const [play, setPlay] = useState(0)
-
-  return (
-    <div className="hero-mark">
-      <span className="mark-frame" aria-hidden="true">
-        <span className="mark-trace" key={play}>
-          <span /><span /><span />
-        </span>
-      </span>
-      <button
-        type="button"
-        className="mark-replay"
-        aria-label="Replay the Compile logo animation"
-        title="Replay logo animation"
-        onClick={() => setPlay((current) => current + 1)}
-      />
-    </div>
-  )
+function downloadUrl(version, file) {
+  return `${releases}/download/v${version}/${file.name}`
 }
 
 function DownloadPicker() {
-  const [platformName, setPlatformName] = useState(suggestedPlatform)
+  const [platformName, setPlatformName] = useState(() => suggestedPlatform() ?? 'Windows')
   const { version, details, files } = platforms.find(({ name }) => name === platformName)
 
   return (
-    <div className="hero-installer" id="download">
+    <div className="release-picker">
       <div className="installer-panel">
         <fieldset className="platform-switcher">
           <legend className="visually-hidden">Operating system</legend>
@@ -202,7 +188,7 @@ function DownloadPicker() {
               <a
                 className="installer-link"
                 key={file.name}
-                href={`${releases}/download/v${version}/${file.name}`}
+                href={downloadUrl(version, file)}
                 aria-label={`Download ${platformName} ${file.label} (${file.format})`}
               >
                 <ArrowDownToLine size={15} aria-hidden="true" />
@@ -270,6 +256,8 @@ function LandingDialog({ title, variant, children, onClose }) {
 function Landing() {
   const [preview, setPreview] = useState(previews[0])
   const [dialog, setDialog] = useState(null)
+  const [clientPlatform] = useState(suggestedPlatform)
+  const directDownload = platforms.find(({ name, files }) => name === clientPlatform && files.length === 1)
 
   function openDocument(key, title, section) {
     setDialog({ title, html: documentMarkup(key, title, section) })
@@ -293,47 +281,58 @@ function Landing() {
 
       <main id="main">
         <section className="landing-hero page-width" aria-labelledby="hero-title">
-          <AnimatedMark />
-          <h1 id="hero-title">A desktop IDE with <em>an AI agent.</em></h1>
-          <p className="hero-description">
-            Open a project, run it in the terminal, and review the agent’s edits in the same window.
-          </p>
-          <DownloadPicker />
+          <div className="hero-copy">
+            <h1 id="hero-title">See the edit.<br />Make the call.</h1>
+            <p className="hero-description">
+              Compile is a desktop IDE with an AI agent. Write and run code, then review the agent’s changes in the same workspace.
+            </p>
+            <div className="hero-actions">
+              <a className="primary-action" href={directDownload ? downloadUrl(directDownload.version, directDownload.files[0]) : '#download'}>
+                {directDownload ? `Download for ${clientPlatform}` : 'Download Compile'}
+                <ArrowDownToLine size={17} aria-hidden="true" />
+              </a>
+              <a className="text-action" href={directDownload ? '#download' : '#gallery'}>
+                {directDownload ? 'Other platforms' : 'See the workspace'} <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <EditProof />
         </section>
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
           <div className="tour-heading">
-            <h2 className="section-heading" id="tour-title">Inside the editor</h2>
+            <h2 className="section-heading" id="tour-title">Inside Compile</h2>
             <button type="button" className="text-action" onClick={() => setDialog({ title: 'Compile demo', video: true })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
           </div>
 
-          <figure className="tour-figure">
-            <div className="preview-toolbar">
-              <div className="preview-controls" role="group" aria-label="Editor screenshots">
-                {previews.map((item) => (
-                  <button
-                    type="button"
-                    key={item.name}
-                    aria-pressed={preview === item}
-                    onClick={() => setPreview(item)}
-                  >
-                    {item.name}
-                  </button>
-                ))}
+          <div className="tour-layout">
+            <div className="preview-controls" role="group" aria-label="Editor screenshots">
+              {previews.map((item) => (
+                <button
+                  type="button"
+                  key={item.name}
+                  aria-pressed={preview === item}
+                  onClick={() => setPreview(item)}
+                >
+                  {item.name}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <figure className="tour-figure">
+              <div className="preview-screen">
+                <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} loading="lazy" />
               </div>
+              <figcaption aria-live="polite">
+                {preview.description}
+              </figcaption>
               <button type="button" className="icon-button preview-enlarge" aria-label="Enlarge screenshot" onClick={() => setDialog({ title: preview.name, image: preview })}>
                 <Maximize size={16} aria-hidden="true" />
               </button>
-            </div>
-            <div className="preview-screen">
-              <img key={preview.src} src={preview.src} alt={preview.description} width={preview.width} height={preview.height} />
-            </div>
-            <figcaption aria-live="polite">
-              {preview.description}
-            </figcaption>
-          </figure>
+            </figure>
+          </div>
         </section>
 
         <section className="feature-section page-width" id="features" aria-labelledby="features-title">
@@ -352,6 +351,14 @@ function Landing() {
               </button>
             ))}
           </div>
+        </section>
+
+        <section className="release-section page-width" id="download" aria-labelledby="release-title">
+          <div className="release-heading">
+            <h2 className="section-heading" id="release-title">Get Compile</h2>
+            <p>Available for Windows, macOS, and Linux.</p>
+          </div>
+          <DownloadPicker />
         </section>
       </main>
 
