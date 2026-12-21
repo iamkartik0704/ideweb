@@ -484,6 +484,18 @@
   padding: 0.1rem 0 0.5rem 0.7rem;
 }
 
+.install-notes a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.85rem;
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;

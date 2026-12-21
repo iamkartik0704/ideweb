@@ -17,4 +17,12 @@ comπle brings the editor, terminal, source control, and AI agent into one deskt
 
 Ask about your project, request an inline suggestion, or review proposed changes in the editor. The agent streams responses from the selected provider through the Go backend. You can inspect context details and review edits before applying them.
 
+## What’s new in v2.0.1 preview
+
+- **AI workspace tasks** can search the repository, prepare edits for review, and test changes with local Docker.
+- **CI failure replay** lets you capture and rerun failed tests for C/C++, Python, Node.js, Go, and Rust.
+- **C++ debug replays** can be exported as JSON or shared as a read-only HTML file that opens offline.
+
+[Read the v2.0.1 preview release notes](https://github.com/iamkartik0704/compile/releases/tag/v2.0.1-preview).
+
 [Read the v2.0.0 migration write-up](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in).

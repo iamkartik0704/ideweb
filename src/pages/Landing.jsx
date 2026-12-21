@@ -12,6 +12,9 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
+const releaseVersion = '2.0.1'
+const releaseTag = `v${releaseVersion}-preview`
+const releaseNotes = `${releases}/tag/${releaseTag}`
 
 const documents = {
   documentation: architectureDoc,
@@ -25,23 +28,26 @@ const documentComponents = { h2: 'h3' }
 const platforms = [
   {
     name: 'Windows',
-    version: '2.0.0',
-    details: 'Windows installer',
-    files: [{ label: 'Installer', format: '.exe', name: 'compile-setup-2.0.0.exe' }],
+    details: 'Windows x64',
+    notes: 'Run the x64 installer. Windows SmartScreen may show a warning because the preview installer is unsigned.',
+    files: [{ label: 'Installer', format: '.exe', name: `compile-setup-${releaseVersion}.exe` }],
   },
   {
     name: 'macOS',
-    version: '1.1.17',
-    details: 'Legacy build for Apple Silicon',
-    files: [{ label: 'Apple Silicon', format: '.zip', name: 'compile-macos-14-arm64.zip' }],
+    details: 'macOS 13 or later',
+    notes: 'Check Apple menu → About This Mac to choose Apple Silicon or Intel. Unzip the download and move Compile.app into Applications. These preview builds are ad hoc signed and have not been notarized by Apple.',
+    files: [
+      { label: 'Apple Silicon', format: '.zip', name: `compile-macos-arm64-${releaseVersion}.zip` },
+      { label: 'Intel', format: '.zip', name: `compile-macos-amd64-${releaseVersion}.zip` },
+    ],
   },
   {
     name: 'Linux',
-    version: '2.0.0',
-    details: 'x64',
+    details: 'Linux x64',
+    notes: 'Use the .deb on Debian-based systems that provide GTK 4 and WebKitGTK 6.0. The portable archive also requires those system libraries.',
     files: [
-      { label: 'Debian / Ubuntu', format: '.deb', name: 'compile-linux-amd64-2.0.0.deb' },
-      { label: 'Portable', format: '.tar.gz', name: 'compile-linux-amd64-2.0.0.tar.gz' },
+      { label: 'Debian / Ubuntu', format: '.deb', name: `compile-linux-amd64-${releaseVersion}.deb` },
+      { label: 'Portable', format: '.tar.gz', name: `compile-linux-amd64-${releaseVersion}.tar.gz` },
     ],
   },
 ]
@@ -146,13 +152,13 @@ function suggestedPlatform() {
   return null
 }
 
-function downloadUrl(version, file) {
-  return `${releases}/download/v${version}/${file.name}`
+function downloadUrl(fileName) {
+  return `${releases}/download/${releaseTag}/${fileName}`
 }
 
 function DownloadPicker() {
   const [platformName, setPlatformName] = useState(() => suggestedPlatform() ?? 'Windows')
-  const { version, details, files } = platforms.find(({ name }) => name === platformName)
+  const { details, notes, files } = platforms.find(({ name }) => name === platformName)
 
   return (
     <div className="release-picker">
@@ -174,7 +180,7 @@ function DownloadPicker() {
         </fieldset>
         <div className="installer-build">
           <div className="build-meta">
-            <strong>comπle v{version}</strong>
+            <strong>comπle v{releaseVersion} preview</strong>
             <span>{details}</span>
           </div>
           <div className="installer-actions">
@@ -182,7 +188,7 @@ function DownloadPicker() {
               <a
                 className="installer-link"
                 key={file.name}
-                href={downloadUrl(version, file)}
+                href={downloadUrl(file.name)}
                 aria-label={`Download ${platformName} ${file.label} (${file.format})`}
               >
                 <ArrowDownToLine size={15} aria-hidden="true" />
@@ -195,9 +201,13 @@ function DownloadPicker() {
       <div className="installer-links">
         <details className="install-notes">
           <summary>Installation notes</summary>
-          <p>Windows SmartScreen and macOS Gatekeeper may warn about unsigned builds. The macOS download is for Apple Silicon Macs.</p>
+          <p>{notes}</p>
+          <p><a href={downloadUrl('SHA256SUMS.txt')}>Published SHA-256 checksums</a></p>
         </details>
-        <a href={releases} className="text-action">Release history <ArrowUpRight size={13} aria-hidden="true" /></a>
+        <div className="release-links">
+          <a href={releaseNotes} className="text-action">Release notes <ArrowUpRight size={13} aria-hidden="true" /></a>
+          <a href={releases} className="text-action">Older versions <ArrowUpRight size={13} aria-hidden="true" /></a>
+        </div>
       </div>
     </div>
   )
@@ -312,7 +322,7 @@ function Landing() {
             <div className="hero-actions">
               <a
                 className="primary-action"
-                href={directDownload ? downloadUrl(directDownload.version, directDownload.files[0]) : '#download'}
+                href={directDownload ? downloadUrl(directDownload.files[0].name) : '#download'}
                 aria-label={directDownload ? `Download for ${clientPlatform}` : 'Download comπle'}
               >
                 <span className="hero-download-full">{directDownload ? `Download for ${clientPlatform}` : 'Download comπle'}</span>
@@ -414,7 +424,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>comπle 2.0 is available for Windows and Linux. The previous release is available for Apple Silicon Macs.</p>
+            <p>The v{releaseVersion} preview adds AI workspace tasks, CI failure replay, and exportable C++ debug replays.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker />
