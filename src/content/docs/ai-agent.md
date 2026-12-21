@@ -10,6 +10,8 @@ Choose a model in the editor and add a provider key in Settings if your chosen p
 - Use chat for questions and proposed changes, or request an inline edit while working in Monaco.
 - Check the diff before applying an edit. Test and review generated code as you would any other change.
 
+In the v2.0.1 preview, **AI workspace tasks** can search and read across the repository and propose a set of edits for review. Running the proposed changes in the local test environment requires Docker.
+
 ## Data and API keys
 
 Prompts, workspace context, and attachments included in an AI request can be sent to the selected provider. Verify which files and context are included before sending sensitive material. Saved provider keys are encrypted at rest in comπle 2.0, with the encryption key held in the operating system’s keyring.
