@@ -12,7 +12,7 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
-const releaseVersion = '2.0.1'
+const releaseVersion = '2.0.2'
 const releaseTag = `v${releaseVersion}-preview`
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
@@ -424,7 +424,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>The v{releaseVersion} preview adds AI workspace tasks, CI failure replay, and exportable C++ debug replays.</p>
+            <p>The v{releaseVersion} preview includes five built-in theme extensions and a cleaner, higher-contrast workbench.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker />
