@@ -465,6 +465,40 @@
   color: var(--muted);
 }
 
+.install-guide-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--signal);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 620;
+  text-align: start;
+  cursor: pointer;
+}
+
+.install-guide-trigger:hover {
+  background: var(--raised);
+}
+
+.install-guide-trigger > svg {
+  flex: none;
+}
+
+.install-guide-duration {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font: 400 0.73rem / 1.2 var(--mono);
+  white-space: nowrap;
+}
+
 .install-notes {
   font-size: 0.83rem;
 }
@@ -538,6 +572,10 @@
   max-height: calc(100dvh - 2rem);
 }
 
+.landing-dialog--portrait-video {
+  width: min(25rem, 100% - 2rem);
+}
+
 .landing-dialog-inner {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -565,7 +603,7 @@
   overscroll-behavior: contain;
 }
 
-.landing-dialog--media .landing-dialog-body {
+:is(.landing-dialog--media, .landing-dialog--portrait-video) .landing-dialog-body {
   background: var(--ground);
 }
 

@@ -16,6 +16,24 @@ const releaseVersion = '2.0.4'
 const releaseTag = `v${releaseVersion}-preview`
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
+const demoVideo = {
+  src: '/compile.mp4',
+  poster: '/compile-demo-poster.webp',
+  width: 1920,
+  height: 1080,
+  label: 'comπle product demo',
+  preload: 'auto',
+}
+
+const installGuideVideo = {
+  src: '/compile-install-guide.mp4',
+  poster: '/compile-install-guide-poster.webp',
+  width: 1080,
+  height: 1920,
+  label: 'comπle installation guide',
+  preload: 'metadata',
+}
+
 const documents = {
   documentation: architectureDoc,
   features_compile: featuresDoc,
@@ -156,7 +174,7 @@ function downloadUrl(fileName) {
   return `${releases}/download/${releaseTag}/${fileName}`
 }
 
-function DownloadPicker() {
+function DownloadPicker({ onWatchGuide }) {
   const [platformName, setPlatformName] = useState(() => suggestedPlatform() ?? 'Windows')
   const { details, notes, files } = platforms.find(({ name }) => name === platformName)
 
@@ -198,6 +216,11 @@ function DownloadPicker() {
           </div>
         </div>
       </div>
+      <button type="button" className="install-guide-trigger" aria-haspopup="dialog" onClick={onWatchGuide}>
+        <Play size={16} aria-hidden="true" />
+        <span>Watch the installation guide</span>
+        <span className="install-guide-duration">35 sec</span>
+      </button>
       <div className="installer-links">
         <details className="install-notes">
           <summary>Installation notes</summary>
@@ -354,7 +377,7 @@ function Landing() {
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
           <div className="tour-heading">
             <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
-            <button type="button" className="text-action" onClick={() => setDialog({ title: 'comπle demo', video: true })}>
+            <button type="button" className="text-action" onClick={() => setDialog({ title: 'comπle demo', video: demoVideo })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
           </div>
@@ -427,7 +450,11 @@ function Landing() {
             <p>The v{releaseVersion} preview gives all five themes the same compact workbench layout and π branding.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
-          <DownloadPicker />
+          <DownloadPicker onWatchGuide={() => setDialog({
+            title: 'Installation guide',
+            variant: 'portrait-video',
+            video: installGuideVideo,
+          })} />
         </section>
       </main>
 
@@ -446,7 +473,7 @@ function Landing() {
       </footer>
 
       {dialog && (
-        <LandingDialog title={dialog.title} variant={dialog.markdown || dialog.html ? 'document' : 'media'} onClose={() => setDialog(null)}>
+        <LandingDialog title={dialog.title} variant={dialog.variant ?? (dialog.markdown || dialog.html ? 'document' : 'media')} onClose={() => setDialog(null)}>
           {dialog.markdown && (
             <div className="document-copy">
               <ReactMarkdown components={documentComponents}>{dialog.markdown}</ReactMarkdown>
@@ -456,18 +483,18 @@ function Landing() {
           {dialog.image && <img src={dialog.image.src} alt={dialog.image.description} width={dialog.image.width} height={dialog.image.height} />}
           {dialog.video && (
             <video
-              src="/compile.mp4"
-              poster="/compile-demo-poster.webp"
-              width={1920}
-              height={1080}
+              src={dialog.video.src}
+              poster={dialog.video.poster}
+              width={dialog.video.width}
+              height={dialog.video.height}
               autoPlay
               muted
               playsInline
               controls
-              preload="auto"
-              aria-label="comπle product demo"
+              preload={dialog.video.preload}
+              aria-label={dialog.video.label}
             >
-              <a href="/compile.mp4">Open the comπle demo video</a>
+              <a href={dialog.video.src}>Open the {dialog.video.label} video</a>
             </video>
           )}
         </LandingDialog>
