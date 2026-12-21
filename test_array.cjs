@@ -5,6 +5,12 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 async function test() {
   const { data, error } = await supabase.rpc('get_shared_chat', { chat_id: '6b3ba005-6c71-4ac8-8080-7de21a19a522' });
+  if (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+    return;
+  }
+
   console.log('Is Array?', Array.isArray(data));
   console.log('data:', typeof data, data);
 }
