@@ -13,7 +13,8 @@ import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
 const releaseVersion = '2.0.4'
-const releaseTag = `v${releaseVersion}-preview`
+// Promoted releases keep their original GitHub tag and asset URLs.
+const releaseTag = 'v2.0.4-preview'
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
 const demoVideo = {
@@ -47,13 +48,13 @@ const platforms = [
   {
     name: 'Windows',
     details: 'Windows x64',
-    notes: 'Run the x64 installer. Windows SmartScreen may show a warning because the preview installer is unsigned.',
+    notes: 'Run the x64 installer. Windows SmartScreen may show a warning because the installer is unsigned.',
     files: [{ label: 'Installer', format: '.exe', name: `compile-setup-${releaseVersion}.exe` }],
   },
   {
     name: 'macOS',
     details: 'macOS 13 or later',
-    notes: 'Check Apple menu → About This Mac to choose Apple Silicon or Intel. Unzip the download and move Compile.app into Applications. These preview builds are ad hoc signed and have not been notarized by Apple.',
+    notes: 'Check Apple menu → About This Mac to choose Apple Silicon or Intel. Unzip the download and move Compile.app into Applications. These builds are ad hoc signed and have not been notarized by Apple.',
     files: [
       { label: 'Apple Silicon', format: '.zip', name: `compile-macos-arm64-${releaseVersion}.zip` },
       { label: 'Intel', format: '.zip', name: `compile-macos-amd64-${releaseVersion}.zip` },
@@ -198,7 +199,7 @@ function DownloadPicker({ onWatchGuide }) {
         </fieldset>
         <div className="installer-build">
           <div className="build-meta">
-            <strong>comπle v{releaseVersion} preview</strong>
+            <strong>comπle v{releaseVersion}</strong>
             <span>{details}</span>
           </div>
           <div className="installer-actions">
@@ -447,7 +448,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>The v{releaseVersion} preview gives all five themes the same compact workbench layout and π branding.</p>
+            <p>Version {releaseVersion} gives all five themes the same compact workbench layout and π branding.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({
