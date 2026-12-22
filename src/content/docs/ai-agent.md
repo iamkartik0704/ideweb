@@ -10,7 +10,7 @@ Choose a model in the editor and add a provider key in Settings if your chosen p
 - Use chat for questions and proposed changes, or request an inline edit while working in Monaco.
 - Check the diff before applying an edit. Test and review generated code as you would any other change.
 
-In the v2.0.1 preview, **AI workspace tasks** can search and read across the repository and propose a set of edits for review. Running the proposed changes in the local test environment requires Docker.
+Use **AI Agent → Workspace task** to search and read across a Git repository and propose edits for review. The task runner uses local Docker with Linux containers to verify the proposed snapshot before you apply edits.
 
 ## Data and API keys
 
