@@ -106,7 +106,7 @@ const features = [
 ]
 
 const footerSections = [
-  ['About', 'About'],
+  ['About', 'About Compile'],
   ['Careers', 'Careers'],
   ['Contact', 'Contact'],
   ['Support', 'Support'],
@@ -341,7 +341,7 @@ function Landing() {
               <span className="pi-signature">~π</span>
             </div>
             <p className="hero-description">
-              A desktop IDE with an AI agent, a 3D codebase map, and step-by-step algorithm playback.
+              comπle is a desktop IDE from Compile, with an AI agent, a 3D codebase map, and step-by-step algorithm playback.
             </p>
             <div className="hero-actions">
               <a
@@ -462,7 +462,7 @@ function Landing() {
       <footer className="site-footer page-width">
         <div>
           <Wordmark />
-          <p>© {new Date().getFullYear()} comπle IDE</p>
+          <p>© {new Date().getFullYear()} Compile</p>
         </div>
         <nav className="footer-nav" aria-label="Company and support">
           {footerSections.map(([section, title]) => (
