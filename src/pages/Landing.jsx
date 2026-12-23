@@ -12,9 +12,8 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
-const releaseVersion = '2.0.5'
-// Promoted releases keep their original GitHub tag and asset URLs.
-const releaseTag = 'v2.0.5-preview'
+const releaseVersion = '2.0.6'
+const releaseTag = `v${releaseVersion}`
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
 const demoVideo = {
@@ -48,13 +47,15 @@ const platforms = [
   {
     name: 'Windows',
     details: 'Windows x64',
-    notes: 'Run the x64 installer. Windows SmartScreen may show a warning because the installer is unsigned.',
+    signingNotice: 'Unsigned installer. Windows SmartScreen may warn or block installation.',
+    notes: 'Use the x64 installer and follow your device’s security policy.',
     files: [{ label: 'Installer', format: '.exe', name: `compile-setup-${releaseVersion}.exe` }],
   },
   {
     name: 'macOS',
     details: 'macOS 13 or later',
-    notes: 'Check Apple menu → About This Mac to choose Apple Silicon or Intel. Unzip the download and move Compile.app into Applications. These builds are ad hoc signed and have not been notarized by Apple.',
+    signingNotice: 'Ad hoc signed. Apple has not notarized these builds.',
+    notes: 'Check Apple menu → About This Mac to choose Apple Silicon or Intel. Unzip the download and move Compile.app into Applications. Follow your device’s security policy.',
     files: [
       { label: 'Apple Silicon', format: '.zip', name: `compile-macos-arm64-${releaseVersion}.zip` },
       { label: 'Intel', format: '.zip', name: `compile-macos-amd64-${releaseVersion}.zip` },
@@ -177,7 +178,7 @@ function downloadUrl(fileName) {
 
 function DownloadPicker({ onWatchGuide }) {
   const [platformName, setPlatformName] = useState(() => suggestedPlatform() ?? 'Windows')
-  const { details, notes, files } = platforms.find(({ name }) => name === platformName)
+  const { details, notes, files, signingNotice } = platforms.find(({ name }) => name === platformName)
 
   return (
     <div className="release-picker">
@@ -201,6 +202,7 @@ function DownloadPicker({ onWatchGuide }) {
           <div className="build-meta">
             <strong>comπle v{releaseVersion}</strong>
             <span>{details}</span>
+            {signingNotice && <small className="signing-notice">{signingNotice}</small>}
           </div>
           <div className="installer-actions">
             {files.map((file) => (
@@ -448,7 +450,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>Version {releaseVersion} adds metered Compile AI with Starter and Plus token packs.</p>
+            <p>Version {releaseVersion} includes metered Compile AI with Starter and Plus token packs and clearer refund status.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({
