@@ -12,9 +12,9 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
-const releaseVersion = '2.0.4'
+const releaseVersion = '2.0.5'
 // Promoted releases keep their original GitHub tag and asset URLs.
-const releaseTag = 'v2.0.4-preview'
+const releaseTag = 'v2.0.5-preview'
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
 const demoVideo = {
@@ -448,7 +448,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>Version {releaseVersion} gives all five themes the same compact workbench layout and π branding.</p>
+            <p>Version {releaseVersion} adds metered Compile AI with Starter and Plus token packs.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({
