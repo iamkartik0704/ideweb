@@ -111,9 +111,21 @@
   position: absolute;
   top: 54%;
   left: clamp(2rem, 10vw, 11rem);
-  width: min(36vw, 28rem);
+  width: max-content;
+  max-width: min(36vw, 28rem);
+  isolation: isolate;
   transform: translateY(-50%);
   pointer-events: none;
+}
+
+.lamp-message::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.45rem -0.55rem;
+  border-radius: 0.65rem;
+  background: var(--lamp-dark);
+  box-shadow: 0 0 1.5rem 1rem var(--lamp-dark);
 }
 
 .lamp-message h2 {
@@ -196,8 +208,10 @@
 .landing .lamp-skip:hover { color: var(--signal); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .lamp-intro { transition: opacity 340ms ease-out; }
+  .lamp-intro { transition: opacity 230ms ease-out 110ms; }
+  .lamp-message { transition: opacity 100ms ease-out; }
   .lamp-intro[data-lit="true"] { opacity: 0; pointer-events: none; }
+  .lamp-intro[data-lit="true"] .lamp-message { opacity: 0; }
   .lamp-intro[data-lit="true"] .lamp-bulb {
     background: var(--signal);
     box-shadow: 0 0 25px 13px color-mix(in srgb, var(--signal) 55%, transparent);
@@ -224,7 +238,7 @@
   .lamp-message {
     top: calc(var(--shade-top) + var(--shade-height) + var(--cord-length) + 3.7rem);
     left: var(--gutter);
-    width: min(90vw, 23rem);
+    max-width: min(90vw, 23rem);
     transform: none;
   }
   .lamp-message h2 { font-size: clamp(2.7rem, 12vw, 4.3rem); }
