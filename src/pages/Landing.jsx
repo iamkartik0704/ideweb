@@ -12,7 +12,7 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
-const releaseVersion = '2.0.6'
+const releaseVersion = '2.0.7'
 const releaseTag = `v${releaseVersion}`
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
@@ -450,7 +450,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>Version {releaseVersion} includes metered Compile AI with Starter and Plus token packs and clearer refund status.</p>
+            <p>Version {releaseVersion} fixes brief console flashes during AI workspace tests on Windows.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({
