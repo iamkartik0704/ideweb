@@ -8,6 +8,7 @@ import agentDoc from '../content/docs/ai-agent.md?raw'
 import extensionsDoc from '../content/docs/extensions.md?raw'
 import '../App.css'
 import CodeMap from './CodeMap'
+import LampIntro from './LampIntro'
 import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
@@ -94,7 +95,7 @@ const features = [
   },
   {
     title: 'AI that sees the project',
-    description: 'Ask the agent about your codebase, work with your preferred model, and review changes directly in the editor.',
+    description: 'Ask about your codebase, review proposed edits, and verify workspace tasks with local Docker.',
     doc: 'ai_agent',
     docTitle: 'AI Agent',
   },
@@ -285,6 +286,7 @@ function LandingDialog({ title, variant, children, onClose }) {
 
 function Landing() {
   const landingRef = useRef(null)
+  const headingRef = useRef(null)
   const [dialog, setDialog] = useState(null)
   const [heroView, setHeroView] = useState('map')
   const [clientPlatform] = useState(suggestedPlatform)
@@ -319,8 +321,14 @@ function Landing() {
     setDialog({ title, markdown: documents[key] })
   }
 
+  function enterSite() {
+    headingRef.current?.focus({ preventScroll: true })
+  }
+
   return (
     <div className="landing" id="top" ref={landingRef}>
+      <LampIntro onEnter={enterSite} />
+      <div className="page-scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header page-width">
         <Wordmark />
@@ -339,7 +347,7 @@ function Landing() {
         <section className="landing-hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
             <div className="hero-title-block">
-              <h1 id="hero-title">See how your <span>code connects.</span></h1>
+              <h1 id="hero-title" ref={headingRef} tabIndex={-1}>See how your <span>code connects.</span></h1>
               <span className="pi-signature">~π</span>
             </div>
             <p className="hero-description">
@@ -378,7 +386,7 @@ function Landing() {
         </section>
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
-          <div className="tour-heading">
+          <div className="tour-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
             <button type="button" className="text-action" onClick={() => setDialog({ title: 'comπle demo', video: demoVideo })}>
               <Play size={15} aria-hidden="true" /> Watch demo
@@ -399,7 +407,7 @@ function Landing() {
               return (
                 <Fragment key={item.src}>
                   <span className="gallery-anchor" id={anchor} style={stackPosition} tabIndex={-1} />
-                  <figure className="gallery-card" style={stackPosition}>
+                  <figure className="gallery-card" style={stackPosition} data-scroll-motion="capture">
                     <div className="gallery-screen">
                       <img src={item.src} alt={item.description} width={item.width} height={item.height} loading="lazy" decoding="async" />
                     </div>
@@ -430,7 +438,7 @@ function Landing() {
         <TraceStage />
 
         <section className="feature-section page-width" id="features" aria-labelledby="features-title">
-          <div className="feature-heading">
+          <div className="feature-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="features-title">What’s built in</h2>
             <button type="button" className="text-action" onClick={() => openDocument('documentation', 'Documentation')}>
               Read the documentation <ArrowUpRight size={16} aria-hidden="true" />
@@ -448,9 +456,9 @@ function Landing() {
         </section>
 
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
-          <div className="release-heading">
+          <div className="release-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>Version {releaseVersion} fixes brief console flashes during AI workspace tests on Windows.</p>
+            <p>In v{releaseVersion}, Git and Docker run in the background during Windows AI workspace tests, so results reach the editor without console windows flashing.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({

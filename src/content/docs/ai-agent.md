@@ -10,7 +10,11 @@ Choose a model in the editor and add a provider key in Settings if your chosen p
 - Use chat for questions and proposed changes, or request an inline edit while working in Monaco.
 - Check the diff before applying an edit. Test and review generated code as you would any other change.
 
+## Run a workspace task
+
 Use **AI Agent → Workspace task** to search and read across a Git repository and propose edits for review. The task runner uses local Docker with Linux containers to verify the proposed snapshot before you apply edits.
+
+In v2.0.7 on Windows, Git and Docker run in the background during workspace tests. Their results appear in the agent without opening separate console windows. [v2.0.7 release notes](https://github.com/iamkartik0704/compile/releases/tag/v2.0.7).
 
 ## Data and API keys
 

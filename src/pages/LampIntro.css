@@ -1,0 +1,180 @@
+.landing .lamp-intro {
+  --lamp-width: clamp(10rem, 24vw, 18rem);
+  --shade-top: clamp(4.6rem, 18dvh, 10rem);
+  --shade-height: calc(var(--lamp-width) * 0.38);
+  --cord-length: clamp(3rem, 12dvh, 7rem);
+  --pull-distance: 0px;
+  --beam-x: -100vmax;
+  --beam-y: -100vmax;
+  --beam-radius: clamp(7rem, 15vw, 14rem);
+  --lamp-dark: color-mix(in srgb, var(--ground) 40%, black);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--ink);
+}
+
+.lamp-intro::backdrop { background: transparent; }
+
+.lamp-darkness {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--beam-x) var(--beam-y),
+    transparent calc(var(--beam-radius) * 0.43),
+    color-mix(in srgb, var(--lamp-dark) 28%, transparent) calc(var(--beam-radius) * 0.71),
+    var(--lamp-dark) var(--beam-radius)
+  );
+}
+
+.lamp-fixture {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--lamp-width);
+  height: calc(var(--shade-top) + var(--shade-height) + 1rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.lamp-stem {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: calc(var(--shade-top) + 8px);
+  background: linear-gradient(90deg, var(--line), var(--border-strong), var(--line));
+}
+
+.lamp-shade {
+  position: absolute;
+  inset: var(--shade-top) 0 auto;
+  height: var(--shade-height);
+  clip-path: polygon(39% 0, 61% 0, 66% 8%, 99% 89%, 100% 97%, 0 97%, 1% 89%, 34% 8%);
+  background: linear-gradient(106deg, var(--border-strong), var(--raised) 49%, var(--surface) 72%, var(--line));
+}
+
+.lamp-rim {
+  position: absolute;
+  top: calc(var(--shade-top) + var(--shade-height) - 6px);
+  width: 100%;
+  height: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--ground);
+}
+
+.lamp-bulb {
+  position: absolute;
+  top: calc(var(--shade-top) + var(--shade-height) - 5px);
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.lamp-controls {
+  position: absolute;
+  top: calc(var(--shade-top) + var(--shade-height));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 1.3rem;
+  transform: translateX(-50%);
+}
+
+.landing .lamp-switch {
+  position: relative;
+  width: 3.2rem;
+  height: calc(var(--cord-length) + 3.2rem);
+  margin-left: calc(var(--lamp-width) * 0.49);
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.landing .lamp-switch:active { cursor: grabbing; }
+
+.lamp-cord {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(var(--cord-length) + var(--pull-distance) + 0.6rem);
+  background: var(--border-strong);
+}
+
+.lamp-handle {
+  position: absolute;
+  inset: var(--cord-length) 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-inline: auto;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--signal);
+  transform: translateY(var(--pull-distance));
+}
+
+.lamp-switch:is(:hover, :focus-visible) .lamp-handle {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+.landing .lamp-switch:focus-visible { outline: none; }
+.lamp-switch:focus-visible .lamp-handle {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.lamp-controls p {
+  width: max-content;
+  padding: 0.27rem 0.5rem;
+  border-radius: 4px;
+  background: var(--lamp-dark);
+  font-size: 0.86rem;
+}
+
+.landing .lamp-skip {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(0.8rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 4px;
+  background: var(--lamp-dark);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.landing .lamp-skip:hover { color: var(--signal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamp-intro { transition: opacity 340ms ease-out; }
+  .lamp-intro[data-lit="true"] { opacity: 0; pointer-events: none; }
+  .lamp-intro[data-lit="true"] .lamp-bulb {
+    background: var(--signal);
+    box-shadow: 0 0 25px 13px color-mix(in srgb, var(--signal) 55%, transparent);
+  }
+}
+
+@media (max-height: 29rem) {
+  .landing .lamp-intro { --lamp-width: 8.5rem; --shade-top: 2.5rem; --cord-length: 2rem; }
+  .lamp-controls { gap: 0.35rem; }
+}

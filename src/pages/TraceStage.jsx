@@ -108,7 +108,7 @@ export default function TraceStage() {
   const isPlaying = playing && active !== lastStep
   return (
     <section className="trace-section page-width" id="trace" aria-labelledby="trace-title">
-      <div className="trace-heading">
+      <div className="trace-heading" data-scroll-motion="heading">
         <h2 className="section-heading" id="trace-title">See what changes at each line.</h2>
         <p>Step through the same sorting example shown in comπle’s DSA Explainer.</p>
       </div>
