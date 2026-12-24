@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, FileCode2 } from 'lucide-react'
 import './LampIntro.css'
 
 const storageKey = 'compile-lamp-seen'
@@ -100,6 +100,10 @@ export default function LampIntro({ onEnter }) {
       <div className="lamp-fixture" aria-hidden="true">
         <div className="lamp-stem" />
         <div className="lamp-shade" />
+        <div className="lamp-editor">
+          <span className="lamp-editor-tab"><FileCode2 size={12} /> main.go</span>
+          <code>app.<span>Run</span>()</code>
+        </div>
         <div className="lamp-rim" />
         <div className="lamp-bulb" />
       </div>
@@ -115,7 +119,10 @@ export default function LampIntro({ onEnter }) {
           onClick={() => enter()}
         >
           <span className="lamp-cord" aria-hidden="true" />
-          <span className="lamp-handle"><ArrowDown size={15} aria-hidden="true" /></span>
+          <span className="lamp-handle" aria-hidden="true">
+            <img src="/compile-app-icon.png" width="36" height="36" alt="" draggable={false} />
+            <span className="lamp-handle-cue"><ArrowDown size={11} /></span>
+          </span>
         </button>
         <p id="lamp-instruction">Pull to turn on the light</p>
       </div>

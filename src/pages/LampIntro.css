@@ -60,7 +60,41 @@
   inset: var(--shade-top) 0 auto;
   height: var(--shade-height);
   clip-path: polygon(39% 0, 61% 0, 66% 8%, 99% 89%, 100% 97%, 0 97%, 1% 89%, 34% 8%);
-  background: linear-gradient(106deg, var(--border-strong), var(--raised) 49%, var(--surface) 72%, var(--line));
+  background: linear-gradient(106deg, var(--border-strong), var(--raised) 35%, var(--surface) 72%, var(--line));
+}
+
+.lamp-editor {
+  position: absolute;
+  inset: calc(var(--shade-top) + var(--shade-height) * 0.29) 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.2rem, 0.7vw, 0.5rem);
+  font: 500 clamp(0.56rem, 1vw, 0.78rem) / 1.25 var(--mono);
+  color: var(--ink);
+}
+
+.lamp-editor-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.17rem 0.45rem;
+  border: 1px solid var(--line);
+  border-top-color: var(--signal);
+  border-radius: 3px;
+  background: var(--ground);
+}
+
+.lamp-editor-tab svg, .lamp-editor code span { color: var(--signal); }
+.lamp-editor code { font: inherit; }
+
+.lamp-editor code::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 0.85em;
+  margin-right: 0.45em;
+  background: var(--signal);
 }
 
 .lamp-rim {
@@ -119,14 +153,29 @@
   inset: var(--cord-length) 0 auto;
   display: grid;
   place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   margin-inline: auto;
   border: 1px solid var(--signal);
-  border-radius: 50%;
-  background: var(--raised);
+  border-radius: 8px;
+  background: var(--ground);
   color: var(--signal);
   transform: translateY(var(--pull-distance));
+}
+
+.lamp-handle img { width: 2.25rem; height: 2.25rem; }
+
+.lamp-handle-cue {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--signal-ink);
 }
 
 .lamp-switch:is(:hover, :focus-visible) .lamp-handle {
@@ -175,6 +224,7 @@
 }
 
 @media (max-height: 29rem) {
-  .landing .lamp-intro { --lamp-width: 8.5rem; --shade-top: 2.5rem; --cord-length: 2rem; }
+  .landing .lamp-intro { --lamp-width: 9.25rem; --shade-top: 2.5rem; --cord-length: 2rem; }
+  .lamp-editor { gap: 0.2rem; font-size: 0.56rem; }
   .lamp-controls { gap: 0.35rem; }
 }
