@@ -75,16 +75,14 @@ const platforms = [
 ]
 
 const previews = [
-  // New captures are cropped from comπle's own public/compile.mp4 demo (00:08, 00:34, 00:25).
-  { name: 'Project editor', src: '/compile-project-editor.webp', width: 1568, height: 810, description: 'Browse the project tree and switch between files in the desktop editor.' },
-  { name: 'Agent workspace', src: '/compile-agent-workspace.webp', width: 1568, height: 810, description: 'Ask the agent about a file without leaving the project.' },
-  { name: 'Trace playback', src: '/compile-algorithm-trace.webp', width: 1568, height: 810, description: 'Follow the active line and watch array values change in DSA Explainer.' },
-  { name: 'Editor', src: '/2.png', width: 1920, height: 1128, description: 'Review a proposed AI edit alongside your code.' },
-  { name: 'Code map', src: '/3.png', width: 1920, height: 1128, description: 'Trace how your project files connect in the codebase visualizer.' },
-  { name: 'Extensions', src: '/5.png', width: 1920, height: 1128, description: 'Browse the extensions marketplace from the editor.' },
-  { name: 'Code walkthrough', src: '/1.png', width: 1914, height: 1193, description: 'Step through a C++ algorithm and see how its variables change.' },
+  { name: 'Project editor', src: '/screenshots/v2.0.7/project-editor.jpg', width: 1280, height: 752, description: 'Browse a project and edit code in the new forest-green workbench.' },
+  { name: 'Agent workspace', src: '/screenshots/v2.0.7/agent-workspace.jpg', width: 1280, height: 752, description: 'Draft an AI workspace task alongside the source file.' },
+  { name: 'DSA Explainer', src: '/screenshots/v2.0.7/dsa-explainer.jpg', width: 1280, height: 752, description: 'Set up a sorting example with code and sample input in DSA Explainer.' },
+  { name: 'Source control', src: '/screenshots/v2.0.7/source-control.jpg', width: 1280, height: 752, description: 'Review a Git change side by side in the editor.' },
+  { name: 'Code map', src: '/screenshots/v2.0.7/code-map.jpg', width: 1280, height: 752, description: 'Follow file connections in the Codebase Visualizer’s dependency flow.' },
+  { name: 'Extensions', src: '/screenshots/v2.0.7/extensions.jpg', width: 1280, height: 752, description: 'Browse built-in language support from the Extensions panel.' },
+  { name: 'Workbench themes', src: '/screenshots/v2.0.7/workbench-themes.jpg', width: 1280, height: 752, description: 'Choose a bundled color theme in Workbench settings.' },
   { name: 'Context', src: '/4.png', width: 1920, height: 1128, description: 'Preview the code context the agent sends to its model.' },
-  { name: 'Marketplace', src: '/image.png', width: 1918, height: 1199, description: 'Find language support, themes, and tools in the extensions marketplace.' },
 ]
 
 const features = [
