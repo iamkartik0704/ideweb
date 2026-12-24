@@ -8,6 +8,7 @@ import agentDoc from '../content/docs/ai-agent.md?raw'
 import extensionsDoc from '../content/docs/extensions.md?raw'
 import '../App.css'
 import CodeMap from './CodeMap'
+import GalleryIndex from './GalleryIndex'
 import LampIntro from './LampIntro'
 import TraceStage from './TraceStage'
 import './LandingStudio.css'
@@ -393,12 +394,7 @@ function Landing() {
             </button>
           </div>
 
-          <nav className="gallery-index" aria-label="Jump to a comπle screenshot">
-            {previews.map((item, index) => (
-              <a key={item.src} href={`#compile-screenshot-${index + 1}`}>{item.name}</a>
-            ))}
-            <a className="gallery-skip" href="#trace">Skip to execution trace <ArrowRight size={14} aria-hidden="true" /></a>
-          </nav>
+          <GalleryIndex previews={previews} />
 
           <div className="gallery-stack">
             {previews.map((item, index) => {
