@@ -90,7 +90,7 @@ export default function LampIntro({ onEnter }) {
     <dialog
       ref={dialogRef}
       className="lamp-intro"
-      aria-label="Turn on the lights"
+      aria-labelledby="lamp-title"
       aria-describedby="lamp-instruction"
       onPointerMove={moveLight}
       onPointerLeave={hideLight}
@@ -99,25 +99,31 @@ export default function LampIntro({ onEnter }) {
       <div className="lamp-darkness" aria-hidden="true" />
       <div className="lamp-fixture" aria-hidden="true">
         <div className="lamp-stem" />
+        <div className="lamp-socket" />
         <div className="lamp-shade"><span className="lamp-mark">π</span></div>
         <div className="lamp-rim" />
         <div className="lamp-bulb" />
       </div>
-      <div className="lamp-controls">
-        <button
-          type="button"
-          className="lamp-switch"
-          aria-label="Turn on the light"
-          onPointerDown={startPull}
-          onPointerUp={releasePull}
-          onPointerCancel={releasePull}
-          onLostPointerCapture={releasePull}
-          onClick={() => enter()}
-        >
-          <span className="lamp-cord" aria-hidden="true" />
-          <span className="lamp-handle" aria-hidden="true" />
-        </button>
-        <p id="lamp-instruction">Pull to turn on the light</p>
+      <button
+        type="button"
+        className="lamp-switch"
+        aria-label="Pull the lamp cord"
+        onPointerDown={startPull}
+        onPointerUp={releasePull}
+        onPointerCancel={releasePull}
+        onLostPointerCapture={releasePull}
+        onClick={() => enter()}
+      >
+        <span className="lamp-cord" aria-hidden="true" />
+        <span className="lamp-handle" aria-hidden="true" />
+      </button>
+      <div className="lamp-message">
+        <h2 id="lamp-title">Turn on<br />the light.</h2>
+        <p id="lamp-instruction">
+          <span className="lamp-cursor-hint">Move your cursor to peek through. </span>
+          <span className="lamp-pull-hint">Pull the cord to light the page.</span>
+          <span className="lamp-touch-hint">Tap or pull the cord to light the page.</span>
+        </p>
       </div>
       <button type="button" className="lamp-skip" onClick={() => enter(false)}>
         Skip intro <ArrowRight size={15} aria-hidden="true" />
