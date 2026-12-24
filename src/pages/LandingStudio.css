@@ -127,23 +127,93 @@
 .landing .product-tour { padding-bottom: clamp(4rem, 8vw, 8rem); }
 .landing .tour-heading { padding-block: 1.75rem; }
 .gallery-index {
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(1.5rem, 3vw, 2.8rem);
+}
+
+.gallery-index-toolbar {
   display: flex;
-  gap: 0 0.95rem;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  padding-block: 0.25rem 1rem;
+  gap: 0.55rem;
+  padding-block: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.gallery-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.4rem;
+}
+
+.gallery-skip:hover { color: var(--signal); }
+.gallery-index-buttons { display: flex; gap: 0.25rem; }
+.landing .gallery-index-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+  color: var(--muted);
+}
+
+.gallery-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(10rem, 21vw, 17rem);
+  gap: clamp(0.55rem, 1vw, 1rem);
+  overflow-x: auto;
+  padding: 0.35rem 0.35rem 0.65rem;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.gallery-thumbnail {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.gallery-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px 7px 0 0;
+  background: var(--ground);
+  object-fit: contain;
+}
+
+.gallery-thumbnail span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.45rem;
+  padding: 0.4rem 0.62rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.82rem;
 }
 
-.gallery-index a { padding: 0.55rem 0.12rem; }
-.gallery-index a:hover { color: var(--signal); }
-.gallery-index .gallery-skip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-left: auto;
+.gallery-thumbnail:is(:hover, :focus-visible) { border-color: var(--border-strong); }
+.gallery-thumbnail:is(:hover, :focus-visible) span { color: var(--signal); }
+
+.landing .feature-row {
+  position: relative;
+  isolation: isolate;
+}
+
+.feature-row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--surface);
+  box-shadow: inset 2px 0 var(--signal);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .gallery-stack {
@@ -221,8 +291,7 @@
   .hero-workspace .map-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .hero-workspace .map-layout { grid-template-columns: minmax(0, 1fr); }
   .hero-workspace .map-stage { height: clamp(19rem, 78vw, 26rem); }
-  .gallery-index { gap: 0 0.75rem; }
-  .gallery-index .gallery-skip { margin-left: 0; }
+  .gallery-rail { grid-auto-columns: min(12rem, 62%); }
   .gallery-card figcaption { flex-direction: column; padding-left: 0.75rem; }
 }
 
@@ -232,8 +301,8 @@
 }
 
 @keyframes workspace-settle {
-  from { transform: translateY(1.6rem) scale(0.975); }
-  to { transform: none; }
+  from { opacity: 0.65; }
+  to { opacity: 1; }
 }
 
 @keyframes capture-reveal {
@@ -253,9 +322,36 @@
 }
 
 @keyframes feature-arrival {
-  from { opacity: 0.76; transform: translateX(0.65rem); }
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+@keyframes heading-arrival {
+  from { opacity: 0.55; transform: translateY(0.8rem); }
   to { opacity: 1; transform: none; }
 }
+
+@keyframes gallery-image-arrival {
+  from { opacity: 0.7; clip-path: inset(5% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes feature-focus {
+  0%, 40%, 60%, 100% { color: var(--ink); }
+  47%, 53% { color: var(--signal); }
+}
+
+@keyframes feature-focus-surface {
+  0%, 42%, 58%, 100% { opacity: 0; }
+  47%, 53% { opacity: 1; }
+}
+
+@keyframes read-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.page-scroll-progress { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-motion="workspace"] { --scroll-keyframes: workspace-settle; }
@@ -263,6 +359,45 @@
   [data-scroll-motion="features"] { --list-keyframes: feature-arrival; }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) and (view-timeline-name: --capture) {
+    .page-scroll-progress {
+      position: fixed;
+      z-index: 2;
+      inset: 0 0 auto;
+      display: block;
+      height: 2px;
+      pointer-events: none;
+      background: var(--signal);
+      transform-origin: left;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .landing [data-scroll-motion="heading"] h2 {
+      animation: heading-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+
+    .landing .gallery-card { view-timeline-name: --gallery-entry; }
+    .landing .gallery-screen img {
+      animation: gallery-image-arrival linear both;
+      animation-timeline: --gallery-entry;
+      animation-range: entry 0% entry 82%;
+    }
+
+    .landing .feature-row { view-timeline-name: --feature-row; }
+    .landing .feature-row strong {
+      animation: feature-focus linear both;
+      animation-timeline: --feature-row;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .landing .feature-row::before {
+      animation: feature-focus-surface linear both;
+      animation-timeline: --feature-row;
+      animation-range: cover 0% cover 100%;
+    }
+
     .landing :is([data-scroll-motion="workspace"], [data-scroll-motion="trace"]) {
       animation: var(--scroll-keyframes) linear both;
       animation-timeline: view();
@@ -293,6 +428,12 @@
   }
 
   @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 70%) and (view-timeline-name: --capture)) {
+    .landing [data-scroll-motion="heading"].scroll-arrived h2 {
+      animation: heading-arrival 550ms ease-out both;
+    }
+    .landing .gallery-card.scroll-arrived img {
+      animation: gallery-image-arrival 550ms ease-out both;
+    }
     .landing :is([data-scroll-motion="workspace"], [data-scroll-motion="trace"]).scroll-arrived {
       animation: var(--scroll-keyframes) 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }

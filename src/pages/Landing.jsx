@@ -8,6 +8,8 @@ import agentDoc from '../content/docs/ai-agent.md?raw'
 import extensionsDoc from '../content/docs/extensions.md?raw'
 import '../App.css'
 import CodeMap from './CodeMap'
+import GalleryIndex from './GalleryIndex'
+import LampIntro from './LampIntro'
 import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
@@ -73,16 +75,14 @@ const platforms = [
 ]
 
 const previews = [
-  // New captures are cropped from comπle's own public/compile.mp4 demo (00:08, 00:34, 00:25).
-  { name: 'Project editor', src: '/compile-project-editor.webp', width: 1568, height: 810, description: 'Browse the project tree and switch between files in the desktop editor.' },
-  { name: 'Agent workspace', src: '/compile-agent-workspace.webp', width: 1568, height: 810, description: 'Ask the agent about a file without leaving the project.' },
-  { name: 'Trace playback', src: '/compile-algorithm-trace.webp', width: 1568, height: 810, description: 'Follow the active line and watch array values change in DSA Explainer.' },
-  { name: 'Editor', src: '/2.png', width: 1920, height: 1128, description: 'Review a proposed AI edit alongside your code.' },
-  { name: 'Code map', src: '/3.png', width: 1920, height: 1128, description: 'Trace how your project files connect in the codebase visualizer.' },
-  { name: 'Extensions', src: '/5.png', width: 1920, height: 1128, description: 'Browse the extensions marketplace from the editor.' },
-  { name: 'Code walkthrough', src: '/1.png', width: 1914, height: 1193, description: 'Step through a C++ algorithm and see how its variables change.' },
+  { name: 'Project editor', src: '/screenshots/v2.0.7/project-editor.jpg', width: 1280, height: 752, description: 'Browse a project and edit code in the new forest-green workbench.' },
+  { name: 'Agent workspace', src: '/screenshots/v2.0.7/agent-workspace.jpg', width: 1280, height: 752, description: 'Draft an AI workspace task alongside the source file.' },
+  { name: 'DSA Explainer', src: '/screenshots/v2.0.7/dsa-explainer.jpg', width: 1280, height: 752, description: 'Set up a sorting example with code and sample input in DSA Explainer.' },
+  { name: 'Source control', src: '/screenshots/v2.0.7/source-control.jpg', width: 1280, height: 752, description: 'Review a Git change side by side in the editor.' },
+  { name: 'Code map', src: '/screenshots/v2.0.7/code-map.jpg', width: 1280, height: 752, description: 'Follow file connections in the Codebase Visualizer’s dependency flow.' },
+  { name: 'Extensions', src: '/screenshots/v2.0.7/extensions.jpg', width: 1280, height: 752, description: 'Browse built-in language support from the Extensions panel.' },
+  { name: 'Workbench themes', src: '/screenshots/v2.0.7/workbench-themes.jpg', width: 1280, height: 752, description: 'Choose a bundled color theme in Workbench settings.' },
   { name: 'Context', src: '/4.png', width: 1920, height: 1128, description: 'Preview the code context the agent sends to its model.' },
-  { name: 'Marketplace', src: '/image.png', width: 1918, height: 1199, description: 'Find language support, themes, and tools in the extensions marketplace.' },
 ]
 
 const features = [
@@ -94,7 +94,7 @@ const features = [
   },
   {
     title: 'AI that sees the project',
-    description: 'Ask the agent about your codebase, work with your preferred model, and review changes directly in the editor.',
+    description: 'Ask about your codebase, review proposed edits, and verify workspace tasks with local Docker.',
     doc: 'ai_agent',
     docTitle: 'AI Agent',
   },
@@ -285,6 +285,7 @@ function LandingDialog({ title, variant, children, onClose }) {
 
 function Landing() {
   const landingRef = useRef(null)
+  const headingRef = useRef(null)
   const [dialog, setDialog] = useState(null)
   const [heroView, setHeroView] = useState('map')
   const [clientPlatform] = useState(suggestedPlatform)
@@ -319,8 +320,14 @@ function Landing() {
     setDialog({ title, markdown: documents[key] })
   }
 
+  function enterSite() {
+    headingRef.current?.focus({ preventScroll: true })
+  }
+
   return (
     <div className="landing" id="top" ref={landingRef}>
+      <LampIntro onEnter={enterSite} />
+      <div className="page-scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header page-width">
         <Wordmark />
@@ -339,7 +346,7 @@ function Landing() {
         <section className="landing-hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
             <div className="hero-title-block">
-              <h1 id="hero-title">See how your <span>code connects.</span></h1>
+              <h1 id="hero-title" ref={headingRef} tabIndex={-1}>See how your <span>code connects.</span></h1>
               <span className="pi-signature">~π</span>
             </div>
             <p className="hero-description">
@@ -378,19 +385,14 @@ function Landing() {
         </section>
 
         <section className="product-tour page-width" id="gallery" aria-labelledby="tour-title">
-          <div className="tour-heading">
+          <div className="tour-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="tour-title">Inside the IDE</h2>
             <button type="button" className="text-action" onClick={() => setDialog({ title: 'comπle demo', video: demoVideo })}>
               <Play size={15} aria-hidden="true" /> Watch demo
             </button>
           </div>
 
-          <nav className="gallery-index" aria-label="Jump to a comπle screenshot">
-            {previews.map((item, index) => (
-              <a key={item.src} href={`#compile-screenshot-${index + 1}`}>{item.name}</a>
-            ))}
-            <a className="gallery-skip" href="#trace">Skip to execution trace <ArrowRight size={14} aria-hidden="true" /></a>
-          </nav>
+          <GalleryIndex previews={previews} />
 
           <div className="gallery-stack">
             {previews.map((item, index) => {
@@ -399,7 +401,7 @@ function Landing() {
               return (
                 <Fragment key={item.src}>
                   <span className="gallery-anchor" id={anchor} style={stackPosition} tabIndex={-1} />
-                  <figure className="gallery-card" style={stackPosition}>
+                  <figure className="gallery-card" style={stackPosition} data-scroll-motion="capture">
                     <div className="gallery-screen">
                       <img src={item.src} alt={item.description} width={item.width} height={item.height} loading="lazy" decoding="async" />
                     </div>
@@ -430,7 +432,7 @@ function Landing() {
         <TraceStage />
 
         <section className="feature-section page-width" id="features" aria-labelledby="features-title">
-          <div className="feature-heading">
+          <div className="feature-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="features-title">What’s built in</h2>
             <button type="button" className="text-action" onClick={() => openDocument('documentation', 'Documentation')}>
               Read the documentation <ArrowUpRight size={16} aria-hidden="true" />
@@ -448,9 +450,9 @@ function Landing() {
         </section>
 
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
-          <div className="release-heading">
+          <div className="release-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>Version {releaseVersion} fixes brief console flashes during AI workspace tests on Windows.</p>
+            <p>In v{releaseVersion}, Git and Docker run in the background during Windows AI workspace tests, so results reach the editor without console windows flashing.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({

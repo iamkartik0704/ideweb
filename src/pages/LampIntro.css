@@ -1,0 +1,251 @@
+.landing .lamp-intro {
+  --lamp-x: 74%;
+  --lamp-width: clamp(11rem, 26vw, 23rem);
+  --shade-top: clamp(5rem, 25dvh, 13rem);
+  --shade-height: calc(var(--lamp-width) * 0.48);
+  --cord-length: clamp(3.25rem, 11dvh, 6.3rem);
+  --pull-distance: 0px;
+  --beam-x: -100vmax;
+  --beam-y: -100vmax;
+  --beam-radius: clamp(8rem, 19vw, 16rem);
+  --lamp-dark: color-mix(in srgb, var(--ground) 48%, black);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--ink);
+}
+
+.lamp-intro::backdrop { background: transparent; }
+
+.lamp-darkness {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--beam-x) var(--beam-y),
+    transparent calc(var(--beam-radius) * 0.38),
+    color-mix(in srgb, var(--lamp-dark) 16%, transparent) calc(var(--beam-radius) * 0.56),
+    color-mix(in srgb, var(--lamp-dark) 65%, transparent) calc(var(--beam-radius) * 0.8),
+    var(--lamp-dark) var(--beam-radius)
+  );
+}
+
+.lamp-fixture {
+  position: absolute;
+  top: 0;
+  left: var(--lamp-x);
+  width: var(--lamp-width);
+  height: calc(var(--shade-top) + var(--shade-height) + 1rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.lamp-stem {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(var(--shade-top) + 4px);
+  background: linear-gradient(var(--line), var(--border-strong));
+}
+
+.lamp-socket {
+  position: absolute;
+  top: calc(var(--shade-top) - 0.55rem);
+  left: 45%;
+  width: 10%;
+  height: 1rem;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(100deg, var(--surface), var(--stage-edge) 48%, var(--raised));
+}
+
+.lamp-shade {
+  position: absolute;
+  inset: var(--shade-top) 0 auto;
+  height: var(--shade-height);
+  display: grid;
+  place-items: end center;
+  padding-bottom: calc(var(--shade-height) * 0.12);
+  border-radius: 46% 46% 5% 5% / 94% 94% 6% 6%;
+  background:
+    linear-gradient(175deg, transparent 65%, color-mix(in srgb, var(--ink) 4%, transparent) 98%),
+    radial-gradient(ellipse at 36% 12%, var(--stage-edge), var(--raised) 58%, var(--ground) 98%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 37%, transparent);
+}
+
+.lamp-mark {
+  color: color-mix(in srgb, var(--signal) 80%, var(--line));
+  font: 400 clamp(0.95rem, 1.55vw, 1.25rem) / 1 Georgia, serif;
+  text-shadow: 0 -1px var(--ground);
+}
+
+.lamp-rim {
+  position: absolute;
+  top: calc(var(--shade-top) + var(--shade-height) - 5px);
+  width: 100%;
+  height: 10px;
+  border: 1px solid color-mix(in srgb, var(--stage-edge) 74%, var(--signal));
+  border-radius: 50%;
+  background: linear-gradient(var(--lamp-dark), var(--surface));
+}
+
+.lamp-bulb {
+  position: absolute;
+  top: calc(var(--shade-top) + var(--shade-height) + 2px);
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 5px;
+  border-radius: 0 0 5px 5px;
+  background: color-mix(in srgb, var(--signal) 45%, var(--line));
+}
+
+.lamp-message {
+  position: absolute;
+  top: 54%;
+  left: clamp(2rem, 10vw, 11rem);
+  width: max-content;
+  max-width: min(36vw, 28rem);
+  isolation: isolate;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.lamp-message::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.45rem -0.55rem;
+  border-radius: 0.65rem;
+  background: var(--lamp-dark);
+  box-shadow: 0 0 1.5rem 1rem var(--lamp-dark);
+}
+
+.lamp-message h2 {
+  color: var(--ink);
+  font-size: clamp(3rem, 6vw, 6.2rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+}
+
+.lamp-message p {
+  max-width: 16.5rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.lamp-touch-hint { display: none; }
+
+.landing .lamp-switch {
+  position: absolute;
+  top: calc(var(--shade-top) + var(--shade-height) + 5px);
+  left: var(--lamp-x);
+  width: 2.85rem;
+  height: calc(var(--cord-length) + 1.9rem);
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  transform: translateX(-50%);
+}
+
+.landing .lamp-switch:active { cursor: grabbing; }
+
+.lamp-cord {
+  position: absolute;
+  top: 4px;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: calc(var(--cord-length) + var(--pull-distance));
+  background: linear-gradient(var(--line), var(--signal));
+}
+
+.lamp-handle {
+  position: absolute;
+  inset: var(--cord-length) 0 auto;
+  width: 0.8rem;
+  height: 1.6rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--stage-edge), var(--signal-hover) 47%, var(--signal) 70%, var(--oxide));
+  transform: translateY(var(--pull-distance));
+}
+
+.lamp-switch:is(:hover, :focus-visible) .lamp-handle {
+  filter: brightness(1.14);
+}
+
+.landing .lamp-switch:focus-visible { outline: none; }
+.lamp-switch:focus-visible .lamp-handle {
+  outline: 1px solid var(--signal);
+  outline-offset: 5px;
+}
+
+.landing .lamp-skip {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(0.8rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 4px;
+  background: var(--lamp-dark);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.landing .lamp-skip:hover { color: var(--signal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamp-intro { transition: opacity 230ms ease-out 110ms; }
+  .lamp-message { transition: opacity 100ms ease-out; }
+  .lamp-intro[data-lit="true"] { opacity: 0; pointer-events: none; }
+  .lamp-intro[data-lit="true"] .lamp-message { opacity: 0; }
+  .lamp-intro[data-lit="true"] .lamp-bulb {
+    background: var(--signal);
+    box-shadow: 0 0 25px 13px color-mix(in srgb, var(--signal) 55%, transparent);
+  }
+
+  .lamp-intro[data-lit="true"] .lamp-rim {
+    border-color: var(--signal-hover);
+    box-shadow: 0 5px 45px 7px color-mix(in srgb, var(--signal) 26%, transparent);
+  }
+}
+
+@media (hover: none) {
+  .lamp-cursor-hint,
+  .lamp-pull-hint { display: none; }
+  .lamp-touch-hint { display: inline; }
+}
+
+@media (max-width: 40rem) {
+  .landing .lamp-intro {
+    --lamp-x: 71%;
+    --lamp-width: min(13rem, 48vw);
+    --shade-top: clamp(3.3rem, 14dvh, 7.5rem);
+  }
+  .lamp-message {
+    top: calc(var(--shade-top) + var(--shade-height) + var(--cord-length) + 3.7rem);
+    left: var(--gutter);
+    max-width: min(90vw, 23rem);
+    transform: none;
+  }
+  .lamp-message h2 { font-size: clamp(2.7rem, 12vw, 4.3rem); }
+  .lamp-message p { margin-top: 0.8rem; }
+}
+
+@media (max-height: 29rem) {
+  .landing .lamp-intro { --lamp-width: min(12rem, 45vw); --shade-top: 2.5rem; --cord-length: 2rem; }
+  .lamp-message h2 { font-size: clamp(2rem, 8vw, 3.1rem); }
+}
