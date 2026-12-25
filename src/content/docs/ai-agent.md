@@ -16,6 +16,12 @@ Use **AI Agent → Workspace task** to search and read across a Git repository a
 
 In v2.0.7 on Windows, Git and Docker run in the background during workspace tests. Their results appear in the agent without opening separate console windows. [v2.0.7 release notes](https://github.com/iamkartik0704/compile/releases/tag/v2.0.7).
 
+## Background workspace tasks pilot
+
+Approved pilot accounts can use a dedicated Compile build to run Node.js workspace tasks in the background. Select **Compile AI (credits) → Workspace task → Run in background**. After the task is queued, you can close Compile. Open **Cloud tasks** after signing back in to review the proposed diff and test results. Proposed edits require your approval.
+
+The pilot uploads eligible saved workspace files to run tests in an isolated cloud sandbox. Model calls use Compile AI credits. Review results are retained for up to 24 hours. [Background workspace task details](https://github.com/iamkartik0704/compile/blob/main/docs/cloud-workspace.md).
+
 ## Data and API keys
 
 Prompts, workspace context, and attachments included in an AI request can be sent to the selected provider. Verify which files and context are included before sending sensitive material. Saved provider keys are encrypted at rest in comπle 2.0, with the encryption key held in the operating system’s keyring.
