@@ -21,17 +21,17 @@ Keeping the renderer’s API in place let the backend move over one feature at a
 - **Docker isolation.** Docker-backed runs use disposable containers with networking disabled and limits on resources, runtime, and output. The integrated terminal runs your local shell.
 - **Provider keys.** The app encrypts saved provider keys at rest with AES-256-GCM. The operating system’s keyring holds the encryption key. AI requests can include workspace context or attachments you choose to send to your provider.
 
-## Install comπle v2.0.7
+## Install comπle v2.0.8
 
 - **Windows x64.** Run the `.exe` installer. The app uses the Microsoft Edge WebView2 Runtime. SmartScreen may flag the unsigned installer.
 - **macOS 13 or later.** Open **Apple menu → About This Mac** to check whether your Mac has Apple Silicon or an Intel processor. Unzip the matching package and move `Compile.app` into **Applications**. These builds use ad hoc signing and have not been notarized by Apple. [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445).
 - **Linux x64.** Choose the `.deb` for Debian-based distributions or the portable `.tar.gz`. Both require GTK 4 and WebKitGTK 6.0. The Debian package declares those dependencies so your package manager can install them when they are available.
 
-Compare your file’s hash with the [published SHA-256 checksums](https://github.com/iamkartik0704/compile/releases/download/v2.0.7/SHA256SUMS.txt) before installing. If the checksum differs, discard the download. Language servers, compilers, debuggers, and Docker have their own setup requirements.
+Compare your file’s hash with the [published SHA-256 checksums](https://github.com/iamkartik0704/compile/releases/download/v2.0.8/SHA256SUMS.txt) before installing. If the checksum differs, discard the download. Language servers, compilers, debuggers, and Docker have their own setup requirements.
 
 ## Read more
 
 - [Kartik’s migration write-up on Substack](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in)
-- [comπle v2.0.7 release notes and downloads](https://github.com/iamkartik0704/compile/releases/tag/v2.0.7)
+- [comπle v2.0.8 release notes and downloads](https://github.com/iamkartik0704/compile/releases/tag/v2.0.8)
 - [comπle’s frontend adapter at v2.0.0](https://github.com/iamkartik0704/compile/blob/91c90a5a83e31e49ac085a64b3e270fdf6468152/src/renderer/src/services/wailsApiBridge.js)
 - [How the Wails v3 architecture works](https://v3.wails.io/concepts/architecture/)
