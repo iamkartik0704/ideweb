@@ -14,7 +14,7 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
-const releaseVersion = '2.0.7'
+const releaseVersion = '2.0.8'
 const releaseTag = `v${releaseVersion}`
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
@@ -452,7 +452,7 @@ function Landing() {
         <section className="release-section page-width" id="download" aria-labelledby="release-title">
           <div className="release-heading" data-scroll-motion="heading">
             <h2 className="section-heading" id="release-title">Get comπle</h2>
-            <p>In v{releaseVersion}, Git and Docker run in the background during Windows AI workspace tests, so results reach the editor without console windows flashing.</p>
+            <p>In v{releaseVersion}, Compile AI shows when your request is queued and starts it when a model slot opens.</p>
             <span className="pi-signature release-signature">~π</span>
           </div>
           <DownloadPicker onWatchGuide={() => setDialog({

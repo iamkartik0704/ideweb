@@ -17,11 +17,11 @@ comπle brings the editor, terminal, source control, and AI agent into one deskt
 
 Ask about your project, request an inline suggestion, or review proposed changes in the editor. The agent streams responses from the selected provider through the Go backend. You can inspect context details and review edits before applying them.
 
-## What’s new in v2.0.7
+## What’s new in v2.0.8
 
-On Windows, the AI Agent’s workspace tests now run Git and Docker in the background without flashing console windows. Test results still appear in the editor.
+When the hosted model is busy, Compile AI queues requests and displays their waiting status in the agent. Each metered request is settled once, even if the client retries it.
 
-[Read the v2.0.7 release notes](https://github.com/iamkartik0704/compile/releases/tag/v2.0.7).
+[Read the v2.0.8 release notes](https://github.com/iamkartik0704/compile/releases/tag/v2.0.8).
 
 ## Workspace and replay tools
 
