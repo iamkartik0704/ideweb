@@ -27,3 +27,12 @@ The pilot uploads eligible saved workspace files to run tests in an isolated clo
 Prompts, workspace context, and attachments included in an AI request can be sent to the selected provider. Verify which files and context are included before sending sensitive material. Saved provider keys are encrypted at rest in comπle 2.0, with the encryption key held in the operating system’s keyring.
 
 [Read how the provider streaming and key storage moved to Go](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in).
+
+
+## Personal API keys in the private pilot
+
+Approved accounts can use a dedicated pilot build with a configured Gemini project key. In **Workspace task**, select **Run in background · Personal API key**, choose Gemini, and wait for the queued confirmation before closing Compile. Reopen **Cloud tasks** to review the diff and test results before applying changes.
+
+A cloud day pass costs 20,000 Compile credits and covers four task starts within 24 hours. The provider bills model usage separately. A task that starts uses one pass start, even if it later fails or is canceled. Availability is limited to approved pilot accounts and the public download does not include this pilot.
+
+DeepSeek and OpenAI integrations are included in the pilot code, but live verification with their own provider keys is still pending. [Pilot details](https://github.com/iamkartik0704/compile/blob/main/docs/cloud-workspace.md).
