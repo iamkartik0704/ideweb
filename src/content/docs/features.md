@@ -30,3 +30,8 @@ When the hosted model is busy, Compile AI queues requests and displays their wai
 - **C++ debug replays** can be exported as JSON or shared as a read-only HTML file that opens offline.
 
 [Read the v2.0.0 migration write-up](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in).
+
+
+### Personal-key background tasks
+
+The private pilot can run a Node.js workspace task using a configured Gemini project key. Once it is queued, you can close Compile and return to review the diff and test results. A Compile cloud day pass covers task starts, and the model provider bills usage separately. This pilot requires an approved account and a dedicated build. [Read the pilot guide](https://github.com/iamkartik0704/compile/blob/main/docs/cloud-workspace.md).
