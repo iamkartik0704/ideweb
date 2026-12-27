@@ -17,6 +17,10 @@ comπle brings the editor, terminal, source control, and AI agent into one deskt
 
 Ask about your project, request an inline suggestion, or review proposed changes in the editor. The agent streams responses from the selected provider through the Go backend. You can inspect context details and review edits before applying them.
 
+## Current desktop release
+
+Compile v2.0.9 is available for Windows x64, macOS on Apple Silicon and Intel, and Linux x64. Background workspace tasks with personal API keys remain available through the dedicated private pilot build. [Read the v2.0.9 release notes](https://github.com/iamkartik0704/compile/releases/tag/v2.0.9).
+
 ## What’s new in v2.0.8
 
 When the hosted model is busy, Compile AI queues requests and displays their waiting status in the agent. Each metered request is settled once, even if the client retries it.
