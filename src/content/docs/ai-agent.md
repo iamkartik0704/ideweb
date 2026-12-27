@@ -28,11 +28,16 @@ Prompts, workspace context, and attachments included in an AI request can be sen
 
 [Read how the provider streaming and key storage moved to Go](https://iamkartik0704.substack.com/p/why-i-rewrote-my-ides-backend-in).
 
-
 ## Personal API keys in the private pilot
 
-Approved accounts can use a dedicated pilot build with a configured Gemini project key. In **Workspace task**, select **Run in background · Personal API key**, choose Gemini, and wait for the queued confirmation before closing Compile. Reopen **Cloud tasks** to review the diff and test results before applying changes.
+In the dedicated pilot build, open **Workspace task**, choose **Run in background · Personal API key**, and select a provider enabled for your account. Wait for the queued confirmation before closing Compile. Reopen **Cloud tasks** to review the proposed diff and test results.
 
-A cloud day pass costs 20,000 Compile credits and covers four task starts within 24 hours. The provider bills model usage separately. A task that starts uses one pass start, even if it later fails or is canceled. Availability is limited to approved pilot accounts and the public download does not include this pilot.
+### Background provider status
 
-DeepSeek and OpenAI integrations are included in the pilot code, but live verification with their own provider keys is still pending. [Pilot details](https://github.com/iamkartik0704/compile/blob/main/docs/cloud-workspace.md).
+- **Google Gemini and Groq** passed live staging runs. Both finished a Node.js task after Compile closed and consumed one pass start.
+- **OpenRouter, Anthropic, DeepSeek and OpenAI** passed automated tests with simulated provider responses. Their live close-and-reopen verification is pending.
+- **OpenRouter, Anthropic and Groq** accept a per-task key in the pilot. **Google Gemini, DeepSeek and OpenAI** use their official APIs with a project key configured on a private worker for one approved account.
+
+The dedicated pilot build exposes only the providers enabled for that deployment. Other providers listed in desktop Settings and custom endpoints are available for desktop use where configured. The background pilot supports the six providers above.
+
+A cloud day pass costs 20,000 Compile credits and covers four task starts within 24 hours. The provider bills model usage separately. A started task uses one pass start even if it later fails or is canceled. Access requires an approved account and a dedicated build. [Pilot setup and provider requirements](https://github.com/iamkartik0704/compile/blob/main/docs/cloud-workspace.md).
