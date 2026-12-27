@@ -14,7 +14,7 @@ import TraceStage from './TraceStage'
 import './LandingStudio.css'
 
 const releases = 'https://github.com/iamkartik0704/compile/releases'
-const releaseVersion = '2.0.8'
+const releaseVersion = '2.0.9'
 const releaseTag = `v${releaseVersion}`
 const releaseNotes = `${releases}/tag/${releaseTag}`
 
